@@ -127,3 +127,7 @@ Newest at the top within each section.
 - Founder: "decide: action: have a notes meeting timeline for each interaction", built on our protocols and the Solo Levelling idea (each interaction is a level you clear and build on).
 - Meaning: every call, visit or message thread with a prospect keeps one timeline: PREP (the call card used) → NOTES (raw, in their words) → DEBRIEF (T-032) → NEXT (one action, one date). It lives on the Outreach card, so it's not a new tool.
 - Health Bar mode (healthbar.html) is approved and live as option A; the 60-second demo stays for presentations (founder, 25 Nov).
+
+## 2026-11-29 · Event price and the company one-liner
+- **RECUP.STN event price approved (founder):** RM350 station fee + RM16 per drink, minimum 25 drinks. Based on Aura's research and the real cup costs in hub/RECUP_PRICING.md. First use: the SoFit proposal.
+- **Company one-liner locked (founder, "lock it"):** "We build the operating systems behind high-performance teams: clinical clarity first, then execution." Founder's long form: "Human performance and execution. We architect internal operating systems for high performance by providing clinical clarity and executional reality." Use it as the first line of proposals, the MBAN/investor intro, and the email signature.
