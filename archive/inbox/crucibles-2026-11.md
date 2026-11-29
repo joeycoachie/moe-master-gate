@@ -97,6 +97,9 @@ Staging for the month-end synthesis (Praxis), last Sunday of the month. Each ent
 **What happened:** the call card's probe tools weren't used, but she volunteered everything: spa revenue is the goal, gym members are 40s to 60s and self-guided, hotel guests don't commit, and members come from the offices and residences nearby. She offered an HR introduction to a large group next door, a newsletter mention, and F&B approval.
 **Signal:** a gatekeeper becomes a connector when the offer serves her revenue (spa bookings), not ours.
 **Fix:** a "that's right" recap email the same day locks in what was offered.
+**What actually happened:** the recap email was never sent (dropped 26 Nov); it becomes a spoken recap at the second meeting.
+
+**Addendum (founder, 29 Nov):** she held the final say and talked about 70% of the time, which is fine for a connector. Her physio question threw the founder; next time answer with "What made you ask?" before anything else. At a festival the same week, the founder held back details in front of a friend who wasn't engaged: protecting information is a skill, not shyness. Idea carried to the second meeting (Tue 1 Dec): the next wellness day goes clinical (nutrition, movement, physio). We design the format and count the data; her team executes.
 
 ## C-2026-11-G · Performance studio, second call (27 Nov)
 **What happened:** the founder left after a few minutes; the call continued with the investor who funded the Pilates wing equipment (Pilates profit split 50/50 with the founder). The studio has no Pilates running yet and no plan. A new strength and Pilates instructor is arriving. Our problem statement got a clear "yes, fair". The prospect's energy shifted when the role was named concretely ("build your Pilates wing ... bring new clients in"). No price was asked. The founder asked for written terms to decide on together.
