@@ -235,12 +235,12 @@ export const MESSAGE_LIBRARY: LibraryMessage[] = [
     use_when: 'Warm. The day after a tasting, when you send the owner their numbers. This is where the system comes in.',
     body: msg('Your tasting day, in numbers', "Hi {name}, here are the numbers from the tasting at {studio}. [__] members checked in and [__] asked for more. That's one table on one day. Imagine the same picture for every client in every class. Who trains, what they need, who is slipping away.\n\nDoes Tuesday or Wednesday suit you for 15 minutes to look at it together?"),
   },
-  // Kinetic follow-ups (27 Oct 2026). Gift = a free readiness check for their clients. Sell before build:
-  // offer it first; build the studio version for the first studio that says yes.
+  // Kinetic follow-ups. V17 was a free readiness-check gift (27 Oct 2026); replaced 30 Nov 2026 because the
+  // founder's rule (24 Nov) is no freebies to cold prospects. Now a peer nudge with an easy yes or no.
   {
-    code: 'V17', road: 'kinetic', angle: 'Gift follow-up: a free readiness check for their clients',
-    use_when: 'No reply after 3 working days. Same thread as the first email. If they say yes, tell Claude to build their studio version.',
-    body: msg('A free readiness check for {studio} clients', "Hi {name}, following up on my note about coaching at {studio}. Instead of another question, something useful.\n\nWe built a 2-minute readiness check. Clients fill it in on their phone: sleep, stress, how often they train, and what they want most. I'd like to set it up for {studio} for free. You get the totals for your clients, and nothing is sold to them.\n\nWould that be useful, or is now a bad time?"),
+    code: 'V17', road: 'kinetic', angle: 'No-reply nudge: an easy yes or no',
+    use_when: 'No reply after 3 working days. Same thread or chat as the first message. One nudge only, then wait.',
+    body: msg('Is this still your area?', "Hi {name}, Joey here, floating this back up in case it got buried. No rush, December gets busy.\n\nIs this still your area for 2027, or is there someone better for me to speak to?"),
   },
   {
     code: 'V19', road: 'kinetic', angle: 'Second follow-up: a fair guess, then a no-question',
