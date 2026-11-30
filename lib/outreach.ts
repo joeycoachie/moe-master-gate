@@ -235,12 +235,12 @@ export const MESSAGE_LIBRARY: LibraryMessage[] = [
     use_when: 'Warm. The day after a tasting, when you send the owner their numbers. This is where the system comes in.',
     body: msg('Your tasting day, in numbers', "Hi {name}, here are the numbers from the tasting at {studio}. [__] members checked in and [__] asked for more. That's one table on one day. Imagine the same picture for every client in every class. Who trains, what they need, who is slipping away.\n\nDoes Tuesday or Wednesday suit you for 15 minutes to look at it together?"),
   },
-  // Kinetic follow-ups. V17 was a free readiness-check gift (27 Oct 2026); replaced 30 Nov 2026 because the
-  // founder's rule (24 Nov) is no freebies to cold prospects. Now a peer nudge with an easy yes or no.
+  // Kinetic follow-up (rewritten 30 Nov 2026): no freebies to cold prospects (founder rule, 24 Nov).
+  // A peer nudge that asks who owns the decision, so a quiet thread gets an easy one-line answer.
   {
-    code: 'V17', road: 'kinetic', angle: 'No-reply nudge: an easy yes or no',
-    use_when: 'No reply after 3 working days. Same thread or chat as the first message. One nudge only, then wait.',
-    body: msg('Is this still your area?', "Hi {name}, Joey here, floating this back up in case it got buried. No rush, December gets busy.\n\nIs this still your area for 2027, or is there someone better for me to speak to?"),
+    code: 'V17', road: 'kinetic', angle: 'Peer nudge: is this still your area?',
+    use_when: 'No reply after 3 working days. Same thread as the first message. One nudge only, then wait a week.',
+    body: msg('Floating this back up', "Hi {name}, Joey here. Floating this back up in case it got buried, no rush, December gets busy. Is this still your area at {studio} for the new year, or is there someone better for me to speak to?"),
   },
   {
     code: 'V19', road: 'kinetic', angle: 'Second follow-up: a fair guess, then a no-question',
