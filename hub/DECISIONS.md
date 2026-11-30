@@ -131,3 +131,6 @@ Newest at the top within each section.
 ## 2026-11-29 · Event price and the company one-liner
 - **RECUP.STN event price approved (founder):** RM350 station fee + RM16 per drink, minimum 25 drinks. Based on Aura's research and the real cup costs in hub/RECUP_PRICING.md. First use: the SoFit proposal.
 - **Company one-liner locked (founder, "lock it"):** "We build the operating systems behind high-performance teams: clinical clarity first, then execution." Founder's long form: "Human performance and execution. We architect internal operating systems for high performance by providing clinical clarity and executional reality." Use it as the first line of proposals, the MBAN/investor intro, and the email signature.
+
+## 2026-11-30 · Peak Pilates wing proposal numbers
+- Founder: build fee **RM9,000** (not RM5,000) for a 90-day wing build, paid as three RM3,000 blocks with the option to stop; system licence RM1,200/month from month 4 (12-month minimum). Teaching rates stay out of the written proposal until Peak's Pilates packages are priced; the founder's outside rate (RM280) is said verbally only.
