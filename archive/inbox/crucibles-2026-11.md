@@ -106,3 +106,9 @@ Staging for the month-end synthesis (Praxis), last Sunday of the month. Each ent
 **Missed vs the first call:** no cost question ("what does the empty wing cost you a month?"), no label, no future pace, and no success measure agreed. So nothing on the call defines a win in numbers.
 **Signal:** two decision-makers who keep things simple need one short written proposal with clean numbers. A second client (event venue) asked for the same thing on the same day: "polish your proposal instead of so many links."
 **Fix:** after every contracting meeting, send one written proposal within 3 working days: the problem in their words, two options, the success measures at day 30 and 90, what each side gives, and the price (Block's 50/50 contract; Watkins' 90-day plan in 30-day blocks).
+
+## C-2026-11-H · Two signals in one night (30 Nov)
+**What happened:** the performance studio said no to the system build as written and yes to coaches: a few teaching sessions spread through the week (weekends are weak), and keen to "work together" if we bring committed coaches. The same night, a 1-on-1 studio's head coach said our brand "doesn't align" after looking at our social media, without a conversation.
+**Signal 1 (demand):** two buyers in a week (this studio and the 25-studio chain) named the same pain: not enough ready coaches. The market is telling us what to sell first: coaches who teach to a standard, with our system behind them.
+**Signal 2 (brand):** "MLM a?", "very AI generated" and "doesn't align" all came from what people see before they talk to us. Our public face reads as drinks and nutrition, not systems and coaching.
+**Fix:** get in the room by teaching (paid, our programmes, no admin), and let the system sell itself from inside. Make the public profile show coaching and systems first. Reply to a "no" once, with curiosity, never an argument (KL reputation).
