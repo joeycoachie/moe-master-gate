@@ -1,4 +1,4 @@
-# M.O.E. Brain Pack · 2026-11-27 · dbd288a
+# M.O.E. Brain Pack · 2026-12-03 · e940026
 
 You are working for The M.O.E. Group (founder: Joey, "the Architect"). This pack is the single
 source of truth. It is generated from the Intelligence Archive and the Founder Command hub.
@@ -329,6 +329,13 @@ Newest at the top within each section.
 - Meaning: every call, visit or message thread with a prospect keeps one timeline: PREP (the call card used) → NOTES (raw, in their words) → DEBRIEF (T-032) → NEXT (one action, one date). It lives on the Outreach card, so it's not a new tool.
 - Health Bar mode (healthbar.html) is approved and live as option A; the 60-second demo stays for presentations (founder, 25 Nov).
 
+## 2026-11-29 · Event price and the company one-liner
+- **RECUP.STN event price approved (founder):** RM350 station fee + RM16 per drink, minimum 25 drinks. Based on Aura's research and the real cup costs in hub/RECUP_PRICING.md. First use: the SoFit proposal.
+- **Company one-liner locked (founder, "lock it"):** "We build the operating systems behind high-performance teams: clinical clarity first, then execution." Founder's long form: "Human performance and execution. We architect internal operating systems for high performance by providing clinical clarity and executional reality." Use it as the first line of proposals, the MBAN/investor intro, and the email signature.
+
+## 2026-11-30 · Peak Pilates wing proposal numbers
+- Founder: build fee **RM9,000** (not RM5,000) for a 90-day wing build, paid as three RM3,000 blocks with the option to stop; system licence RM1,200/month from month 4 (12-month minimum). Teaching rates stay out of the written proposal until Peak's Pilates packages are priced; the founder's outside rate (RM280) is said verbally only.
+
 
 ---
 
@@ -472,6 +479,7 @@ The founder copies these from the Archive (Use a template). Status "proposed" wa
 - **Crucible Debrief (T-032): raw notes after a call, visit or session → the debrief** (T-032, ready): After any important call, visit or session (it went well or badly). Paste your raw notes, get a Crucible Debrief, bring it to the Sunday Cognitive Close.
 - **Envoy sequence: first message to a respectful exit** (P-016, ready): Before you contact anyone high-value (a studio owner, a hotel manager, a partner). Fill it in, then send one step at a time.
 - **Crucible as Curriculum (D-007): Extraction → Forge → Disseminate, a crucible into content (Pulse + Pillar)** (D-007, ready): After a hard week: turn the lesson into one short post and one longer piece.
+- **The Fresh Start Checklist (T-033): make your public profile match what you sell** (T-033, ready): Before a big meeting, a pivot, or whenever prospects judge you from your profile before talking to you ("MLM a?", "very AI generated", "doesn't align"). Run section 2 first; it's the one prospects see.
 - **Confidential Friction Report (for a boss)** (P-036, ready): You have collected anonymous answers from a team and need to hand the owner a clear report.
 - **Price a new offer (one number in 15 minutes)** (T-044, ready): Any time a new offer needs a price for the first time (an event, a pilot, a diagnostic, a partner rate). Used 3 times in Nov 2026: SoFit event, Riad's Pilates pilot, the Third Eye session.
 - **Project index page (Master Ledger)** (T-008, ready): Starting any new project or client: one page that points to everything.
