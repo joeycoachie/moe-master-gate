@@ -158,3 +158,4 @@ Add a line after every push or deploy, any DNS or domain change, any database mi
 - 2026-11-25 · Movement OS Armory · KIN-P021 W3 (Even Both Sides) and W4 (Up to Standing, arc exit) added; KIN-P021 now complete at 4 weeks · 8ef5473
 - 2026-11-27 · RECUP.STN · Health Bar mode live: healthbar.html, the Metabolic Profile check-in (bottleneck, 90-day goal, safety, package, studio question) saving to the God Terminal; HEALTH BAR filter on the terminal; SQL section 9 to run · 611c6b7
 - 2026-11-29 · Intelligence Archive · Crucible C-2026-11-F addendum (second hotel meeting Tue 1 Dec, physio question); Peak proposal draft v1 waits on the founder's 3 numbers (Mon 30 Nov) · 28c7611
+- 2026-12-03 · Terminal · Telegram pings live (@themoegroupbot): bot token, chat id and cron secret added in Vercel, production redeployed; daily outreach report now reaches the founder's phone · Vercel redeploy
