@@ -134,3 +134,7 @@ Newest at the top within each section.
 
 ## 2026-11-30 · Peak Pilates wing proposal numbers
 - Founder: build fee **RM9,000** (not RM5,000) for a 90-day wing build, paid as three RM3,000 blocks with the option to stop; system licence RM1,200/month from month 4 (12-month minimum). Teaching rates stay out of the written proposal until Peak's Pilates packages are priced; the founder's outside rate (RM280) is said verbally only.
+
+## 2026-12-07 · QR page voucher
+- Founder: "voucher: 25% drink". The QR / name-card page pop-up offers 25% off the first recovery drink, claimed by a pre-filled WhatsApp message (tick box for offers, PDPA), valid 14 days. Not RM10 off: that loses about RM3.67 on every FLOW cup (cost RM11.67, price RM18).
+- The session offer (RM30 off the first session) is said in person at the counter, not shown on the page. Points stay parked.
