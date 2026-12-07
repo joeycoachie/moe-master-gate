@@ -98,6 +98,13 @@ export default function OutreachConsolePage() {
       body: JSON.stringify(payload),
     });
     const body = await res.json().catch(() => ({}));
+    if (res.status === 401) {
+      // The SYS.OP unlock lasts 12 hours. Keep what was being saved, unlock again, then save it automatically.
+      try { sessionStorage.setItem('outreach_pending', JSON.stringify({ payload, done })); } catch {}
+      flash('Your unlock expired (it lasts 12 hours). Enter the code again; this will save itself after.');
+      setTimeout(() => router.replace('/ops/architect?next=/ops/outreach'), 1500);
+      return false;
+    }
     if (!res.ok) {
       flash(body.error || 'Save failed.');
       return false;
@@ -106,6 +113,17 @@ export default function OutreachConsolePage() {
     await load();
     return true;
   };
+
+  // After re-unlocking, finish the save that the expired session refused.
+  useEffect(() => {
+    let pending: { payload: Record<string, unknown>; done?: string } | null = null;
+    try {
+      const raw = sessionStorage.getItem('outreach_pending');
+      if (raw) { pending = JSON.parse(raw); sessionStorage.removeItem('outreach_pending'); }
+    } catch {}
+    if (pending) act(pending.payload, pending.done || 'Saved after unlocking.');
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const phases = useMemo(() => buildPhases(targets, variants, events, road), [targets, variants, events, road]);
   const roadTargets = targets.filter((t) => roadOf(t) === road);
