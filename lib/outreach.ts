@@ -166,10 +166,11 @@ const msg = (subject: string, text: string) => `Subject: ${subject}\n\n${text}`;
 
 export const MESSAGE_LIBRARY: LibraryMessage[] = [
   // Fuel road: the hook. After-class pilot: one drink per member, RM18 flat per cup, no event fee for the studio (founder, 21 Oct).
+  // V8, V9, V11 rewritten 7 Dec 2026 (founder): say members pay RM18, offer a short guide (Partner Dossier, MET-T042) not a deck or links, one ask.
   {
-    code: 'V8', road: 'fuel', angle: 'Deck first: ask to send the deck',
-    use_when: 'Cold, first touch. Default for any studio, and best when a front desk answers: they forward decks to the owner.',
-    body: msg('A one-class recovery pilot for {studio}', "Hi {name}, Joey here from RECUP.STN. We run a one-class recovery pilot inside studios. Members do a short check-in and get one drink chosen for their session. We bring the drinks and staff, and there is no event fee for the studio.\n\nReply YES and I'll send our short deck to whoever plans member events."),
+    code: 'V8', road: 'fuel', angle: 'Guide first: ask who plans member events',
+    use_when: 'Cold, first touch. Default for any studio or gym, and best when a front desk answers. Before sending, add one line that names something real about them (a class, the Cold Plunge, a challenge).',
+    body: msg('One recovery drink after class at {studio}', "Hi {name}, Joey here, founder of RECUP.STN, a recovery drink station at the Health Bar in Damansara Heights.\n\nAfter one class, each member does a 60-second check-in and gets one drink matched to that session: fluids and electrolytes after cardio, protein after strength. We bring the drinks and the team. Members pay RM18 a cup, and {studio} pays nothing.\n\nWho plans your member events? I'll send them a short guide with real photos and full ingredients."),
   },
   {
     code: 'V5', road: 'fuel', angle: 'Haze: lead with what is happening now',
@@ -183,13 +184,13 @@ export const MESSAGE_LIBRARY: LibraryMessage[] = [
   },
   {
     code: 'V9', road: 'fuel', angle: 'Boutique: members leave the minute class ends',
-    use_when: 'Cold, first touch. Small boutique studios that want members to stay and come back.',
-    body: msg('Ten more minutes with your members', 'Hi {name}, Joey here. Most members leave the minute class ends. We give them a reason to stay ten minutes. One recovery drink each, chosen from a short check-in, with no event fee for your studio.\n\nReply YES and I\'ll send our short deck.'),
+    use_when: 'Cold, first touch. Small boutique studios that want members to stay and come back. Add one line naming something real about them before sending.',
+    body: msg('Ten more minutes with your members', "Hi {name}, Joey here, founder of RECUP.STN. Most members leave the minute class ends. We give them a reason to stay ten minutes: one recovery drink each, matched to the class by a 60-second check-in.\n\nWe bring the drinks and the team. Members pay RM18 a cup, and {studio} pays nothing.\n\nWho plans your member events? I'll send them a short guide with real photos and full ingredients."),
   },
   {
     code: 'V11', road: 'fuel', angle: 'Hotel gym: one more member privilege',
     use_when: 'Cold email, first touch. Hotel gyms with paid memberships (pool, sauna, spa). Formal tone. Email the membership team, ask for the wellness lead.',
-    body: msg('A Recovery Omakase morning for {studio} members', "Hello {name},\n\nI'm Joey from RECUP.STN, a recovery station in Kuala Lumpur. Your members already enjoy the pool, the sauna and the spa. We would like to add one more privilege for them: a Recovery Omakase morning.\n\nEach member does a 60-second check-in and gets a recovery drink matched to how they trained. We bring the station and the team, and the hotel pays nothing.\n\nCould you share the name of whoever looks after member events or wellness?\n\nThanks,\nJoey"),
+    body: msg('A Recovery Omakase morning for {studio} members', "Hello {name},\n\nI'm Joey, founder of RECUP.STN, a recovery drink station at the Health Bar in Damansara Heights. Your members already enjoy the pool, the sauna and the spa. We would like to add one more privilege for them: a Recovery Omakase morning.\n\nEach member does a 60-second check-in and gets one recovery drink matched to how they trained. We bring the station and the team. Members pay RM18 a cup, and the hotel pays nothing.\n\nCould you share the name of whoever looks after member events or wellness? I'll send them a short guide with real photos and full ingredients.\n\nThanks,\nJoey"),
   },
   {
     code: 'V6', road: 'fuel', angle: 'Warm invite: return the favour',
