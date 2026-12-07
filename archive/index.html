@@ -43,6 +43,10 @@
   .skel-actions button.ghost { background: transparent; border: 1px solid var(--line); color: var(--ink-dim); }
   .use-tpl { margin-top: 10px; padding: 6px 10px; font-size: 10px; }
   .skel-source { font-size: 11px; color: var(--ink-dim); }
+  .skel-run { display: flex; flex-direction: column; gap: 6px; border-top: 1px solid var(--line); padding-top: 10px; }
+  .skel-run label { font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 700; letter-spacing: .06em; }
+  .skel-run textarea { width: 100%; min-height: 110px; font: 14px/1.5 inherit; background: var(--bg); color: inherit; border: 1px solid var(--line); border-radius: 6px; padding: 10px; resize: vertical; }
+  .skel-run .hint { font-size: 12px; color: var(--ink-dim); line-height: 1.5; }
   .files { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
   .files a.src { border-color: var(--line); color: var(--ink-dim); font-weight: 500; }
   .files a { font-family: "JetBrains Mono", monospace; font-size: 10px; font-weight: 700; letter-spacing: .05em; padding: 6px 10px; border-radius: 6px; border: 1px solid var(--accent); color: var(--accent); text-decoration: none; }
@@ -151,6 +155,12 @@
       <pre id="skelBody" class="skel-body"></pre>
       <div class="skel-actions"><button type="button" id="skelCopy">COPY TEMPLATE</button><button type="button" id="skelCopyBrain">COPY WITH BRAIN PACK</button><button type="button" id="skelOpen" class="ghost">OPEN IN LIBRARY</button></div>
       <div id="skelSource" class="skel-source"></div>
+      <div class="skel-run">
+        <label for="skelSituation">YOUR SITUATION</label>
+        <textarea id="skelSituation" placeholder="Who, where, what they said (their words, with dates), what you want next. Leave out client health details and anything private."></textarea>
+        <div class="skel-actions"><button type="button" id="skelRun">RUN IN CLAUDE</button></div>
+        <div class="hint">Copies one prompt (Brain Pack + this template + your situation) and opens Claude. Paste it there and send: Claude fills the template for you.</div>
+      </div>
     </div>
   </div>
   <details class="howto"><summary>How the library works</summary>
@@ -501,6 +511,23 @@
       var brain = "";
       try { var b = await fetch("BRAIN.md", { cache: "no-store" }); if (b.ok) brain = await b.text(); } catch (err) {}
       copyText((brain ? brain + "\n\n---\n\nTASK\n\n" : "") + document.getElementById("skelBody").textContent, e.target, "COPY WITH BRAIN PACK");
+    });
+    document.getElementById("skelRun").addEventListener("click", async function (e) {
+      var btn = e.target, sit = document.getElementById("skelSituation").value.trim();
+      if (!sit) { btn.textContent = "WRITE YOUR SITUATION FIRST"; setTimeout(function () { btn.textContent = "RUN IN CLAUDE"; }, 2200); return; }
+      var k = SKELS.filter(function (x) { return x.key === document.getElementById("skelSelect").value; })[0] || {};
+      var brain = "";
+      try { var b = await fetch("BRAIN.md", { cache: "no-store" }); if (b.ok) brain = await b.text(); } catch (err) {}
+      var prompt = (brain ? brain + "\n\n---\n\n" : "") +
+        "TASK\nRun the template below on my situation, using the Brain Pack above (" + (k.id || "") + ").\n" +
+        "Give me the filled-in template, ready to use. Plain words (SYS-D028). Use only facts I give you or the Brain Pack holds; mark anything missing as [ASK] and ask me at most 3 questions at the end. No health claims. Do not repeat private details I didn't put here.\n\n" +
+        "TEMPLATE: " + (k.title || "") + "\n" + document.getElementById("skelBody").textContent +
+        "\n\nMY SITUATION\n" + sit;
+      var ok = true;
+      try { await navigator.clipboard.writeText(prompt); } catch (err) { ok = false; }
+      btn.textContent = ok ? "COPIED · PASTE IN CLAUDE" : "COPY FAILED · USE COPY WITH BRAIN PACK";
+      setTimeout(function () { btn.textContent = "RUN IN CLAUDE"; }, 4000);
+      if (ok) window.open("https://claude.ai/new", "_blank", "noopener");
     });
     document.getElementById("skelOpen").addEventListener("click", function () {
       var k = SKELS.filter(function (x) { return x.key === document.getElementById("skelSelect").value; })[0];
