@@ -1,0 +1,189 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Partner Dossier · Template</title>
+<!--
+PARTNER DOSSIER TEMPLATE (MET-T042) · how to use
+Works for any local business: gym, studio, spa, hotel, clinic, cafe, office.
+The reader is a GATEKEEPER who forwards, not the person who says yes. Every page must be repeatable upward.
+
+0. ASK MAP FIRST (outside this file): list every ask the partner made, in their words + date.
+   Next to each, the page/line here that answers it. An empty row = not ready to send.
+1. Replace every [BRACKET]. Delete any row or card you don't need (2 to 4 offers work best).
+2. Photos: real photos of YOUR offer in YOUR setting. Never venue or stock photos standing in for the product.
+3. Proof (pages 3-4): label photos, credentials, certificates YOU hold, cropped to the panel.
+   Crop out third-party supplier names. Never claim a supplier's certification as your own.
+4. Claims: only what is printed on your own labels or proven by your own records. No health claims.
+5. Export: one PDF (Chrome → Print → Save as PDF, or headless --print-to-pdf). Send ONE PDF on WhatsApp. No links.
+6. Store: copy this file to sales/<partner>/, fill it there, keep the sent PDF there too.
+-->
+<style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+body{margin:0;background:#f6f3ec;color:#1d2a22;font:12.5px/1.45 -apple-system,"Helvetica Neue",Arial,sans-serif}
+.page{width:210mm;height:297mm;margin:0 auto;padding:11mm 13mm 9mm;display:flex;flex-direction:column;page-break-after:always;overflow:hidden}
+.page:last-child{page-break-after:auto}
+.top{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #1f4d36;padding-bottom:6px}
+.eyebrow{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#7a6a3a}
+h1{margin:2px 0 0;font-size:23px;color:#1f4d36;line-height:1.15}
+.sub{font-size:11.5px;color:#55625a;text-align:right}
+h2{font-size:12.5px;margin:10px 0 5px;color:#1f4d36;letter-spacing:.05em;text-transform:uppercase}
+.chooser{display:grid;grid-template-columns:1.35fr 1fr;gap:8px;margin-top:8px}
+.photo{width:100%;min-height:62mm;border-radius:6px;background:#e7e1d3;display:flex;align-items:center;justify-content:center;color:#7a6a3a;font-size:11px;text-align:center;padding:10px;object-fit:cover}
+table{width:100%;border-collapse:collapse;font-size:11.5px;background:#fff}
+td,th{border:1px solid #e2dccd;padding:4px 6px;text-align:left;vertical-align:top}
+th{background:#efe9dc;font-size:11px}
+.pick{font-weight:700;color:#1f4d36;white-space:nowrap}
+.offers{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.card{background:#fff;border:1px solid #e2dccd;border-radius:6px;overflow:hidden}
+.band{padding:7px 9px;color:#f6f3ec}.band h3{margin:0;font-size:15px}.band .when{font-size:10.5px;opacity:.9}
+.c1{background:#2f6f8f}.c2{background:#7a4a2a}.c3{background:#7b3a6b}
+.card .photo{min-height:32mm;border-radius:0}
+.body{padding:7px 9px;font-size:11.2px}.body p{margin:0 0 5px}
+.lbl{display:block;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:#7a6a3a;margin-top:4px}
+.body ul{margin:1px 0 4px;padding-left:14px}.body li{margin:1px 0}
+.tag{display:inline-block;font-size:10px;font-weight:700;padding:2px 5px;border-radius:3px;margin:1px 2px 1px 0}
+.al{background:#fbe3d6;color:#8a2c0a}.ok{background:#dcefe2;color:#1f4d36}
+.goal{background:#1f4d36;color:#f6f3ec;border-radius:6px;padding:7px 11px;font-size:11.8px;margin-top:8px}.goal b{color:#e9c46a}
+.boxes{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.box{background:#fff;border:1px solid #e2dccd;border-radius:6px;padding:7px 9px;font-size:11px}
+.box h4{margin:0 0 2px;font-size:12.5px;color:#1f4d36}.box .on{font-size:10.5px;color:#7a6a3a;margin-bottom:3px}
+.matrix td,.matrix th{text-align:center}.matrix td:first-child,.matrix th:first-child{text-align:left}
+.y{background:#fbe3d6;color:#8a2c0a;font-weight:700}.n{color:#8a958e}
+.proof{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.proof figure{margin:0;background:#fff;border:1px solid #e2dccd;border-radius:6px;padding:6px}
+.proof .photo{min-height:90mm}
+figcaption{font-size:10.5px;margin-top:4px}
+.small{font-size:10.5px;color:#55625a}
+.foot{margin-top:auto;border-top:1px solid #d8d0bd;padding-top:5px;font-size:10.5px;color:#55625a}
+.foot .row{display:flex;justify-content:space-between}
+.seal{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:#4CAF50;text-align:center;margin-top:4px}
+</style></head><body>
+
+<!-- PAGE 1 · WHO IT'S FOR: the page the gatekeeper forwards -->
+<section class="page">
+<div class="top"><div><div class="eyebrow">[Offer type] guide · who each one is for</div><h1>Which [BRAND] [offer] is right for you?</h1></div>
+<div class="sub">For [PARTNER NAME, BRANCH]<br>[BRAND] · [YOUR LOCATION]</div></div>
+
+<div class="chooser">
+<div>
+<h2 style="margin-top:2px">Pick in 10 seconds</h2>
+<table>
+<tr><th>If you…</th><th>Choose</th></tr>
+<tr><td>[Situation in the partner's own words: e.g. just finished a sweaty class]</td><td class="pick">[OFFER 1]</td></tr>
+<tr><td>[Situation: e.g. want something light]</td><td class="pick">[OFFER 1]</td></tr>
+<tr><td>[Situation: e.g. just did strength work]</td><td class="pick">[OFFER 2]</td></tr>
+<tr><td>[Situation: e.g. working toward a goal]</td><td class="pick">[OFFER 2]</td></tr>
+<tr><td>[Situation: e.g. first time, want the easy option]</td><td class="pick">[OFFER 3]</td></tr>
+<tr><td>[Situation: e.g. short on time / skipped a meal]</td><td class="pick">[OFFER 3]</td></tr>
+<tr><td>[Safety situation: e.g. pregnant, injured, on medication]</td><td class="pick">[SAFE OPTION]</td></tr>
+</table>
+</div>
+<div class="photo">[HERO PHOTO: your best real photo of the offer, in your setting]</div>
+</div>
+
+<h2>The [offers]</h2>
+<div class="offers">
+<div class="card"><div class="band c1"><h3>[OFFER 1]</h3><div class="when">[format · size · duration]</div></div>
+<div class="photo">[REAL PHOTO]</div>
+<div class="body">
+<span class="lbl">What it's for</span><p>[One line: the job it does, in plain words, with one real number]</p>
+<span class="lbl">Best for</span><ul><li>[Who / which session]</li><li>[Who / which session]</li></ul>
+<span class="lbl">Pick another if</span><ul><li>[Contraindication or exclusion]</li><li>[Contraindication or exclusion]</li></ul>
+<span class="lbl">Watch-outs</span><span class="tag al">[ALLERGEN / RISK]</span>
+<span class="lbl">From the label / record</span><span class="tag ok">[Certification you hold]</span><span class="tag ok">[One hard number]</span>
+</div></div>
+
+<div class="card"><div class="band c2"><h3>[OFFER 2]</h3><div class="when">[format · size · duration]</div></div>
+<div class="photo">[REAL PHOTO]</div>
+<div class="body">
+<span class="lbl">What it's for</span><p>[One line with one real number]</p>
+<span class="lbl">Best for</span><ul><li>[Who / which session]</li><li>[Who / which session]</li></ul>
+<span class="lbl">Pick another if</span><ul><li>[Exclusion]</li></ul>
+<span class="lbl">Watch-outs</span><span class="tag al">[ALLERGEN / RISK]</span>
+<span class="lbl">From the label / record</span><span class="tag ok">[Certification]</span><span class="tag ok">[Hard number]</span>
+</div></div>
+
+<div class="card"><div class="band c3"><h3>[OFFER 3]</h3><div class="when">[format · size · duration]</div></div>
+<div class="photo">[REAL PHOTO]</div>
+<div class="body">
+<span class="lbl">What it's for</span><p>[One line with one real number]</p>
+<span class="lbl">Best for</span><ul><li>[Who / which session]</li><li>[Who / which session]</li></ul>
+<span class="lbl">Pick another if</span><ul><li>[Exclusion]</li></ul>
+<span class="lbl">Watch-outs</span><span class="tag al">[ALLERGEN / RISK]</span>
+<span class="lbl">From the label / record</span><span class="tag ok">[Certification]</span><span class="tag ok">[Hard number]</span>
+</div></div>
+</div>
+
+<div class="goal"><b>How we match you:</b> [the intake step, e.g. a 60-second check-in that screens out anything unsafe, then suggests the best option for the person and the session].</div>
+
+<div class="foot"><div class="row"><span>[BRAND] · [one-line description]</span><span>Page 1 of 4</span></div><div class="seal">Cleared For Human Performance</div></div>
+</section>
+
+<!-- PAGE 2 · PROOF AND SAFETY: answers "can we trust it?" -->
+<section class="page">
+<div class="top"><div><div class="eyebrow">Standards, risks &amp; safety</div><h1>What's in each [offer], and how we check it</h1></div>
+<div class="sub">For [PARTNER NAME, BRANCH]<br>[BRAND] · [YOUR LOCATION]</div></div>
+
+<h2>What the evidence says</h2>
+<div class="boxes">
+<div class="box"><h4>[Certification you hold, e.g. halal, license, qualification]</h4><div class="on">[Which offers]</div>[Who certified it, as printed. Proof on pages 3-4.]</div>
+<div class="box"><h4>[Risks declared on the label / record]</h4><div class="on">Printed by the manufacturer / issuer</div>[Quote the exact wording.]</div>
+<div class="box"><h4>[OFFER] in numbers</h4><div class="on">[Serving / session unit]</div>[3 to 5 hard numbers, all traceable to a label or record.]</div>
+<div class="box"><h4>Why [after exercise / for this partner]</h4><div class="on">How we choose for each session</div>[One line per offer: situation → why this one.]</div>
+</div>
+
+<h2>[Allergen / risk] chart</h2>
+<table class="matrix">
+<tr><th>[Offer]</th><th>[Risk 1]</th><th>[Risk 2]</th><th>[Risk 3]</th><th>[Risk 4]</th><th>[Risk 5]</th><th>[Risk 6]</th></tr>
+<tr><td><b>[OFFER 1]</b></td><td class="y">Yes</td><td class="n">–</td><td class="n">–</td><td class="n">–</td><td class="n">–</td><td class="n">–</td></tr>
+<tr><td><b>[OFFER 2]</b></td><td class="n">–</td><td class="y">Yes</td><td class="n">–</td><td class="n">–</td><td class="n">–</td><td class="n">–</td></tr>
+<tr><td><b>[OFFER 3]</b></td><td class="n">–</td><td class="n">–</td><td class="y">Yes</td><td class="n">–</td><td class="n">–</td><td class="n">–</td></tr>
+</table>
+
+<h2>What's inside / how it works</h2>
+<table>
+<tr><th style="width:24%">[Offer]</th><th>[Ingredients / steps, copied from the label or your SOP, never from memory]</th></tr>
+<tr><td><b>[OFFER 1]</b></td><td>[…]</td></tr>
+<tr><td><b>[OFFER 2]</b></td><td>[…]</td></tr>
+<tr><td><b>[OFFER 3]</b></td><td>[…]</td></tr>
+</table>
+
+<h2>Safety: who we steer to another option</h2>
+<table>
+<tr><th style="width:42%">If the intake says…</th><th>We do this</th></tr>
+<tr><td>[Condition]</td><td>[Swap or refer]</td></tr>
+<tr><td>[Condition]</td><td>[Swap or refer]</td></tr>
+<tr><td>Severe [allergy / condition] of any kind</td><td>Our team speaks with the person before anything else.</td></tr>
+</table>
+
+<h2>Operating notes</h2>
+<table>
+<tr><th style="width:24%">[Hygiene / cross-contact]</th><td>[How you prevent it]</td></tr>
+<tr><th>[Quality / food safety]</th><td>[How it's prepared, served, stored]</td></tr>
+<tr><th>Claims</th><td>[No health claims. All numbers come from labels / records.]</td></tr>
+</table>
+
+<div class="foot"><div class="row"><span>[BRAND] · [one-line description]</span><span>[Founder name, title] · [WhatsApp number] · Page 2 of 4</span></div><div class="seal">Cleared For Human Performance</div></div>
+</section>
+
+<!-- PAGES 3-4 · THE PROOF: real labels, certificates, credentials -->
+<section class="page">
+<div class="top"><div><div class="eyebrow">[Labels / certificates] · photographed by us</div><h1>[OFFER 1]: the proof</h1></div>
+<div class="sub">For [PARTNER NAME, BRANCH]<br>[BRAND] · [YOUR LOCATION]</div></div>
+<div class="proof">
+<figure><div class="photo">[LABEL / CERTIFICATE PHOTO, cropped to the panel, supplier lines removed]</div><figcaption><b>[Component]</b> · [serving]: [key numbers] · [certification as printed]</figcaption></figure>
+<figure><div class="photo">[LABEL / CERTIFICATE PHOTO]</div><figcaption><b>[Component]</b> · [serving]: [key numbers]</figcaption></figure>
+</div>
+<div class="foot"><div class="row"><span>[BRAND] · [one-line description]</span><span>Page 3 of 4</span></div><div class="seal">Cleared For Human Performance</div></div>
+</section>
+
+<section class="page">
+<div class="top"><div><div class="eyebrow">[Labels / certificates] · photographed by us</div><h1>[OFFER 2] and [OFFER 3]: the proof</h1></div>
+<div class="sub">For [PARTNER NAME, BRANCH]<br>[BRAND] · [YOUR LOCATION]</div></div>
+<div class="proof">
+<figure><div class="photo">[LABEL / CERTIFICATE PHOTO]</div><figcaption><b>[OFFER 2 · component]</b> · [key numbers] · "[declared risk, quoted]"</figcaption></figure>
+<figure><div class="photo">[LABEL / CERTIFICATE PHOTO]</div><figcaption><b>[OFFER 3 · component]</b> · [key numbers] · "[declared risk, quoted]"</figcaption></figure>
+</div>
+<p class="small">[Anything not photographed: "available on request".]</p>
+<div class="foot"><div class="row"><span>[BRAND] · [one-line description]</span><span>Page 4 of 4</span></div><div class="seal">Cleared For Human Performance</div></div>
+</section>
+</body></html>

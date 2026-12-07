@@ -9,7 +9,17 @@
     "id": "MET-T042",
     "name": "JOEYCOACHIE Fuel Dossier",
     "classification": "COMM_OS [CLIENT FACING]",
-    "desc": "B2B dossier positioning Fuel as a system requirement, not a diet."
+    "desc": "B2B dossier positioning Fuel as a system requirement, not a diet.",
+    "files": [
+      {
+        "label": "Partner Dossier template (fill-in page, any business)",
+        "path": "files/MET-T042/partner-dossier-template.html"
+      },
+      {
+        "label": "Worked example: SoFit drink guide (sent 7 Dec 2026)",
+        "path": "files/MET-T042/worked-example-sofit.pdf"
+      }
+    ]
   },
   {
     "id": "SYS-T041",

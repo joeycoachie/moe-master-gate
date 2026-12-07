@@ -12,6 +12,8 @@ Everything else only *reads* from the home. If two places disagree, the home win
 | Clients: sessions, check-ins, portal, health notes | **Client files** (Terminal) | Joey, instructors, clients | The client's portal |
 | Arc cards (how a session runs) | **Armory** (Terminal) | KA-Alex drafts, the card check gates | Instructors, Client Log |
 | Doctrines, protocols, tools, IDs, templates | **Intelligence Archive** (Terminal) → Brain Pack | This Claude Code window, on Joey's `file:` | Every agent, via the Brain Pack |
+| Proposals and dossiers sent to partners | **sales/<partner>/** (source HTML + photos + the sent PDF, named `<partner>-dossier-sent-YYYY-MM-DD.pdf`). Downloads is only the send copy | This Claude Code window | Joey; the Outreach card links the send |
+| Reusable templates and worked examples | **Intelligence Archive → the entry's files** (e.g. MET-T042: Partner Dossier template + SoFit example), shown as OPEN buttons at /ops/archive | This window, on `file:` or after a crucible | Every agent, via the Brain Pack |
 | Settled decisions | **hub/DECISIONS.md** (Terminal, Founder Command) | Only on Joey's `decide:` | Brain Pack, every agent |
 | Daily loops, content briefs, posts, research, lessons | **Protocol Atlas** (claude.ai) | Joey and Aria | Aria's brief |
 | Time | **Google Calendar** | Generated: the outreach feed, plus blocks Joey asks for | Joey, Aria |

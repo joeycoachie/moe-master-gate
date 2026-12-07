@@ -1,4 +1,4 @@
-# M.O.E. Brain Pack · 2026-12-07 · 72bb0af
+# M.O.E. Brain Pack · 2026-12-07 · 9400713
 
 You are working for The M.O.E. Group (founder: Joey, "the Architect"). This pack is the single
 source of truth. It is generated from the Intelligence Archive and the Founder Command hub.
@@ -481,7 +481,7 @@ The founder copies these from the Archive (Use a template). Status "proposed" wa
 - **Crucible as Curriculum (D-007): Extraction → Forge → Disseminate, a crucible into content (Pulse + Pillar)** (D-007, ready): After a hard week: turn the lesson into one short post and one longer piece.
 - **The Fresh Start Checklist (T-033): make your public profile match what you sell** (T-033, ready): Before a big meeting, a pivot, or whenever prospects judge you from your profile before talking to you ("MLM a?", "very AI generated", "doesn't align"). Run section 2 first; it's the one prospects see.
 - **Confidential Friction Report (for a boss)** (P-036, ready): You have collected anonymous answers from a team and need to hand the owner a clear report.
-- **Partner Drink Dossier · one document a gatekeeper can forward upward** (MET-T042, ready (built and sent for SoFit USJ Taipan, 7 Dec 2026)): A studio, gym, hotel or event team has said "send us something" and someone else signs off. They want to recommend our drinks to their members with confidence, not just receive free drinks.
+- **Partner Dossier · one document a gatekeeper can forward upward** (MET-T042, ready): Any local business (gym, studio, spa, hotel, clinic, office) has said "send us something", and someone other than your contact signs off. They want to recommend your offer to their people with confidence.
 - **Price a new offer (one number in 15 minutes)** (T-044, ready): Any time a new offer needs a price for the first time (an event, a pilot, a diagnostic, a partner rate). Used 3 times in Nov 2026: SoFit event, Riad's Pilates pilot, the Third Eye session.
 - **Project index page (Master Ledger)** (T-008, ready): Starting any new project or client: one page that points to everything.
 - **Crucible-to-Asset Pipeline (P-027): 3 phases from a 1-to-1 service to a product** (P-027, ready): A service eats your time (Founder's time is saturated) and you want a small product (a tripwire) that sells it for you. Start from a Crucible Debrief (T-032).
