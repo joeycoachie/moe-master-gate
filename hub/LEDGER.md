@@ -171,3 +171,6 @@ Add a line after every push or deploy, any DNS or domain change, any database mi
 - 2026-12-07 · M.O.E. Terminal · Outreach library V8, V9, V11 rewritten on founder's yes: members pay RM18 / studio pays nothing, a short guide instead of a deck, one ask. CHASE first email sent by founder (custom, not V8) · 745798e
 - 2026-12-07 · M.O.E. Terminal · Peak wing + Sofitel Recovery Day / guest-training proposals committed to sales/ (as sent). Founder: FLOW + acai smoothie photo shoot done and the full SoFit PDF sent to Alisa · f747af6
 - 2026-12-07 · M.O.E. Terminal · Sofitel guest consultation + disclaimer (2 pages: T-027 guest version, health check, agreement, PDPA notice, signatures) in sales/sofitel-proposal, PDF in Downloads, ready for when the guest confirms. Founder decided QR-page voucher = 25% off first drink (DECISIONS)
+- 2026-12-07 · M.O.E. Terminal · Founder ran the pending SQL: database/25 + 24 (Station 07 saves postural checks) and 26 step 0 (LOG: CALL / VISIT work); README updated
+- 2026-12-07 · RECUP.STN · Founder ran Health Bar SQL section 9 (check-ins now keep 90-day goal, referral, notes)
+- 2026-12-07 · RECUP.STN · QR / name-card page live: https://joeycoachie.github.io/recup-station-/link.html (Partner first, WhatsApp buttons with pre-filled messages, 25% first-drink pop-up, save contact; ?src=card|qr|ig tags each message) · 2b3cb57

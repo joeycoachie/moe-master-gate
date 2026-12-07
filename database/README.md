@@ -34,8 +34,10 @@ File 10 adds 4 real client names at the end; delete those lines when building a 
 | 22 | client_packages | Session packages: sessions left, payment due, last updated (portal corner + client file) | in use (run 2 Nov) |
 | 23 | custom_requests | 'Something else in mind?' free-text programme requests from the portal | **to run** (2 Nov) |
 
-| 24 | station07_postural_fix | Station 07 fix: 3 missing columns added, public reads closed (instructors can still log). Real-client seed files are kept off the repo | **to run** (10 Nov) |
+| 24 | station07_postural_fix | Station 07 fix: 3 missing columns added, public reads closed (instructors can still log). Real-client seed files are kept off the repo | run 7 Dec 2026 (after 25) |
 
-| 25 | postural_rebuild | Live postural table was a different old version (findings = uuid): rebuilt while empty, insert-only for the public key | **to run** (10 Nov) |
+| 25 | postural_rebuild | Live postural table was a different old version (findings = uuid): rebuilt while empty, insert-only for the public key | run 7 Dec 2026 |
 
-New SQL goes here as `26_<name>.sql`, with a row in this table.
+| 26 | outreach_16nov | Outreach events accept call/visit (step 0). The rest (16 Nov next steps) is out of date | step 0 only, run 7 Dec 2026; **do not run the rest** |
+
+New SQL goes here as `27_<name>.sql`, with a row in this table.
