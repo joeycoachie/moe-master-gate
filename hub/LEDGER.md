@@ -174,3 +174,4 @@ Add a line after every push or deploy, any DNS or domain change, any database mi
 - 2026-12-07 · M.O.E. Terminal · Founder ran the pending SQL: database/25 + 24 (Station 07 saves postural checks) and 26 step 0 (LOG: CALL / VISIT work); README updated
 - 2026-12-07 · RECUP.STN · Founder ran Health Bar SQL section 9 (check-ins now keep 90-day goal, referral, notes)
 - 2026-12-07 · RECUP.STN · QR / name-card page live: https://joeycoachie.github.io/recup-station-/link.html (Partner first, WhatsApp buttons with pre-filled messages, 25% first-drink pop-up, save contact; ?src=card|qr|ig tags each message) · 2b3cb57
+- 2026-12-07 · RECUP.STN · QR / name-card page switched to the Recup palette (orange on cream, Barlow Condensed + IBM Plex), checked at 390px · c21f72d
