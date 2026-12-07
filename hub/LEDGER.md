@@ -169,3 +169,4 @@ Add a line after every push or deploy, any DNS or domain change, any database mi
 - 2026-12-07 · Intelligence Archive · RUN IN CLAUDE on every template at /ops/archive: type your situation, one tap copies Brain Pack + template + situation and opens Claude (founder chose the free one-paste route over a paid API) · 6ed0618
 - 2026-12-07 · M.O.E. Terminal · Pump (Alex) replied 5 Dec: will show bosses, maybe visit this month; card next step = offer Tue 15 / Thu 17 Dec tasting, nudge Mon 21 Dec
 - 2026-12-07 · M.O.E. Terminal · Outreach library V8, V9, V11 rewritten on founder's yes: members pay RM18 / studio pays nothing, a short guide instead of a deck, one ask. CHASE first email sent by founder (custom, not V8) · 745798e
+- 2026-12-07 · M.O.E. Terminal · Peak wing + Sofitel Recovery Day / guest-training proposals committed to sales/ (as sent). Founder: FLOW + acai smoothie photo shoot done and the full SoFit PDF sent to Alisa · f747af6
