@@ -77,6 +77,34 @@ With a plain cup + lid (about RM0.20, Aura's research), THE FLOW costs about **R
 - Optional lever for big events: an event version of THE FLOW without collagen costs about RM7.08 per cup (collagen is the most expensive ingredient). Only if the founder agrees it is still the same drink promise.
 
 
+## Road C · the studio runs its own bar (we supply + train) · DRAFT 8 Dec 2026, founder to approve
+
+First case: Pump Fitness, Pavilion Damansara Heights (opening January 2027, bar area on site, own F&B/sales team, classes).
+Founder (8 Dec): Pump's F&B or sales team runs the bar; Joey supplies all stock and trains the team (sales script, making the drinks, matching a drink to the workout of the day). Stock comes from Joey, not the Health Bar. Menu = our menu. Loyalty = RECUP.STN Ascension ladder, first drink 10%.
+
+**What the research says (8 Dec, vendor sources, indicative only):**
+- Gym keeps 15–25% of gross when an outside operator brings product AND staff (revenue-share model).
+- Gym front-desk retail runs 40–55% margin when the gym buys and sells the product itself (our Road C).
+- A supplier selling to gyms wholesale keeps about 30–35%.
+- KL retail anchors: ready-to-drink protein shakes RM8–15; healthy refreshments RM19–22 a head.
+- No KL source publishes in-gym shake prices: ask Pump what they plan to charge before we set the wholesale price.
+
+**The hard truth on margins:** THE FLOW costs RM11.67 a cup. At an RM18–20 shelf price there isn't room for two businesses to profit on it. THE BUILD (RM7.88) can carry a bar. So Road C money comes from the set-up fee and the packages, not from drink margin.
+
+**Draft numbers (founder to set):**
+| Item | Draft | Why |
+|---|---|---|
+| One-time bar set-up + staff training | **RM1,500** | Menu card, workout-matching card, sales script, 2 training sessions, check-in QR + Ascension cards. Same figure as the parked T-044 handover fee |
+| THE BUILD, per serving (we supply) | **RM11** | Cost RM7.88 → we keep ~RM3.10 (28%). Pump sells at RM18–20 and keeps RM7–9 (39–45%, inside the gym retail range) |
+| THE FLOW, per serving | **RM14**, or a no-collagen bar version at **RM10** | Full FLOW leaves us ~RM2.30; the no-collagen version costs ~RM7.08. Needs the founder's yes that it is still the same promise |
+| Acai Berry Smoothie, per serving | **[cost unknown]** | Add the recipe cost to the terminal calculator first |
+| Minimum order | **[60 servings a month?]** | Stock shelf life and our delivery time |
+| Shelf-price floor at the studio | **RM18** | Never below the Health Bar member price, so the two venues don't undercut each other |
+
+**Opening month (Joey on site):** sell our nutrition programmes to Pump members (our revenue). Help close Pump's PT packages only on a written referral fee, never for free (founder to set the %, e.g. 10%).
+
+**Bridge:** Pump has 4 founders and investors and is opening a new club. After the bar runs, the Kinetic offer (one coaching standard across their coaches) is the bigger deal (DECISIONS 20 Oct: drinks first, the system second).
+
 ## Proof numbers (Health Bar member log, founder's sheet, Jan–Jul 2026)
 
 Source: the Health Bar Member_Log sheet + the digital check-in cockpit (Apps Script). The founder says it may not be fully accurate, and logging stopped after July.
