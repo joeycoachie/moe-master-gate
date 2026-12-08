@@ -183,3 +183,4 @@ Add a line after every push or deploy, any DNS or domain change, any database mi
 - 2026-12-08 · Founder Command · Found: SYS-T059 B2B card QR → moe-hub-9n57.vercel.app → /joey (works); the printed MOE-GATE.XYZ has no DNS (typing it fails)
 - 2026-12-08 · RECUP.STN · Health Bar page first-drink offer 25% → 10% (founder: Ascension ladder cup 1), DECISIONS updated. TRIBE corrected: 2 emails delivered, last touch Mon 14 Dec. DealStreet follow-up sent by founder
 - 2026-12-08 · RECUP.STN · Pricing: Road C draft (studio runs its own bar; we supply stock + train staff), first case Pump; set-up RM1,500 + per-serving prices await founder · 58e8389
+- 2026-12-08 · RECUP.STN · Founder: Pump proposal = brief, aim is a sit-down with the founders; RM18 standard only, Road C stays draft (DECISIONS)

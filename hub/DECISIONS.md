@@ -142,3 +142,7 @@ Newest at the top within each section.
 ## 2026-12-08 · First-drink offer → 10% (replaces 7 Dec 25%)
 - Founder: "stick with 10% and RECUP.STN Ascension model". The Health Bar page offer is 10% off the first drink, so it sits at cup 1 of the Ascension ladder (10% → Nitric → Buddy free → 20% + activation → 25% + kit) instead of jumping to the cup-5 reward.
 - Pump and other studios use the same ladder unless a different structure is agreed for that venue.
+
+## 2026-12-08 · Pump: brief first, structure later
+- Founder: the Pump proposal stays brief and simple, with one goal: a sit-down with Pump's founders and directors before their opening. Learn how they structure collaborations before setting terms.
+- Only price mentioned: RM18 a cup (the standard). Road C numbers in hub/RECUP_PRICING.md stay DRAFT; nothing else changes yet.
