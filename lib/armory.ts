@@ -156,6 +156,26 @@ export const ARMORY_PROTOCOLS: ArmoryProtocol[] = [
     source: 'KA-Alex (KIN-T072), 25 Nov 2026. Passed card check. Terminal edit: Unwind M1 "Box-Breath" renamed "Slow-Exhale" (the cue is 4s in, 6s out, not box breathing)',
     addedOn: '2026-11-25',
   },
+  {
+    id: 'KIN-P022_W1',
+    arc: 'KIN-P022 — Kinetic Hyrox Hybrid',
+    week: 1,
+    title: '9-Step Chipper + Pilates Joint Armor',
+    focus: 'Run 1km → Thrusters → Heavy Rows → Run → Devil Press → RDL → Lunges → Farmers Carry → Rest, each made zero-impact (vertical shins, 30° soft-knee hinge, forearm/Zercher carries); Doubles "You Go, I Go" mode',
+    doctrine: 'SYS-D022 V2.3',
+    source: 'movement_os_kin_p022_w1_kinetic_hyrox_hybrid.html, founder upload 8 Dec 2026. Terminal edits: Jumpboard swap-ins removed from Step 01 and Step 04 (registry rule: a Jumpboard series is its own station, never an alternative); Step 04 default now Slider Sled-Sprint',
+    addedOn: '2026-12-08',
+  },
+  {
+    id: 'KIN-P023_W1',
+    arc: 'KIN-P023 — Posterior Glide & Lateral Shelf',
+    week: 1,
+    title: 'Posterior Glide, Lateral Shelf & Articulation',
+    focus: 'Reformer Running, Mid-Back → Hundred, Leg Circles → Low-Knee Scooter and Side-Lying Upper Glute Shelf → Semi-Circle → Ladder Barrel side-waist and hip-flexor release; 3-pax studio flow',
+    doctrine: 'SYS-D022 V2.3',
+    source: 'movement_os_kin_p023_w1_posterior_glide_lateral_shelf.html, founder upload 8 Dec 2026. Passed card check. Terminal edit: typo "Pedal Pedal" fixed',
+    addedOn: '2026-12-08',
+  },
 ];
 
 // What a client sees in their portal: outcome language, never the clinical label.

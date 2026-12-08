@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movement OS | KIN-P022 W1 (Kinetic Hyrox Hybrid)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;800&family=Playfair+Display:ital,wght@0,600;1,400&family=JetBrains+Mono:wght@400;500;700&display=swap');
+        
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background-color: #050505; 
+            color: #ffffff; 
+            -webkit-font-smoothing: antialiased;
+        }
+        h1, h2, h3, .font-serif { font-family: 'Playfair Display', serif; }
+        .font-mono, .clock-display { font-family: 'JetBrains Mono', 'Courier New', monospace; }
+        
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #050505; }
+        ::-webkit-scrollbar-thumb { background: #333333; border-radius: 0; }
+        ::-webkit-scrollbar-thumb:hover { background: #555555; }
+        
+        .phase-content { display: none; }
+        .phase-content.active { display: block; animation: fadeIn 0.25s ease-out; }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* OVERRIDE MODULES (SYS-D022 V2.3 Standard) */
+        .override-module { display: none; }
+        body.ra-active .ra-module { display: block; animation: fadeIn 0.25s ease-in; }
+        body.nerve-active .nerve-module { display: block; animation: fadeIn 0.25s ease-in; }
+        body.clavicle-active .clavicle-module { display: block; animation: fadeIn 0.25s ease-in; }
+        body.arch-active .arch-module { display: block; animation: fadeIn 0.25s ease-in; }
+
+        .override-btn { transition: all 0.2s; }
+        .override-btn.active.ra-btn { background-color: #1e3a8a; border-color: #3b82f6; color: #ffffff; }
+        .override-btn.active.nerve-btn { background-color: #4c1d95; border-color: #8b5cf6; color: #ffffff; }
+        .override-btn.active.clavicle-btn { background-color: #701a75; border-color: #d946ef; color: #ffffff; }
+        .override-btn.active.arch-btn { background-color: #064e3b; border-color: #10b981; color: #ffffff; }
+
+        input[type="checkbox"] {
+            appearance: none; background-color: #050505; margin: 0; font: inherit; color: currentColor;
+            width: 1.25em; height: 1.25em; border: 1px solid #333333; display: grid; place-content: center;
+            border-radius: 0; flex-shrink: 0; cursor: pointer;
+        }
+        input[type="checkbox"]::before {
+            content: ""; width: 0.65em; height: 0.65em; transform: scale(0); transition: 120ms transform ease-in-out;
+            box-shadow: inset 1em 1em #00e5ff; background-color: #00e5ff; transform-origin: center;
+            clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+        }
+        input[type="checkbox"]:checked::before { transform: scale(1); }
+        input[type="checkbox"]:checked { border-color: #00e5ff; }
+
+        select, input[type="number"] {
+            background-color: #111111; border: 1px solid #333333; color: #ffffff;
+            font-family: 'JetBrains Mono', monospace; outline: none; transition: border-color 0.2s;
+        }
+        select:focus, input[type="number"]:focus { border-color: #00e5ff; }
+        select {
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300e5ff' stroke-width='2' stroke-linecap='square'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-repeat: no-repeat; background-position: right 0.65rem center; background-size: 0.9rem;
+        }
+    </style>
+</head>
+<body class="h-screen flex flex-col md:flex-row overflow-hidden">
+
+    <aside class="w-full md:w-80 border-b md:border-b-0 md:border-r border-[#333333] bg-[#050505] p-6 flex flex-col overflow-y-auto shrink-0 z-20">
+        <div class="mb-6 border-b border-[#222222] pb-5">
+            <div class="flex items-center justify-between mb-2">
+                <p class="text-[10px] font-mono tracking-widest text-[#00e5ff] font-bold uppercase">Protocol // SYS-D022 V2.3</p>
+                <span class="text-[10px] font-mono px-2 py-0.5 border border-[#f59e0b] bg-[#181005] text-amber-300">HYROX HYBRID</span>
+            </div>
+            <h1 class="text-2xl text-white">KIN-P022_W1</h1>
+            <p class="text-xs text-gray-400 mt-1">Kinetic Hyrox Hybrid: 9-Step Chipper</p>
+        </div>
+
+        <!-- FLOW CLOCK -->
+        <div class="mb-6 border border-[#333333] bg-[#0a0a0a] p-4">
+            <div class="flex justify-between items-center mb-2">
+                <h3 class="text-[10px] font-mono uppercase tracking-widest text-gray-500">Race & Flow Clock</h3>
+                <span id="clockPhaseHint" class="text-[10px] font-mono text-[#00e5ff]">PHASE 1 TARGET: 0-10M</span>
+            </div>
+            <div id="timerDisplay" class="clock-display text-3xl text-white mb-4 text-center tracking-widest">00:00</div>
+            <div class="flex space-x-2">
+                <button id="startBtn" onclick="toggleTimer()" class="flex-1 border border-[#333333] bg-[#111111] hover:bg-[#222222] transition-colors py-2 text-xs font-mono font-semibold tracking-wider">START</button>
+                <button onclick="resetTimer()" class="flex-1 border border-[#333333] bg-[#050505] hover:bg-[#1a1a1a] transition-colors py-2 text-xs font-mono font-semibold tracking-wider text-gray-500">RESET</button>
+            </div>
+        </div>
+
+        <!-- CLASS & HARDWARE MATRIX -->
+        <div class="mb-6 border border-[#333333] p-4 bg-[#0a0a0a] space-y-4">
+            <div class="flex justify-between items-center border-b border-[#222222] pb-2">
+                <h3 class="text-[10px] font-mono uppercase tracking-widest text-[#00e5ff] font-bold">Class & Hardware Matrix</h3>
+                <button onclick="autoOptimizeEquipment()" class="text-[9px] font-mono uppercase tracking-wider px-2 py-0.5 border border-[#00e5ff] text-[#00e5ff] hover:bg-[#00e5ff] hover:text-black transition-colors">AUTO-FIT</button>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2">
+                <div>
+                    <label class="block text-[9px] font-mono uppercase text-gray-500 mb-1">Class Pax</label>
+                    <select id="paxCount" onchange="updateLogistics()" class="w-full text-xs px-2 py-1.5 appearance-none">
+                        <option value="1">1 Pax (Solo)</option>
+                        <option value="2" selected>2 Pax (Doubles)</option>
+                        <option value="3">3 Pax (Trio)</option>
+                        <option value="4">4 Pax (2 Teams)</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-[9px] font-mono uppercase text-gray-500 mb-1">Structure</label>
+                    <select id="flowFormat" onchange="updateLogistics()" class="w-full text-xs px-2 py-1.5 appearance-none">
+                        <option value="doubles" selected>Doubles (You Go, I Go)</option>
+                        <option value="circuit">Station Rotation</option>
+                        <option value="sync">Synchronized</option>
+                    </select>
+                </div>
+            </div>
+
+            <div>
+                <span class="block text-[9px] font-mono uppercase text-gray-500 mb-2">Studio Apparatus Available</span>
+                <div class="grid grid-cols-2 gap-2 text-xs font-mono">
+                    <div class="flex items-center justify-between border border-[#222222] bg-[#111111] px-2 py-1">
+                        <span class="text-gray-300 text-[10px]">REF</span><input id="inv-reformer" type="number" min="0" max="8" value="2" onchange="updateLogistics()" class="w-10 bg-black border border-[#333333] text-center text-white text-xs py-0.5">
+                    </div>
+                    <div class="flex items-center justify-between border border-[#222222] bg-[#111111] px-2 py-1">
+                        <span class="text-gray-300 text-[10px]">CAD</span><input id="inv-cadillac" type="number" min="0" max="8" value="1" onchange="updateLogistics()" class="w-10 bg-black border border-[#333333] text-center text-white text-xs py-0.5">
+                    </div>
+                    <div class="flex items-center justify-between border border-[#222222] bg-[#111111] px-2 py-1">
+                        <span class="text-gray-300 text-[10px]">CHR</span><input id="inv-chair" type="number" min="0" max="8" value="1" onchange="updateLogistics()" class="w-10 bg-black border border-[#333333] text-center text-white text-xs py-0.5">
+                    </div>
+                    <div class="flex items-center justify-between border border-[#222222] bg-[#111111] px-2 py-1">
+                        <span class="text-gray-300 text-[10px]">JMP</span><input id="inv-jumpboard" type="number" min="0" max="8" value="1" onchange="updateLogistics()" class="w-10 bg-black border border-[#333333] text-center text-white text-xs py-0.5">
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex gap-2">
+                <button onclick="setGlobalPreset('apparatus')" class="flex-1 border border-[#333333] bg-[#111111] hover:border-[#00e5ff] py-1.5 text-[10px] font-mono uppercase tracking-wider text-gray-300 transition-colors">STUDIO PRESET</button>
+                <button onclick="setGlobalPreset('mat')" class="flex-1 border border-[#333333] bg-[#111111] hover:border-[#00e5ff] py-1.5 text-[10px] font-mono uppercase tracking-wider text-gray-300 transition-colors">MAT / PROPS</button>
+            </div>
+
+            <!-- V2.3 FULL TRIAGE PROTOCOL LIBRARY -->
+            <div class="pt-2 space-y-2 border-t border-[#222222]">
+                <h3 class="text-[10px] font-mono uppercase tracking-widest text-[#00e5ff] font-bold mb-2">Triage Protocol Library</h3>
+                <div class="grid grid-cols-1 gap-2">
+                    <button id="raToggleBtn" onclick="toggleOverride('ra')" class="override-btn ra-btn w-full border border-[#333333] bg-[#111111] py-2 text-[10px] font-mono font-bold tracking-wider text-gray-400 text-left px-3">
+                        [ ] RA / GRIP OVERRIDE
+                    </button>
+                    <button id="nerveToggleBtn" onclick="toggleOverride('nerve')" class="override-btn nerve-btn w-full border border-[#333333] bg-[#111111] py-2 text-[10px] font-mono font-bold tracking-wider text-gray-400 text-left px-3">
+                        [ ] NERVE / KNEE SHEAR
+                    </button>
+                    <button id="clavicleToggleBtn" onclick="toggleOverride('clavicle')" class="override-btn clavicle-btn w-full border border-[#333333] bg-[#111111] py-2 text-[10px] font-mono font-bold tracking-wider text-gray-400 text-left px-3">
+                        [ ] ACUTE CLAVICLE / PEC FLUSH
+                    </button>
+                    <button id="archToggleBtn" onclick="toggleOverride('arch')" class="override-btn arch-btn w-full border border-[#333333] bg-[#111111] py-2 text-[10px] font-mono font-bold tracking-wider text-gray-400 text-left px-3">
+                        [ ] PRONATION / ARCH TENSION
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <nav class="flex-1 space-y-2.5" id="nav-menu">
+            <button onclick="switchPhase('primer')" id="nav-primer" class="nav-btn w-full text-left p-3.5 border border-[#00e5ff] bg-[#111111] transition-colors">
+                <span class="text-[10px] font-mono text-[#00e5ff] block mb-0.5">0:00 - 10:00 // PHASE 1</span>
+                <span class="font-semibold text-sm tracking-wide block">1. Primer (Ignition + Step 01 Run)</span>
+            </button>
+            <button onclick="switchPhase('anchor')" id="nav-anchor" class="nav-btn w-full text-left p-3.5 border border-[#333333] hover:border-gray-500 transition-colors">
+                <span class="text-[10px] font-mono text-gray-500 block mb-0.5">10:00 - 25:00 // PHASE 2</span>
+                <span class="font-semibold text-sm tracking-wide block">2. Anchor (Steps 02, 03 & 04)</span>
+            </button>
+            <button onclick="switchPhase('crucible')" id="nav-crucible" class="nav-btn w-full text-left p-3.5 border border-[#333333] hover:border-gray-500 transition-colors">
+                <span class="text-[10px] font-mono text-gray-500 block mb-0.5">25:00 - 45:00 // PHASE 3</span>
+                <span class="font-semibold text-sm tracking-wide block">3. Crucible (Steps 05, 06, 07 & 08)</span>
+            </button>
+            <button onclick="switchPhase('unwind')" id="nav-unwind" class="nav-btn w-full text-left p-3.5 border border-[#333333] hover:border-gray-500 transition-colors">
+                <span class="text-[10px] font-mono text-gray-500 block mb-0.5">45:00 - 55:00 // PHASE 4</span>
+                <span class="font-semibold text-sm tracking-wide block">4. Unwind (Step 09 Rest & Flush)</span>
+            </button>
+            <button onclick="switchPhase('audit')" id="nav-audit" class="nav-btn w-full text-left p-3.5 border border-[#f59e0b] bg-[#181005] hover:border-[#00e5ff] transition-colors">
+                <span class="text-[10px] font-mono text-[#f59e0b] font-bold block mb-0.5">POST-RACE // PHASE 5</span>
+                <span class="font-semibold text-sm tracking-wide block">5. Race Audit & Somatic Loop</span>
+            </button>
+        </nav>
+    </aside>
+
+    <main class="flex-1 bg-[#050505] p-6 md:p-12 overflow-y-auto" id="content-area">
+        
+        <!-- COMMANDER'S INTENT -->
+        <div class="mb-8 border border-[#333333] bg-[#0a0a0a] p-6 border-l-4 border-l-[#f59e0b]">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-[#222222]">
+                <div>
+                    <span class="text-[10px] font-mono uppercase tracking-widest text-[#f59e0b] font-bold block mb-1">Commander's Intent // KIN-P022 W1 (Intro to Hyrox Hybrid)</span>
+                    <h2 class="text-xl md:text-2xl text-white">9-Step Linear Race Chipper + Pilates Joint Armor</h2>
+                </div>
+                <div class="flex items-center gap-3 shrink-0">
+                    <div class="border border-[#333333] bg-[#111111] px-3 py-2 text-right">
+                        <span class="text-[9px] font-mono text-gray-500 uppercase block">Race Format</span>
+                        <span class="text-xs font-mono text-[#f59e0b]">9-Step Chipper ("You Go, I Go")</span>
+                    </div>
+                    <div class="border border-[#333333] bg-[#111111] px-3 py-2 text-right">
+                        <span class="text-[9px] font-mono text-gray-500 uppercase block">Clinical Filter</span>
+                        <span class="text-xs font-mono text-[#00e5ff]">Zero Impact // Vertical Shins</span>
+                    </div>
+                </div>
+            </div>
+            <p class="text-xs text-gray-300 mt-4 leading-relaxed">
+                <strong class="text-white font-mono uppercase">The Linear Hybrid Doctrine:</strong> Combines the clear, easy-to-follow 9-step Hyrox race chipper (<strong class="text-white">01. Run 1km → 02. Thrusters 20 → 03. Heavy Seated Rows 20 → 04. Run 1km → 05. Devil Press 10 → 06. RDL 12 → 07. Walking Lunges 20 → 08. Heavy Farmers Carry 100m → 09. Rest 2 Mins</strong>) with clinical Pilates joint armor. High-impact running, deep forward squats, straight-leg RDLs, and heavy finger-grip carries are upgraded into zero-impact cardio bursts, vertical-shin box thrusters, 30° soft-knee hinges, low-knee scooters, and forearm/Zercher/slider carries—with expanded <strong class="text-[#00e5ff]">Mat & Props</strong> variations at every station.
+            </p>
+        </div>
+
+        <!-- 9-STEP LINEAR CHIPPER BOARD (AT-A-GLANCE RACE SEQUENCE) -->
+        <div class="mb-8 border border-[#333333] bg-[#0a0a0a] p-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 mb-4 border-b border-[#222222]">
+                <span class="text-[10px] font-mono uppercase tracking-widest text-[#f59e0b] font-bold">9-Step Linear Chipper Board // Tap Any Step to Jump</span>
+                <span class="text-[10px] font-mono text-gray-400">Doubles: Split Reps 50/50 ("You Go, I Go") // Click MAT / PROPS in Sidebar for Zero-Apparatus Mode</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-9 gap-2 text-[11px] font-mono">
+                <button onclick="switchPhase('primer')" class="text-left p-2.5 bg-[#111111] border border-[#222222] hover:border-[#00e5ff] transition-colors"><span class="text-[#f59e0b] font-bold block">01. RUN (1km)</span><span class="text-gray-300 text-[10px]">45s Pedal / March</span></button>
+                <button onclick="switchPhase('anchor')" class="text-left p-2.5 bg-[#111111] border border-[#222222] hover:border-[#00e5ff] transition-colors"><span class="text-[#f59e0b] font-bold block">02. THRUSTER</span><span class="text-gray-300 text-[10px]">20 Reps (Box)</span></button>
+                <button onclick="switchPhase('anchor')" class="text-left p-2.5 bg-[#111111] border border-[#222222] hover:border-[#00e5ff] transition-colors"><span class="text-[#f59e0b] font-bold block">03. ROW</span><span class="text-gray-300 text-[10px]">20 Heavy Seated</span></button>
+                <button onclick="switchPhase('anchor')" class="text-left p-2.5 bg-[#111111] border border-[#222222] hover:border-[#00e5ff] transition-colors"><span class="text-[#f59e0b] font-bold block">04. RUN (1km)</span><span class="text-gray-300 text-[10px]">45s Burst / Sled</span></button>
+                <button onclick="switchPhase('crucible')" class="text-left p-2.5 bg-[#111111] border border-[#f59e0b] hover:border-[#00e5ff] transition-colors"><span class="text-[#f59e0b] font-bold block">05. DEVIL PRESS</span><span class="text-gray-300 text-[10px]">10 Clinical Reps</span></button>
+                <button onclick="switchPhase('crucible')" class="text-left p-2.5 bg-[#111111] border border-[#222222] hover:border-[#00e5ff] transition-colors"><span class="text-[#f59e0b] font-bold block">06. RDL</span><span class="text-gray-300 text-[10px]">12 Soft-Knee</span></button>
+                <button onclick="switchPhase('crucible')" class="text-left p-2.5 bg-[#111111] border border-[#222222] hover:border-[#00e5ff] transition-colors"><span class="text-[#f59e0b] font-bold block">07. LUNGES</span><span class="text-gray-300 text-[10px]">20 Scooter/Step</span></button>
+                <button onclick="switchPhase('crucible')" class="text-left p-2.5 bg-[#111111] border border-[#222222] hover:border-[#00e5ff] transition-colors"><span class="text-[#f59e0b] font-bold block">08. CARRY</span><span class="text-gray-300 text-[10px]">100m / 10 Laps</span></button>
+                <button onclick="switchPhase('unwind')" class="text-left p-2.5 bg-[#0a192f] border border-[#00e5ff] hover:border-white transition-colors"><span class="text-[#00e5ff] font-bold block">09. REST</span><span class="text-gray-300 text-[10px]">2 Min + Unwind</span></button>
+            </div>
+        </div>
+
+        <div id="logisticsBanner" class="mb-8 border border-[#333333] bg-[#111111] p-5"></div>
+        <div id="dynamic-phase-view" class="phase-content active"></div>
+
+        <!-- PHASE 5: RACE AUDIT -->
+        <div id="audit-phase-view" class="phase-content">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-8 border-b border-[#222222] pb-6 gap-4">
+                <div>
+                    <span class="text-[10px] font-mono uppercase tracking-widest text-[#f59e0b] block mb-1">Phase 5 // Post-Race Telemetry</span>
+                    <h2 class="text-4xl text-white">Kinetic Hyrox Gate Audit</h2>
+                </div>
+                <button onclick="copyAuditReport()" id="copyAuditBtn" class="border border-[#00e5ff] bg-[#0a192f] hover:bg-[#00e5ff] hover:text-black text-[#00e5ff] transition-colors px-5 py-2.5 text-xs font-mono font-bold uppercase tracking-wider">
+                    COPY TELEMETRY REPORT
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+                <div class="bg-[#111111] border border-[#333333] p-8 space-y-6">
+                    <h3 class="text-xl text-white border-b border-[#222222] pb-3">1. Technical Gate Verification</h3>
+                    <div class="space-y-4">
+                        <div class="p-4 border border-[#222222] bg-[#0a0a0a]">
+                            <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-2 mb-2">
+                                <span class="text-xs font-mono text-[#00e5ff] font-bold uppercase">Gate 01: Vertical-Shin & Soft-Knee Integrity</span>
+                                <select id="gate1-status" onchange="evaluateAuditLoop()" class="bg-[#111111] border border-[#333333] text-xs font-mono text-white px-3 py-1.5 pr-8 appearance-none">
+                                    <option value="">-- Select Gate Result --</option>
+                                    <option value="pass">PASSED (Zero knee shear in Thrusters/Lunges; 30° knee in RDL)</option>
+                                    <option value="fail">FAIL: Knees drifted forward or locked straight under fatigue</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="p-4 border border-[#222222] bg-[#0a0a0a]">
+                            <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-2 mb-2">
+                                <span class="text-xs font-mono text-[#00e5ff] font-bold uppercase">Gate 02: Trunk & Scapular Lock Under Load</span>
+                                <select id="gate2-status" onchange="evaluateAuditLoop()" class="bg-[#111111] border border-[#333333] text-xs font-mono text-white px-3 py-1.5 pr-8 appearance-none">
+                                    <option value="">-- Select Gate Result --</option>
+                                    <option value="pass">PASSED (Shoulders level on Carry; ribs knitted on Devil Press)</option>
+                                    <option value="fail">FAIL: Upper traps shrugged or low back arched on overhead press</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="p-4 border border-[#222222] bg-[#0a0a0a]">
+                            <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-2 mb-2">
+                                <span class="text-xs font-mono text-[#00e5ff] font-bold uppercase">Gate 03: Cardiac Pacing & Override Protection</span>
+                                <select id="gate3-status" onchange="evaluateAuditLoop()" class="bg-[#111111] border border-[#333333] text-xs font-mono text-white px-3 py-1.5 pr-8 appearance-none">
+                                    <option value="">-- Select Gate Result --</option>
+                                    <option value="pass">PASSED (Conversational pace held + zero joint/nerve flare)</option>
+                                    <option value="fail">FAIL: Breath holding or override symptoms triggered</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-[#111111] border border-[#333333] p-8 space-y-6">
+                    <h3 class="text-xl text-white border-b border-[#222222] pb-3">2. Somatic Body Interrogation</h3>
+                    <div class="space-y-3">
+                        <label class="flex items-start gap-3 p-3 border border-[#222222] bg-[#0a0a0a] cursor-pointer hover:border-[#00e5ff] transition-colors">
+                            <input type="checkbox" id="som-target" onchange="evaluateAuditLoop()">
+                            <div>
+                                <span class="text-xs font-mono font-bold text-[#00e5ff] uppercase block">Target Hit: Athletic Heart Rate + Clean Glute/Core Fatigue</span>
+                                <span class="text-[11px] text-gray-400">Clients finished energized with zero joint soreness.</span>
+                            </div>
+                        </label>
+                        <label class="flex items-start gap-3 p-3 border border-[#222222] bg-[#0a0a0a] cursor-pointer hover:border-red-500 transition-colors">
+                            <input type="checkbox" id="som-knee-nerve" onchange="evaluateAuditLoop()">
+                            <div>
+                                <span class="text-xs font-mono font-bold text-red-400 uppercase block">Knee / Nerve Alert: Anterior Ache or Popliteal Pull</span>
+                                <span class="text-[11px] text-gray-400">Swap lunges for Reformer Scooter and higher box height next session.</span>
+                            </div>
+                        </label>
+                        <label class="flex items-start gap-3 p-3 border border-[#222222] bg-[#0a0a0a] cursor-pointer hover:border-amber-500 transition-colors">
+                            <input type="checkbox" id="som-arch" onchange="evaluateAuditLoop()">
+                            <div>
+                                <span class="text-xs font-mono font-bold text-amber-400 uppercase block">Arch / Heel Alert: Plantar Tension During Run or Carry</span>
+                                <span class="text-[11px] text-gray-400">Keep Run bursts on Reformer/Chair and enforce Tripod foot doming.</span>
+                            </div>
+                        </label>
+                        <label class="flex items-start gap-3 p-3 border border-[#222222] bg-[#0a0a0a] cursor-pointer hover:border-blue-500 transition-colors">
+                            <input type="checkbox" id="som-grip" onchange="evaluateAuditLoop()">
+                            <div>
+                                <span class="text-xs font-mono font-bold text-blue-400 uppercase block">Grip / Clavicle Alert: Finger Fatigue or Anterior Shoulder Pull</span>
+                                <span class="text-[11px] text-gray-400">Keep Zercher/Slider carries and chest-level presses for Week 2.</span>
+                            </div>
+                        </label>
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-mono uppercase text-gray-500 mb-2">Chipper Time, Weights Used & Partner Notes</label>
+                        <textarea id="auditNotes" oninput="evaluateAuditLoop()" rows="2" placeholder="e.g., Completed 9-step chipper in 24:30; Pax A used Zercher carry + 30° RDL; Pax B used Slider Sled-Drag..." class="w-full bg-[#050505] border border-[#333333] p-3 text-xs text-white font-mono outline-none focus:border-[#00e5ff]"></textarea>
+                    </div>
+                </div>
+            </div>
+            <div id="auditVerdictBox" class="border border-[#00e5ff] bg-[#05101a] p-8 border-l-4 border-l-[#00e5ff]">
+                <p class="text-sm text-gray-300 font-mono">Select gate results to generate Week 2 Hyrox Hybrid routing...</p>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const EQUIP_LABELS = {
+            reformer: 'Reformer',
+            jumpboard: 'Jumpboard',
+            cadillac: 'Cadillac',
+            chair: 'Wunda Chair',
+            barrel: 'Ladder Barrel',
+            mat: 'Mat / Props (Ring, Block, Roller)',
+            props_band: 'Resistance Band',
+            props_slider: 'Sliders / Towel',
+            props_freeweight: 'Dumbbells / Med Ball',
+            props_trx: 'TRX Suspension'
+        };
+
+        const PROTOCOL_DB = {
+            primer: {
+                title: '1. Primer (Pilates Ignition & Step 01 Run Opener — 10 Mins)',
+                subtitle: 'Rib-to-Pelvis Breath + Flat-Heel Bridge (3m) → Bird-Dog + Soft-Knee Hinge (3m) → Step 01: Run 1km / 90s Burst (4m)',
+                clockHint: 'PHASE 1 TARGET: 0-10M',
+                wolfCue: 'Before touching weights, we set the deep core canister and switch off cramping hip flexors using flat-heel glute bridges (reciprocal inhibition). We replace straight-leg inchworms with a 30° soft-knee Wall-Tap Hinge to protect the sciatic nerve, then launch Step 01 (Run) using zero-impact ankle/cardio mechanics.',
+                shepherdCue: '"Knit your ribs over your hips, drive through flat heels to wake up the glutes, and pedal your Run opener smoothly without pounding the floor."',
+                safetyGate: 'High-impact heel-striking on flat arches, straight-leg roll-downs that tug behind the knees, or breath holding.',
+                stations: {
+                    M1: {
+                        role: 'Ignition A — Rib-to-Pelvis Breath & Flat-Heel Glute Bridge (3 Mins)',
+                        options: {
+                            mat: {
+                                name: 'Mat / Props // 360° Breath → Flat-Heel Bridge w/ Yoga Block',
+                                setup: 'Mat // Yoga Block Between Knees // Heels Stepped Forward (Vertical Shins)',
+                                reps: '6 Breaths + 10 Bridges (3s Hold)',
+                                exec: `<span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Picture it:</span> Client lies supine squeezing a Yoga Block between knees with heels stepped slightly forward, lifting hips 4 inches to wake up glutes and switch off tight hip flexors.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Setup:</span> Supine on mat, flat heels stepped forward (vertical shins), Yoga Block between knees.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Action:</span> 6 nasal inhales / pursed-lip exhales knitting ribs down, then squeeze glutes to bridge hips 4 inches with a 3s hold.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Breath:</span> Inhale prepare; long exhale bridge up.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Layer:</span> Hold top bridge and pulse Yoga Block 10 times.`,
+                                ra: '100% wrist-free and grip-free.',
+                                nerve: 'Vertical shins (~70° knee bend) keep sciatic/tibial nerve completely slack.',
+                                clavicle: 'Arms rest low and relaxed along sides.',
+                                arch: 'Drive strictly through flat heels—zero toe curling.'
+                            },
+                            reformer: {
+                                name: 'Studio Apparatus // Locked-Carriage Flat-Heel Bridge',
+                                setup: 'Reformer // 3 Red Springs (Locked) + Yoga Block',
+                                reps: '6 Breaths + 10 Bridges',
+                                exec: `<span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Picture it:</span> Client lies on the Reformer with flat heels wide on the footbar, lifting hips cleanly without letting the carriage move.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Setup:</span> Supine, headrest flat, flat heels on footbar, Yoga Block between knees.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Action:</span> Freeze carriage against stopper and bridge hips up 4 inches; lower smoothly.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Breath:</span> Exhale lift; inhale lower.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Layer:</span> Float arms to ceiling on descent.`,
+                                ra: 'Safe. Zero wrist load.',
+                                nerve: 'Vertical shins protect knees and posterior nerve.',
+                                clavicle: 'Arms rest flat on carriage.',
+                                arch: 'Flat heels on bar.'
+                            }
+                        }
+                    },
+                    M2: {
+                        role: 'Ignition B — Cross-Body Bird-Dog & Soft-Knee Wall Hinge (3 Mins)',
+                        options: {
+                            mat: {
+                                name: 'Mat / Props // Forearm Bird-Dog + 30° Soft-Knee Wall Hinge',
+                                setup: 'Mat + Wall (12" Away) + Yoga Block',
+                                reps: '6/Side Bird-Dog + 8 Wall Hinges',
+                                exec: `<span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Picture it:</span> Client stabilizes on hands/forearms extending opposite arm and leg with a 2s pause, then stands 12 inches from a wall tapping glutes back with a 30° soft knee.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Setup:</span> Quadruped on mat (or forearms), followed by standing 12" from wall with 30° soft knees.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Action:</span> 6/side Bird-Dogs (2s hold), then 8 Wall-Tap Hinges keeping shins vertical.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Breath:</span> Exhale reach/drive; inhale return.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Layer:</span> Balance a Yoga Block on sacrum during Bird-Dog.`,
+                                ra: 'Drop to forearms on Bird-Dog so wrists bear zero extension load.',
+                                nerve: '30° soft-knee Wall Hinge replaces straight-leg inchworms (zero sciatic pull).',
+                                clavicle: 'Keep Bird-Dog arm reach low if shoulder/clavicle is sensitive.',
+                                arch: 'Anchor Tripod foot during Wall Hinge.'
+                            },
+                            props_band: {
+                                name: 'Mat / Props // Dead Bug Band-Pull + Banded Soft-Knee Hinge',
+                                setup: 'Mat // Medium Loop Band',
+                                reps: '6/Side Dead Bug + 10 Band Hinges',
+                                exec: `<span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Picture it:</span> Client performs supine Dead Bugs pulling a band around wrists, then stands on the band performing 30° soft-knee hip hinges.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Setup:</span> Supine tabletop, then standing on band with 30° soft knees.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Action:</span> 6/side Dead Bugs + 10 soft-knee hip hinges.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Breath:</span> Exhale extend/stand; inhale return.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Layer:</span> 2s glute squeeze at top.`,
+                                ra: 'Loop band over wrists/forearms.',
+                                nerve: '30° soft knees protect sciatic tract.',
+                                clavicle: 'Safe.',
+                                arch: 'Keep feet flat over band.'
+                            }
+                        }
+                    },
+                    M3: {
+                        role: 'Step 01 — Run 1km / Zero-Impact Cardio Opener (4 Mins)',
+                        options: {
+                            reformer: {
+                                name: 'Studio Apparatus // Reformer Running (Ankle Pedal Engine)',
+                                setup: 'Reformer // 2 Red Springs // Folded Towel Under Skull',
+                                reps: '2 Sets x 45s (Doubles: Alternate Every 45s)',
+                                exec: `<span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Picture it:</span> Pedaling a bike effortlessly on the footbar—dropping one heel softly under the bar while the opposite knee bends smoothly to spike circulation with zero impact.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Setup:</span> Supine, headrest low + towel under skull, balls of feet on bar, carriage pressed out to softly straight legs.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Action:</span> Smooth alternating ankle pedal for 45s per partner (stopping shy of calf burn).<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Breath:</span> Easy 3-step inhale, 3-step exhale.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Layer:</span> Quicken ankle cadence on Set 2 while pelvis stays dead quiet.`,
+                                ra: '100% wrist-free and grip-free.',
+                                nerve: 'Keep extended leg 5-10% soft (never snap into hyperextension).',
+                                clavicle: 'Arms rest relaxed at sides.',
+                                arch: 'Zero toe jamming; switch to flat-heel tempo presses if arch is sensitive.'
+                            },
+                            mat: {
+                                name: 'Mat / Props // High-Tempo Arm-Drive March + Tripod Bounce',
+                                setup: 'Floor // Yoga Block Target Optional',
+                                reps: '2 Sets x 45s ("You Go, I Go")',
+                                exec: `<span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Picture it:</span> Client marches crisply in place pumping bent elbows backward with soft, quiet forefoot-to-heel landings.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Setup:</span> Standing tall, ribs stacked over pelvis, knees softly unlocked.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Action:</span> Fast rhythmic march driving elbows straight back (zero ground pounding).<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Breath:</span> 2-step nasal inhale / 2-step pursed-lip exhale.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Layer:</span> Add light 1-2 kg DBs or Pilates Ring held at chest.`,
+                                ra: '100% grip-free.',
+                                nerve: 'Keep knee lift low (30-45°) to avoid hip-flexor cramping or nerve tug.',
+                                clavicle: 'Keep elbows skimming ribs.',
+                                arch: 'Land softly through Tripod foot (big toe, pinky toe, heel).'
+                            },
+                            props_band: {
+                                name: 'Mat / Props // Waist-Anchored Banded Sled-Run March',
+                                setup: 'Floor // Heavy Loop Band Around Waist Anchored Behind',
+                                reps: '2 Sets x 45s ("You Go, I Go")',
+                                exec: `<span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Picture it:</span> Client leans slightly into a waist-anchored resistance band and drives high-tempo marching steps in place like pushing a Hyrox sled.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Setup:</span> Heavy band around waist anchored behind, slight 10° forward lean.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Action:</span> Drive knees forward briskly against band tension with silent foot strikes.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Breath:</span> Crisp rhythmic exhales.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Layer:</span> Quicken turnover for final 15s.`,
+                                ra: '100% hands-free waist harness.',
+                                nerve: 'Soft knees and flat-foot drive.',
+                                clavicle: 'Zero shoulder load.',
+                                arch: 'Keep Tripod arch lifted on every step.'
+                            }
+                        }
+                    }
+                }
+            },
+            anchor: {
+                title: '2. Anchor (Steps 02, 03 & 04 — Push, Pull & Run Burst — 15 Mins)',
+                subtitle: 'Step 02: Thrusters (20 Reps) → Step 03: Heavy Seated Rows (20 Reps) → Step 04: Run 1km / 90s Burst',
+                clockHint: 'PHASE 2 TARGET: 10-25M',
+                wolfCue: 'This executes Steps 02, 03, and 04 of your 9-step Hyrox list. Step 02 replaces deep knee-over-toe Thrusters with Vertical-Shin High-Box Sit-to-Stand Presses (protecting patellae while firing glutes). Step 03 delivers 20 Heavy Seated Rows to lock the mid-back. Step 04 hits the second 1km / 90s Cardio Burst paired with Prone Pilates Dart posture.',
+                shepherdCue: '"Sit back with vertical shins, drive through flat heels to press overhead, and pull your shoulder blades into your back pockets on every row."',
+                safetyGate: 'Knees diving inward or sliding past toes on Thrusters, shrugging shoulders into ears on Heavy Rows, or breath holding.',
+                stations: {
+                    M1: {
+                        role: 'Step 02 — Dumbbell Thrusters (20 Reps — Vertical-Shin Box Press)',
+                        options: {
+                            props_freeweight: {
+                                name: 'Mat / Props // High-Box Vertical-Shin DB Thrusters',
+                                setup: 'High Box + 2 Light/Med DBs (2-5 kg)',
+                                reps: '20 Total Reps (Doubles: 10 + 10)',
+                                exec: `<span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Picture it:</span> Client sits back onto a High Box keeping shins 100% vertical with DBs at shoulders, then drives up through flat heels pressing the weights cleanly overhead.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Setup:</span> Feet hip-width in front of High Box, shins vertical, DBs racked at shoulders.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Action:</span> Sit hips back to lightly tap box, drive through flat heels to stand, and press DBs up with ribs knitted.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Breath:</span> Inhale sit back; exhale drive up and press.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Layer:</span> Add a 1-second pause on the box to eliminate bounce.`,
+                                ra: 'Swap DBs for a soft Med Ball hugged between open palms/forearms (Zercher Squat-to-Press).',
+                                nerve: 'Vertical shins keep knee flexion under 60°—zero patellar shear.',
+                                clavicle: 'Press forward at 45° chest angle (or hold weight at chest) instead of full overhead.',
+                                arch: 'Keep Tripod foot glued flat on floor.'
+                            },
+                            mat: {
+                                name: 'Mat / Props // Pilates Ring / Yoga Block Box Squat-to-Reach',
+                                setup: 'High Box + Pilates Ring (or Yoga Block)',
+                                reps: '20 Controlled Reps (Doubles: 10 + 10)',
+                                exec: `<span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Picture it:</span> Client sits back onto a High Box squeezing a Pilates Ring between open palms, then drives up through flat heels reaching the ring overhead.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Setup:</span> Feet hip-width in front of High Box, open palms on Pilates Ring.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Action:</span> Sit back with vertical shins, exhale to stand tall and press ring up (or forward).<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Breath:</span> Inhale sit; exhale stand and reach.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Layer:</span> Squeeze ring 20% at top to fire serratus anterior.`,
+                                ra: '100% open-palm pressure—zero finger gripping.',
+                                nerve: 'Vertical shins protect knees.',
+                                clavicle: 'Reach ring straight forward at chest height instead of overhead.',
+                                arch: 'Maintain Tripod foot anchor throughout.'
+                            },
+                            reformer: {
+                                name: 'Studio Apparatus // Heavy V-Footwork Thruster Drive',
+                                setup: 'Reformer // 2 Red, 1 Blue + Squishy Ball Between Heels',
+                                reps: '20 Brisk Reps',
+                                exec: `<span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Picture it:</span> Client lies supine driving briskly off the footbar in a Pilates V crushing a squishy ball between heels to fire pelvic floor and legs with zero spinal load.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Setup:</span> Supine, heels together in V crushing squishy ball.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Action:</span> Press carriage out briskly stopping 10% short of lockout; control return.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Breath:</span> Exhale drive out; inhale return.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Layer:</span> Press light DBs to ceiling on every leg drive.`,
+                                ra: 'Grip-free leg drive.',
+                                nerve: 'Stop short of knee lockout.',
+                                clavicle: 'Arms rest flat on carriage.',
+                                arch: 'Switch to parallel flat heels if toes/arches are sensitive.'
+                            }
+                        }
+                    },
+                    M2: {
+                        role: 'Step 03 — Heavy Seated Cable Rows (20 Reps — Cable / Spring / Band / Towel)',
+                        options: {
+                            cadillac: {
+                                name: 'Studio Apparatus // High-Box Heavy Seated Arm-Spring Row',
+                                setup: 'Cadillac // 2 Heavy Arm Springs // High Box + Yoga Block',
+                                reps: '20 Total Reps (Doubles: 10 + 10)',
+                                exec: `<span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Picture it:</span> Client sits tall on a High Box squeezing a yoga block between knees and rowing both heavy Cadillac springs straight back to their ribs.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Setup:</span> Seated tall on High Box facing tower, feet flat, Yoga Block between knees.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Action:</span> Depress scapulae first, drive elbows back beside ribs with a 1s squeeze, resist return.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Breath:</span> Exhale row; inhale control forward.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Layer:</span> Alternate single-arm rows for anti-rotation core tax.`,
+                                ra: 'Attach padded forearm cuffs so fingers stay completely open.',
+                                nerve: 'Seated with bent knees—zero sciatic traction.',
+                                clavicle: 'Keep elbows skimming ribs and lighten spring if anterior shoulder pinches.',
+                                arch: 'Feet flat on floor.'
+                            },
+                            props_band: {
+                                name: 'Mat / Props // High-Seated Heavy Banded Row w/ Block Lock',
+                                setup: 'High Box or Mat // Heavy Anchored Band + Yoga Block',
+                                reps: '20 Total Reps (Doubles: 10 + 10)',
+                                exec: `<span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Picture it:</span> Client sits tall squeezing a Yoga Block between knees while rowing a heavy anchored resistance band straight back to their ribs.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Setup:</span> Seated tall on box/mat, knees bent, Yoga Block between knees, heavy band anchored ahead.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Action:</span> Slide shoulder blades down, pull elbows back beside ribs, pause 1s, return slowly.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Breath:</span> Exhale row; inhale return.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Layer:</span> Hold 2s peak squeeze on final 5 reps.`,
+                                ra: 'Loop flat band around wrists/forearms.',
+                                nerve: 'Bent knees keep posterior nerve tract slack.',
+                                clavicle: 'Lighten band tension.',
+                                arch: 'Safe.'
+                            },
+                            mat: {
+                                name: 'Mat / Props // Prone Towel-Pull Floor Row (Zero-Anchor Pull)',
+                                setup: 'Mat // Bath Towel Held Taut + Foam Roller Under Ankles',
+                                reps: '20 Crisp Reps (2s Isometric Squeeze)',
+                                exec: `<span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Picture it:</span> Client lies face down with ankles bolstered on a roller, pulling a taut towel toward their collarbone while squeezing their shoulder blades hard together.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Setup:</span> Prone on mat, Foam Roller under ankles (20° soft knee), hands wide pulling towel apart.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Action:</span> Squeeze glutes first, float chest 2 inches, pull towel apart and draw elbows down toward ribs for 2s.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Breath:</span> Exhale pull; inhale reach.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Layer:</span> Maintain continuous outward tension on the towel.`,
+                                ra: 'Wrap towel loosely around wrists/forearms.',
+                                nerve: 'Roller under ankles keeps tibial nerve slack.',
+                                clavicle: 'Keep elbows low below shoulder height.',
+                                arch: 'Safe.'
+                            },
+                            props_trx: {
+                                name: 'Mat / Props // TRX Upright Heavy Row (Cable Sim)',
+                                setup: 'TRX Suspension // Feet Forward, Soft Knees',
+                                reps: '20 Total Reps (10/10 Doubles)',
+                                exec: `<span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Picture it:</span> Client leans back against the TRX straps with a rigid core and rows their chest smoothly up to the handles.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Setup:</span> Facing anchor, knees softly unlocked, spine straight.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Action:</span> Depress scapulae first, row elbows past ribs, control 2s lower.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Breath:</span> Exhale pull; inhale lower.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Layer:</span> Step feet 6 inches closer to anchor to increase load.`,
+                                ra: 'Use wrist/forearm loops or swap to seated band row.',
+                                nerve: 'Keep knees softly unlocked at 15°.',
+                                clavicle: 'Stay more upright to lighten load.',
+                                arch: 'Keep heels flat and Tripod anchored.'
+                            }
+                        }
+                    },
+                    M3: {
+                        role: 'Step 04 — Run 1km / Second Cardio Burst + Prone Pilates Dart',
+                        options: {
+                            props_slider: {
+                                name: 'Mat / Props // Slider Sled-Sprint March + Prone Dart',
+                                setup: 'Floor // 2 Sliders Under Balls of Feet + Roller',
+                                reps: '45s Sled-March + 8 Prone Pilates Darts',
+                                exec: `<span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Picture it:</span> Client leans into a wall or high box with sliders under feet, driving rapid low-impact sled-sprint marches, then drops to Prone Pilates Darts.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Setup:</span> Hands/forearms on wall or high box, balls of feet on Sliders.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Action:</span> 45s rapid alternating knee drives (stopping shy of 90°), then 8 Prone Darts.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Breath:</span> Rapid rhythmic exhales.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Layer:</span> Hold 2s top squeeze on every Prone Dart.`,
+                                ra: 'Rest forearms on wall/high box instead of extended wrists.',
+                                nerve: 'Keep knee drives shallow and bolster ankles on Prone Dart.',
+                                clavicle: 'Keep shoulders wrapped and low.',
+                                arch: 'Safe.'
+                            },
+                            mat: {
+                                name: 'Mat / Props // Fast Step-Touch + Prone Pilates Dart',
+                                setup: 'Mat // Foam Roller Under Ankles',
+                                reps: '45s Step-Touch + 8 Prone Pilates Darts',
+                                exec: `<span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Picture it:</span> Client performs brisk lateral step-touches with athletic arm swings for 45s, then executes 8 glute-first Prone Pilates Darts.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Setup:</span> Standing athletic stance, followed by prone on mat with roller under ankles.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Action:</span> 45s quick lateral step-touches, then 8 Prone Darts lifting sternum 2 inches.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Breath:</span> Exhale lift on Dart; inhale lower.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Layer:</span> Turn thumbs outward on Dart to open collarbones.`,
+                                ra: '100% wrist-free.',
+                                nerve: 'Roller under ankles bends knees 20° on Dart.',
+                                clavicle: 'Arms stay low by sides.',
+                                arch: 'Soft step-touch keeping Tripod foot active.'
+                            }
+                        }
+                    }
+                }
+            },
+            crucible: {
+                title: '3. Crucible (Steps 05, 06, 07 & 08 — Peak Race Gauntlet — 20 Mins)',
+                subtitle: 'Step 05: Devil Press (10) → Step 06: RDL (12) → Step 07: Lunges/Scooter (20) → Step 08: Heavy Carry (100m)',
+                clockHint: 'PHASE 3 TARGET: 25-45M',
+                wolfCue: 'Here we execute the heavy back half of your 9-step Hyrox list safely. Step 05 (Devil Press) uses an elevated box/bench burpee-to-hinge sweep so wrists and knees stay safe. Step 06 (RDL) enforces a strict 30° soft knee to prevent sciatic nerve traction. Step 07 (Walking Lunges) swaps deep knee-over-toe steps for Low-Knee Scooters or Vertical-Shin Split Squats. Step 08 (100m Farmers Carry) protects arthritic fingers via Zercher or hands-free Slider Sled-Drag carries.',
+                shepherdCue: '"Hinge back with soft knees, keep your front thigh silent on the Scooter, and carry tall like a crown is balanced on your head."',
+                safetyGate: 'Dropping onto extended wrists in Devil Press, locking knees straight in RDLs, deep knee-over-toe lunging, or finger-gripping heavy weights.',
+                stations: {
+                    M1: {
+                        role: 'Step 05 — Devil Press (10 Reps — Clinical Box-Incline Version)',
+                        options: {
+                            props_freeweight: {
+                                name: 'Mat / Props // High-Box Incline Devil Press (10 Reps)',
+                                setup: 'High Box + 2 Light/Med DBs (2-5 kg)',
+                                reps: '10 Total Reps (Doubles: 5 + 5)',
+                                exec: `<span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Picture it:</span> Client places hands on a High Box, steps back into an inclined plank, steps feet wide outside the box with vertical shins, and swings the DBs cleanly overhead.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Setup:</span> Standing behind High Box with DBs on floor beside box.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Action:</span> Forearms/hands on box → step back to plank → step wide to flat heels (vertical shins) → soft-knee hinge swing DBs to overhead.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Breath:</span> Exhale plank; inhale step in; forceful exhale hinge-swing overhead.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Layer:</span> Stop at shoulder rack + press if overhead swing feels fast.`,
+                                ra: 'Rest forearms on box during plank step-back and use a single Med Ball held between forearms for the overhead swing.',
+                                nerve: 'Wide flat-heel stance + 30° soft knees prevent sciatic pull or knee shear.',
+                                clavicle: 'Swing to chest/shoulder height only instead of overhead.',
+                                arch: 'Land flat-footed on step-in.'
+                            },
+                            mat: {
+                                name: 'Mat / Props // Elevated-Block Hinge-to-Overhead Ring Sweep',
+                                setup: 'Yoga Block + Pilates Ring (Zero Floor Drop)',
+                                reps: '10 Crisp Reps (Doubles: 5 + 5)',
+                                exec: `<span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Picture it:</span> Client hinges back with 30° soft knees tapping a Pilates Ring to a tall Yoga Block, then snaps hips forward sweeping the ring overhead.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Setup:</span> Feet wide, tall Yoga Block between feet, open palms on Pilates Ring.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Action:</span> 30° soft-knee hinge to tap ring to block → drive hips through and sweep ring overhead.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Breath:</span> Inhale hinge down; forceful exhale snap hips and reach.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Layer:</span> Add a 2-second Bear Plank hold on a high box every 2 reps.`,
+                                ra: '100% grip-free open palms on Pilates Ring.',
+                                nerve: 'Elevated block target stops hinge before sciatic nerve tension.',
+                                clavicle: 'Sweep ring to sternum height only.',
+                                arch: 'Tripod foot anchor.'
+                            },
+                            reformer: {
+                                name: 'Studio Apparatus // Long-Box Forearm Plank to Press',
+                                setup: 'Reformer // 1 Red Spring // Long Box on Carriage',
+                                reps: '10 Controlled Reps',
+                                exec: `<span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Picture it:</span> Client executes an inclined forearm plank saw on the Long Box, then steps tall into a soft-knee hip hinge and overhead reach.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Setup:</span> Standing on floor facing Long Box on Reformer.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Action:</span> 1 forearm carriage saw + stand tall with overhead reach (10 cycles).<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Breath:</span> Exhale saw; exhale reach.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Layer:</span> Hold light DBs for overhead press.`,
+                                ra: 'Forearms on Long Box—zero wrist extension.',
+                                nerve: 'Standing soft-knee mechanics.',
+                                clavicle: 'Reach forward instead of overhead.',
+                                arch: 'Flat heels on floor.'
+                            }
+                        }
+                    },
+                    M2: {
+                        role: 'Steps 06 & 07 — Soft-Knee RDL (12 Reps) + Walking Lunges / Scooter (20 Steps)',
+                        options: {
+                            reformer: {
+                                name: 'Studio Apparatus // 30° Soft-Knee RDL (12) + Low-Knee Scooter (20)',
+                                setup: 'Reformer // 1 Red Spring + Light DBs/Band',
+                                reps: '12 Soft-Knee RDLs + 10/Side Low-Knee Scooters',
+                                exec: `<span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Picture it:</span> Client performs 12 soft-knee hip hinges, then stands beside the Reformer sliding the carriage back like a skateboard while keeping the front thigh completely quiet.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Setup:</span> 12 RDLs (30° knee bend), then Low-Knee Standing Scooter (15° hip hinge, light fingertips on bar).<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Action:</span> Press carriage straight back behind hip, pause 1s, glide knee quietly under hip (never near 90°).<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Breath:</span> Exhale press back; inhale glide home.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Layer:</span> Hover one hand and swing opposite arm backward on Scooter.`,
+                                ra: 'Use wrist-looped band for RDLs and light forearm rest on footbar for Scooter.',
+                                nerve: '30° soft knee on RDL + vertical shin on Scooter = zero nerve pull or patellar shear.',
+                                clavicle: 'Light fingertip touch only on footbar.',
+                                arch: 'Keep standing Tripod foot glued flat.'
+                            },
+                            props_slider: {
+                                name: 'Mat / Props // Soft-Knee RDL (12) + Slider Reverse/Skateboard Lunge (20)',
+                                setup: 'Floor // 1 Slider + Wall/Chair Support + Band/DBs',
+                                reps: '12 Soft-Knee RDLs + 10/Side Slider Glides',
+                                exec: `<span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Picture it:</span> Client performs 12 soft-knee RDLs, then stands on one flat foot gliding the opposite foot smoothly backward on a slider while keeping the front shin 100% vertical.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Setup:</span> Stance foot flat (vertical shin), back ball of foot on Slider, light hand on wall/chair.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Action:</span> 12 RDLs (30° knee bend) → 10/side Slider glides keeping front shin vertical.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Breath:</span> Inhale glide back; exhale drive through front heel.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Layer:</span> Add opposite arm swing on each glide.`,
+                                ra: 'Loop band over wrists for RDL; light wall touch on lunge.',
+                                nerve: '30° soft knee on RDL; vertical front shin on lunge.',
+                                clavicle: 'Keep shoulders dropped.',
+                                arch: 'Anchor Tripod foot on front leg.'
+                            },
+                            props_band: {
+                                name: 'Mat / Props // Banded Soft-Knee RDL (12) + Wall Vertical Split Squat (20)',
+                                setup: 'Floor // Medium Band + Wall Support',
+                                reps: '12 Band RDLs + 10/Side Vertical Split Squats',
+                                exec: `<span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Picture it:</span> Client stands on a band for 12 soft-knee hinges, then holds a staggered stance by a wall dropping straight down like an elevator with a vertical front shin.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Setup:</span> Band under feet (30° soft knees), followed by short split stance beside wall.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Action:</span> 12 Band RDLs + 10/side shallow vertical-shin split squats.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Breath:</span> Inhale lower; exhale drive through front heel.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Layer:</span> 2s pause at bottom of split squat.`,
+                                ra: 'Loop band around wrists/forearms.',
+                                nerve: '30° soft knees on RDL; shallow 45° depth on split squat.',
+                                clavicle: 'Safe.',
+                                arch: 'Front heel stays flat on floor.'
+                            }
+                        }
+                    },
+                    M3: {
+                        role: 'Step 08 — Heavy Farmers Carry (100m / 10 Laps) → Step 09: 2-Min Rest',
+                        options: {
+                            props_freeweight: {
+                                name: 'Mat / Props // Zercher Crook-of-Elbow / Med-Ball Hug Carry (100m)',
+                                setup: 'Studio Lane (10m) // 1 Med Ball or 2 DBs in Elbow Crooks',
+                                reps: '10 Studio Laps (100m Total) → 2-Min Rest',
+                                exec: `<span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Picture it:</span> Client cradles a heavy Med Ball (or DBs in the crooks of bent elbows) tight to the chest and walks tall down the studio lane with level shoulders.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Setup:</span> Weight cradled in elbow crooks/forearms, ribs knitted over pelvis.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Action:</span> Walk 10 laps (100m) with crisp heel-to-toe gait and level collarbones; swap every 2 laps in Doubles.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Breath:</span> Continuous braced nasal-in / pursed-lip exhale.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Layer:</span> Perform 5 High-Box squats at each turnaround.`,
+                                ra: 'Cradling weight in elbow crooks eliminates 100% of finger/wrist strain.',
+                                nerve: 'Keep stride length natural with softly unlocked knees.',
+                                clavicle: 'Keep weight hugged low against sternum—do not let shoulders round forward.',
+                                arch: 'Maintain active Tripod foot on every step.'
+                            },
+                            props_slider: {
+                                name: 'Mat / Props // Hands-Free Slider Sled-Drag Walk (100m / 10 Laps)',
+                                setup: 'Studio Lane // Heavy DB/Ball on Towel/Slider + Waist Band',
+                                reps: '10 Studio Laps (100m Total) → 2-Min Rest',
+                                exec: `<span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Picture it:</span> Client loops a long band around their waist attached to a weighted slider/towel behind them and walks briskly and tall down the studio lane.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Setup:</span> Heavy weight on towel/slider, band looped securely around waist (hands-free).<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Action:</span> Walk tall driving through glutes and flat heels for 10 laps (swap every 2 laps in Doubles).<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Breath:</span> Smooth, rhythmic braced exhales.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Layer:</span> Walk backward on return lap for zero-shear quad conditioning.`,
+                                ra: '100% hands-free waist harness—zero wrist or finger load.',
+                                nerve: 'Short, controlled steps with soft knees.',
+                                clavicle: 'Zero shoulder or collarbone load.',
+                                arch: 'Roll heel-to-toe smoothly maintaining Tripod arch.'
+                            },
+                            props_band: {
+                                name: 'Mat / Props // Heavy Banded Suitcase Carry-March (100 Steps)',
+                                setup: 'Floor // Heavy Loop Band Under One Foot & Over Opposite Hip/Hand',
+                                reps: '50 Marches / Side (100 Steps) → 2-Min Rest',
+                                exec: `<span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Picture it:</span> Client steps on a heavy band pulling downward on one side and marches tall in place resisting the sideways pull.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Setup:</span> Heavy band anchored low to one side, torso dead vertical.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Action:</span> March crisply in place for 50 steps per side keeping shoulders perfectly level.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Breath:</span> Steady braced exhales.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Layer:</span> Pause 2s in single-leg balance every 5 steps.`,
+                                ra: 'Loop band around forearm/elbow crease.',
+                                nerve: 'Keep march knees low and soft.',
+                                clavicle: 'Anchor band at waist level rather than pulling down on shoulder.',
+                                arch: 'Active Tripod foot on every march.'
+                            }
+                        }
+                    }
+                }
+            },
+            unwind: {
+                title: '4. Unwind (Step 09: 2-Min Rest & Parasympathetic Flush — 10 Mins)',
+                subtitle: 'Mandatory 2-Min Rest + 90/90 Calf Elevation (4m) → Spine Twist & Figure-4 (3m) → Soft-Knee Psoas Release (3m)',
+                clockHint: 'PHASE 4 TARGET: 45-55M',
+                wolfCue: 'We honor Step 09 (2-Minute Rest) immediately after the Carry, then transition into parasympathetic down-regulation: 90/90 elevated calf breathing to drain popliteal swelling, loose-packed 45° supine spine twists, and a Supine Sacral-Block Psoas release (replacing deep-knee Child’s Pose).',
+                shepherdCue: '"Take your full 2-minute race recovery, drape your calves over the box, and let every 6-second exhale drop your heart rate all the way down."',
+                safetyGate: 'Deep knee flexion (>110° Child’s Pose) or straight-leg hamstring stretches that re-trigger knee/nerve irritation.',
+                stations: {
+                    M1: {
+                        role: 'Step 09 — 2-Min Race Rest + 90/90 Calf Elevation & Arch Roll (4 Mins)',
+                        options: {
+                            mat: {
+                                name: 'Mat / Props // 90/90 Elevated Calf Breathing + Soft-Ball Arch Roll',
+                                setup: 'Mat + Box + Small Massage Ball',
+                                reps: '2 Mins 90/90 Rest + 45s / Foot',
+                                exec: `<span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Picture it:</span> Client lies supine with calves resting over a box at 90° taking slow 6-second exhales for their 2-minute rest, then rolls each arch gently over a massage ball.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Setup:</span> Supine, calves draped on box (knees ~90°), arms in wide V.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Action:</span> 2 minutes of 4s-in / 6s-out vagal breathing, followed by seated gentle sole rolling.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Breath:</span> 4s nasal inhale; 6s sighing exhale.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Layer:</span> Unclench jaw and soften eyes.`,
+                                ra: '100% wrist-free.',
+                                nerve: '90/90 calf elevation drains popliteal swelling without deep knee flexion.',
+                                clavicle: 'Keep arms in a low, wide V (below shoulder height).',
+                                arch: 'Gentle rolling pressure only—never bruise sensitive fascia.'
+                            },
+                            barrel: {
+                                name: 'Studio Apparatus // Calves-Over-Barrel Lymphatic Reset',
+                                setup: 'Mat + Ladder Barrel Curve',
+                                reps: '2 Mins Rest + 60s Breath',
+                                exec: `<span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Picture it:</span> Client lies supine on the mat with calves draped passively over the padded curve of the Ladder Barrel.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Setup:</span> Supine on mat, lower legs supported over barrel curve.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Action:</span> Passive venous drain and heart-rate recovery.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Breath:</span> 4s inhale / 6s exhale.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Layer:</span> Close eyes.`,
+                                ra: 'Safe.',
+                                nerve: 'Loose 45° knee angle relieves popliteal tension.',
+                                clavicle: 'Arms low in wide V.',
+                                arch: 'Safe.'
+                            }
+                        }
+                    },
+                    M2: {
+                        role: 'Supine Spine Twist (45° Stack) & Figure-4 Glute Release (3 Mins)',
+                        options: {
+                            mat: {
+                                name: 'Mat / Props // Open-Book Spine Twist (45° Roller) + Figure-4',
+                                setup: 'Mat // Foam Roller (Between Knees) + Yoga Block (Head)',
+                                reps: '45s/Side Twist + 45s/Side Figure-4',
+                                exec: `<span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Picture it:</span> Client lies on their side with a Foam Roller between loosely bent 45° knees peeling the chest open, then rolls supine for a gentle Figure-4 glute stretch.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Setup:</span> Sidelying with knees at 45° clamping roller, then supine Figure-4.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Action:</span> 45s/side Open-Book rib rotation + 45s/side Figure-4 glute release.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Breath:</span> Inhale reach; exhale melt.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Layer:</span> Keep bottom foot on floor during Figure-4 for gentle intensity.`,
+                                ra: 'Hold behind thigh (never pull on shin/ankle) during Figure-4.',
+                                nerve: 'Loose 45° knee bend prevents popliteal pinching.',
+                                clavicle: 'Keep top arm elbow bent (hand on ribs) during Open-Book.',
+                                arch: 'Safe.'
+                            },
+                            cadillac: {
+                                name: 'Studio Apparatus // Cadillac Bed Open-Book & Bolstered Figure-4',
+                                setup: 'Cadillac Bed // Bolster + Yoga Block',
+                                reps: '45s/Side Twist + 45s/Side Figure-4',
+                                exec: `<span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Picture it:</span> Client performs a supported Open-Book spine twist and gentle Figure-4 stretch on the elevated Cadillac bed.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Setup:</span> Cadillac bed, bolster between 45° knees.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Action:</span> Smooth thoracic rotation + hip release.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Breath:</span> 4s inhale / 6s exhale.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Layer:</span> Pause 5s in deepest rib expansion.`,
+                                ra: 'Elevated bed height.',
+                                nerve: '45° loose knees.',
+                                clavicle: 'Keep arm sweep below shoulder line.',
+                                arch: 'Safe.'
+                            }
+                        }
+                    },
+                    M3: {
+                        role: 'Soft-Knee Psoas & Side-Rib Release (Replaces Child’s Pose — 3 Mins)',
+                        options: {
+                            mat: {
+                                name: 'Mat / Props // Supine Sacral-Block Psoas & Side-Rib Reach',
+                                setup: 'Mat // Flat Yoga Block Under Sacrum + Foam Roller Under Heel',
+                                reps: '45s / Side',
+                                exec: `<span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Picture it:</span> Client lies supine with a flat Yoga Block under their pelvis, extending one heel onto a roller with a 25° soft knee while reaching the same-side arm into a gentle side arc.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Setup:</span> Supine, flat block under sacrum, opposite foot planted flat.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Action:</span> Rest extended heel on roller (25° soft knee) and sweep same-side arm along floor into side-rib reach.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Breath:</span> 4s belly inhale; 6s slow exhale.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Layer:</span> Switch sides smoothly.`,
+                                ra: '100% wrist-free and zero deep knee flexion.',
+                                nerve: '25° soft knee prevents sciatic traction while opening hip flexors.',
+                                clavicle: 'Keep sweeping arm resting on the floor (never suspended in air).',
+                                arch: 'Safe.'
+                            },
+                            barrel: {
+                                name: 'Studio Apparatus // Barrel Tall Hip-Flexor & Side-Rib Release',
+                                setup: 'Ladder Barrel // Facing Barrel, Foot on Low Rung',
+                                reps: '45s / Side',
+                                exec: `<span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Picture it:</span> Client faces the Ladder Barrel with one foot on a low rung, staying tall through the chest to open the front of the hip.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Setup:</span> Facing barrel, chest tall, light tailbone tuck.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Action:</span> Shift pelvis forward 1-2 inches keeping ribs stacked.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Breath:</span> 4s inhale / 6s exhale.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Layer:</span> Gentle side bend away from back hip.`,
+                                ra: 'Rest forearms lightly on barrel apex.',
+                                nerve: 'Keep back knee softly unlocked.',
+                                clavicle: 'Keep hands on barrel rather than reaching overhead.',
+                                arch: 'Front foot flat on rung.'
+                            }
+                        }
+                    }
+                }
+            }
+        };
+
+        const stationSelections = {
+            primer:   { M1: 'mat', M2: 'mat', M3: 'reformer' },
+            anchor:   { M1: 'props_freeweight', M2: 'cadillac', M3: 'props_slider' },
+            crucible: { M1: 'props_freeweight', M2: 'reformer', M3: 'props_freeweight' },
+            unwind:   { M1: 'mat', M2: 'mat', M3: 'mat' }
+        };
+
+        let currentPhase = 'primer';
+
+        function getInventory() {
+            return {
+                reformer: parseInt(document.getElementById('inv-reformer').value || 0, 10),
+                cadillac: parseInt(document.getElementById('inv-cadillac').value || 0, 10),
+                chair: parseInt(document.getElementById('inv-chair').value || 0, 10),
+                jumpboard: parseInt(document.getElementById('inv-jumpboard').value || 0, 10)
+            };
+        }
+
+        function setSelectStationEquip(phaseId, stKey, val) {
+            stationSelections[phaseId][stKey] = val;
+            renderCurrentPhase();
+            updateLogistics();
+        }
+
+        function setGlobalPreset(mode) {
+            const floorKeys = ['mat', 'props_band', 'props_slider', 'props_freeweight', 'props_trx'];
+            Object.keys(stationSelections).forEach(phaseKey => {
+                ['M1', 'M2', 'M3'].forEach(stKey => {
+                    const availOpts = Object.keys(PROTOCOL_DB[phaseKey].stations[stKey].options);
+                    if (mode === 'mat') {
+                        const floorOpt = availOpts.find(o => floorKeys.includes(o));
+                        stationSelections[phaseKey][stKey] = floorOpt || availOpts[0];
+                    } else {
+                        const studioOpt = availOpts.find(o => !floorKeys.includes(o));
+                        stationSelections[phaseKey][stKey] = studioOpt || availOpts[0];
+                    }
+                });
+            });
+            renderCurrentPhase();
+            updateLogistics();
+        }
+
+        function autoOptimizeEquipment() {
+            const inv = getInventory();
+            const format = document.getElementById('flowFormat').value;
+            if (currentPhase === 'audit') return;
+
+            const limited = ['reformer', 'cadillac', 'chair', 'jumpboard'];
+            const usedCounts = { reformer: 0, cadillac: 0, chair: 0, jumpboard: 0 };
+
+            ['M1', 'M2', 'M3'].forEach(stKey => {
+                const opts = Object.keys(PROTOCOL_DB[currentPhase].stations[stKey].options);
+                let chosen = stationSelections[currentPhase][stKey];
+
+                if (format === 'circuit') {
+                    if (limited.includes(chosen) && (inv[chosen] - usedCounts[chosen] < 1)) {
+                        chosen = opts.find(o => !limited.includes(o) || (inv[o] - usedCounts[o]) >= 1) || opts[0];
+                    }
+                    if (limited.includes(chosen)) usedCounts[chosen]++;
+                } else {
+                    if (limited.includes(chosen) && inv[chosen] === 0) {
+                        chosen = opts.find(o => !limited.includes(o) || inv[o] > 0) || opts[0];
+                    }
+                }
+                stationSelections[currentPhase][stKey] = chosen;
+            });
+
+            renderCurrentPhase();
+            updateLogistics();
+        }
+
+        function updateLogistics() {
+            const pax = parseInt(document.getElementById('paxCount').value, 10);
+            const format = document.getElementById('flowFormat').value;
+            const inv = getInventory();
+            const banner = document.getElementById('logisticsBanner');
+            const limited = ['reformer', 'cadillac', 'chair', 'jumpboard'];
+
+            if (currentPhase === 'audit') { banner.style.display = 'none'; return; }
+            banner.style.display = 'block';
+
+            const phaseSel = stationSelections[currentPhase];
+            const eqM1 = phaseSel.M1;
+            const eqM2 = phaseSel.M2;
+            const eqM3 = phaseSel.M3;
+
+            if (format === 'doubles') {
+                banner.className = 'mb-8 border border-[#f59e0b] bg-[#181005] p-5';
+                banner.innerHTML = `
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-2 mb-3">
+                        <span class="text-[10px] font-mono uppercase tracking-widest text-[#f59e0b] font-bold">Hyrox Doubles Mode ("You Go, I Go") // ${pax} Pax</span>
+                        <span class="px-2 py-0.5 text-[10px] font-mono bg-amber-500/20 border border-amber-500 text-amber-300 uppercase font-bold">SPLIT CHIPPER REPS 50/50 // SWAP EVERY 30-45S</span>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs font-mono">
+                        <div class="p-2.5 bg-[#0a0f1c] border border-[#3b82f6]"><span class="text-blue-400 font-bold">Partner A (Override Profile):</span> Runs Steps 01–09 using active override guardrails (Zercher Carry, 30° RDL, Vertical-Shin Box).</div>
+                        <div class="p-2.5 bg-[#0a0a0a] border border-[#222222]"><span class="text-emerald-400 font-bold">Partner B (Arch / Standard):</span> Alternates "You Go, I Go" on same station or runs Mat/Props variation beside Partner A.</div>
+                    </div>
+                `;
+            } else if (format === 'circuit') {
+                const demand = { reformer: 0, cadillac: 0, chair: 0, jumpboard: 0 };
+                [eqM1, eqM2, eqM3].slice(0, Math.min(pax, 3)).forEach(eq => {
+                    if (limited.includes(eq)) demand[eq]++;
+                });
+
+                const conflicts = [];
+                Object.keys(demand).forEach(eq => {
+                    if (demand[eq] > inv[eq]) conflicts.push(`${EQUIP_LABELS[eq]} (Need ${demand[eq]}, Have ${inv[eq]})`);
+                });
+
+                const hasConflict = conflicts.length > 0;
+                const statusColor = hasConflict ? 'border-amber-500 bg-[#181005]' : 'border-[#333333] bg-[#111111]';
+                const badgeHtml = hasConflict
+                    ? `<span class="px-2 py-0.5 text-[10px] font-mono bg-amber-500/20 border border-amber-500 text-amber-400 uppercase font-bold">BOTTLENECK: ${conflicts.join(', ')} — CLICK AUTO-FIT</span>`
+                    : `<span class="px-2 py-0.5 text-[10px] font-mono bg-emerald-950 border border-emerald-500 text-emerald-400 uppercase font-bold">ZERO HARDWARE CONFLICT // READY</span>`;
+
+                let rotationHtml = `<p class="text-xs font-mono text-gray-300 mt-3">ROTATION: <span class="text-[#00e5ff]">M1 (${EQUIP_LABELS[eqM1]})</span> → <span class="text-[#00e5ff]">M2 (${EQUIP_LABELS[eqM2]})</span> → <span class="text-[#00e5ff]">M3 (${EQUIP_LABELS[eqM3]})</span>.</p>`;
+                banner.className = `mb-8 border p-5 ${statusColor}`;
+                banner.innerHTML = `<div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-2"><span class="text-[10px] font-mono uppercase tracking-widest text-gray-400">Station Rotation // ${pax} Pax</span>${badgeHtml}</div>${rotationHtml}`;
+            } else {
+                const buildSplitText = (stKey, primaryEq) => {
+                    if (!limited.includes(primaryEq)) return `<span class="text-emerald-400">All ${pax} Pax on ${EQUIP_LABELS[primaryEq]}</span>`;
+                    const availPrimary = inv[primaryEq];
+                    if (availPrimary >= pax) return `<span class="text-emerald-400">All ${pax} Pax on ${EQUIP_LABELS[primaryEq]}</span>`;
+                    const altOpts = Object.keys(PROTOCOL_DB[currentPhase].stations[stKey].options).filter(o => o !== primaryEq && (!limited.includes(o) || inv[o] > 0));
+                    const fallbackEq = altOpts[0] || 'mat';
+                    const onPrimary = Math.max(0, availPrimary);
+                    const onFallback = pax - onPrimary;
+                    return `<span class="text-amber-300">${onPrimary} Pax on ${EQUIP_LABELS[primaryEq]} + ${onFallback} Pax on ${EQUIP_LABELS[fallbackEq]}</span>`;
+                };
+
+                banner.className = 'mb-8 border border-[#333333] bg-[#111111] p-5';
+                banner.innerHTML = `
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-2 mb-3">
+                        <span class="text-[10px] font-mono uppercase tracking-widest text-[#00e5ff] font-bold">Synchronized Flow Mode // Split Allocation (${pax} Pax)</span>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs font-mono">
+                        <div class="p-2.5 bg-[#0a0a0a] border border-[#222222]"><strong class="text-white block mb-1">Block M1:</strong> ${buildSplitText('M1', eqM1)}</div>
+                        <div class="p-2.5 bg-[#0a0a0a] border border-[#222222]"><strong class="text-white block mb-1">Block M2:</strong> ${buildSplitText('M2', eqM2)}</div>
+                        <div class="p-2.5 bg-[#0a0a0a] border border-[#222222]"><strong class="text-white block mb-1">Block M3:</strong> ${buildSplitText('M3', eqM3)}</div>
+                    </div>
+                `;
+            }
+        }
+
+        const OVERRIDE_LABELS = {
+            ra: 'RA / GRIP OVERRIDE',
+            nerve: 'NERVE / KNEE SHEAR',
+            clavicle: 'ACUTE CLAVICLE / PEC FLUSH',
+            arch: 'PRONATION / ARCH TENSION'
+        };
+        const activeOverrides = { ra: false, nerve: false, clavicle: false, arch: false };
+
+        function toggleOverride(type) {
+            const btn = document.getElementById(`${type}ToggleBtn`);
+            if (!btn) return;
+            activeOverrides[type] = !activeOverrides[type];
+            if (activeOverrides[type]) {
+                document.body.classList.add(`${type}-active`);
+                btn.classList.add('active');
+                btn.innerText = `[X] ${OVERRIDE_LABELS[type]} ACTIVE`;
+            } else {
+                document.body.classList.remove(`${type}-active`);
+                btn.classList.remove('active');
+                btn.innerText = `[ ] ${OVERRIDE_LABELS[type]}`;
+            }
+        }
+        function toggleRA() { toggleOverride('ra'); }
+
+        function renderCurrentPhase() {
+            if (currentPhase === 'audit') {
+                document.getElementById('dynamic-phase-view').classList.remove('active');
+                document.getElementById('audit-phase-view').classList.add('active');
+                evaluateAuditLoop();
+                return;
+            }
+
+            document.getElementById('audit-phase-view').classList.remove('active');
+            const view = document.getElementById('dynamic-phase-view');
+            view.classList.add('active');
+
+            const data = PROTOCOL_DB[currentPhase];
+            document.getElementById('clockPhaseHint').innerText = data.clockHint;
+
+            const cards = ['M1', 'M2', 'M3'].map(stKey => {
+                const stObj = data.stations[stKey];
+                const selectedEquip = stationSelections[currentPhase][stKey] || Object.keys(stObj.options)[0];
+                const activeMove = stObj.options[selectedEquip];
+
+                const dropdown = Object.keys(stObj.options).map(eqKey => `<option value="${eqKey}" ${eqKey === selectedEquip ? 'selected' : ''}>${EQUIP_LABELS[eqKey] || eqKey} — ${stObj.options[eqKey].name}</option>`).join('');
+
+                return `
+                    <div class="border border-[#333333] bg-[#0a0a0a] p-6 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between pb-4 mb-4 border-b border-[#222222]">
+                                <div class="flex items-center gap-3">
+                                    <span class="px-2.5 py-1 bg-[#111111] border border-[#00e5ff] text-[#00e5ff] font-mono text-xs font-bold">${stKey}</span>
+                                    <span class="text-xs font-mono uppercase tracking-wider text-gray-300 font-semibold">${stObj.role}</span>
+                                </div>
+                                <span class="text-xs font-mono text-white bg-[#111111] border border-[#333333] px-3 py-1">${activeMove.reps}</span>
+                            </div>
+                            <div class="mb-4">
+                                <select onchange="setSelectStationEquip('${currentPhase}', '${stKey}', this.value)" class="w-full bg-[#111111] border border-[#333333] hover:border-[#00e5ff] text-xs font-mono text-[#00e5ff] px-3 py-2 pr-8 appearance-none outline-none cursor-pointer">
+                                    ${dropdown}
+                                </select>
+                            </div>
+                            <div class="flex items-start gap-4 mb-4">
+                                <input type="checkbox" class="mt-1 shrink-0">
+                                <div>
+                                    <h4 class="text-lg text-white font-serif mb-1">${activeMove.name}</h4>
+                                    <p class="text-[11px] font-mono text-gray-400 uppercase tracking-wider mb-2">${activeMove.setup}</p>
+                                    <p class="text-sm text-gray-300 leading-relaxed">${activeMove.exec}</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="space-y-2 mt-4">
+                            <div class="override-module ra-module border border-[#1e3a8a] bg-[#0a0f1c] p-3 border-l-4 border-l-[#3b82f6]">
+                                <span class="text-[9px] font-mono text-[#3b82f6] font-bold uppercase tracking-widest block mb-1">RA / GRIP OVERRIDE</span>
+                                <p class="text-xs text-gray-200">${activeMove.ra}</p>
+                            </div>
+                            <div class="override-module nerve-module border border-[#4c1d95] bg-[#2e1065] p-3 border-l-4 border-l-[#8b5cf6]">
+                                <span class="text-[9px] font-mono text-[#8b5cf6] font-bold uppercase tracking-widest block mb-1">NERVE / KNEE SHEAR</span>
+                                <p class="text-xs text-gray-200">${activeMove.nerve}</p>
+                            </div>
+                            <div class="override-module clavicle-module border border-[#701a75] bg-[#4a0f4d] p-3 border-l-4 border-l-[#d946ef]">
+                                <span class="text-[9px] font-mono text-[#d946ef] font-bold uppercase tracking-widest block mb-1">ACUTE CLAVICLE / PEC FLUSH</span>
+                                <p class="text-xs text-gray-200">${activeMove.clavicle}</p>
+                            </div>
+                            <div class="override-module arch-module border border-[#064e3b] bg-[#022c22] p-3 border-l-4 border-l-[#10b981]">
+                                <span class="text-[9px] font-mono text-[#10b981] font-bold uppercase tracking-widest block mb-1">PRONATION / ARCH TENSION</span>
+                                <p class="text-xs text-gray-200">${activeMove.arch}</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            view.innerHTML = `
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-8 border-b border-[#222222] pb-6 gap-4">
+                    <div>
+                        <h2 class="text-3xl md:text-4xl text-white mb-2">${data.title}</h2>
+                        <p class="text-gray-400 uppercase tracking-widest text-xs font-mono">${data.subtitle}</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 gap-6 mb-8">${cards}</div>
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <div class="bg-[#111111] border border-[#333333] p-6"><h3 class="text-[10px] font-mono uppercase text-[#00e5ff] font-bold mb-2">The Wolf Cue</h3><p class="text-sm text-gray-200 leading-relaxed">${data.wolfCue}</p></div>
+                    <div class="bg-[#111111] border border-[#333333] p-6"><h3 class="text-[10px] font-mono uppercase text-gray-400 font-bold mb-2">The Shepherd Cue</h3><p class="text-sm text-gray-300 font-serif italic leading-relaxed">${data.shepherdCue}</p></div>
+                    <div class="border border-red-900/60 bg-[#110505] p-6 border-l-4 border-l-red-500"><h3 class="text-red-500 font-mono font-bold uppercase text-[10px] mb-2">Safety Gate</h3><p class="text-sm text-red-200 leading-relaxed">${data.safetyGate}</p></div>
+                </div>
+            `;
+            updateLogistics();
+        }
+
+        function evaluateAuditLoop() {
+            const g1 = document.getElementById('gate1-status').value;
+            const g2 = document.getElementById('gate2-status').value;
+            const g3 = document.getElementById('gate3-status').value;
+            const targetHit = document.getElementById('som-target').checked;
+            const kneeNerve = document.getElementById('som-knee-nerve').checked;
+            const archAlert = document.getElementById('som-arch').checked;
+            const gripAlert = document.getElementById('som-grip').checked;
+
+            const box = document.getElementById('auditVerdictBox');
+            if (!g1 && !g2 && !g3 && !targetHit && !kneeNerve && !archAlert && !gripAlert) {
+                box.innerHTML = `<p class="text-sm text-gray-300 font-mono">Select gate results to generate Week 2 Hyrox Hybrid routing...</p>`;
+                return;
+            }
+
+            const deductions = [];
+            let badge = 'CLEARED FOR KIN-P022 W2 (HYROX CAPACITY)';
+            let color = 'text-[#00e5ff] border-[#00e5ff]';
+
+            if (g1 === 'fail' || kneeNerve) {
+                badge = 'HOLD AT W1 // PROTECT KNEE & NERVE';
+                color = 'text-red-400 border-red-500';
+                deductions.push('• [KNEE / NERVE ALERT]: Keep Thrusters on High Box with vertical shins, keep RDLs at 30° soft knee, and run Lunge blocks on Reformer Scooter.');
+            }
+            if (g2 === 'fail' || gripAlert) {
+                if (badge.startsWith('CLEARED')) {
+                    badge = 'CALIBRATE LOAD // LOCK SCAPULA & ZERCHER CARRY';
+                    color = 'text-amber-400 border-amber-400';
+                }
+                deductions.push('• [SCAPULAR / GRIP ALERT]: Keep Zercher/Slider carries and chest-level presses for Week 2 until shoulder blades stay depressed under fatigue.');
+            }
+            if (g3 === 'fail' || archAlert) {
+                if (badge.startsWith('CLEARED')) {
+                    badge = 'HOLD PACING // SUPPORT MEDIAL ARCH';
+                    color = 'text-amber-400 border-amber-400';
+                }
+                deductions.push('• [ARCH / PACING ALERT]: Keep Run bursts on Reformer Running / Chair Pedal Pump and reinforce Tripod foot doming.');
+            }
+            if (g1 === 'pass' && g2 === 'pass' && g3 === 'pass' && !kneeNerve && !archAlert && !gripAlert) {
+                deductions.push('• [ALL GATES PASSED]: Team completed the 9-step Hyrox Hybrid chipper with clean Pilates joint mechanics and zero flare-ups. Advance to KIN-P022_W2.');
+            }
+
+            box.innerHTML = `
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-3 mb-4 border-b border-[#1e3a5f] pb-4">
+                    <div>
+                        <span class="text-[10px] font-mono uppercase tracking-widest text-gray-400 block">Automated Race Routing</span>
+                        <h3 class="text-2xl text-white">Post-Session Prescription</h3>
+                    </div>
+                    <span class="px-3 py-1 border font-mono text-xs font-bold uppercase ${color}">${badge}</span>
+                </div>
+                <div class="space-y-2 text-sm text-gray-200 font-mono leading-relaxed">${deductions.map(d => `<p>${d}</p>`).join('')}</div>
+            `;
+        }
+
+        function copyAuditReport() {
+            const temp = document.createElement('textarea');
+            temp.value = "Movement OS | KIN-P022 W1 Race Audit Logged.\n" + document.getElementById('auditVerdictBox').innerText + "\nNotes: " + document.getElementById('auditNotes').value;
+            document.body.appendChild(temp);
+            temp.select(); document.execCommand('copy');
+            document.body.removeChild(temp);
+            const btn = document.getElementById('copyAuditBtn');
+            btn.innerText = 'COPIED TO CLIPBOARD';
+            setTimeout(() => btn.innerText = 'COPY TELEMETRY REPORT', 2000);
+        }
+
+        function switchPhase(phaseId) {
+            currentPhase = phaseId;
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('border-[#00e5ff]', 'bg-[#111111]'));
+            document.getElementById('nav-' + phaseId).classList.add('border-[#00e5ff]', 'bg-[#111111]');
+            renderCurrentPhase();
+        }
+
+        let timerInterval; let seconds = 0; let isRunning = false;
+        function toggleTimer() {
+            const btn = document.getElementById('startBtn');
+            if (isRunning) { clearInterval(timerInterval); btn.innerText = 'RESUME'; }
+            else { timerInterval = setInterval(() => { seconds++; document.getElementById('timerDisplay').innerText = Math.floor(seconds/60).toString().padStart(2,'0') + ':' + (seconds%60).toString().padStart(2,'0'); }, 1000); btn.innerText = 'PAUSE'; }
+            isRunning = !isRunning;
+        }
+        function resetTimer() { clearInterval(timerInterval); seconds = 0; isRunning = false; document.getElementById('timerDisplay').innerText = '00:00'; document.getElementById('startBtn').innerText = 'START'; }
+
+        window.onload = () => {
+            renderCurrentPhase();
+            updateLogistics();
+        };
+    </script>
+</body>
+</html>
