@@ -138,3 +138,7 @@ Newest at the top within each section.
 ## 2026-12-07 · QR page voucher
 - Founder: "voucher: 25% drink". The QR / name-card page pop-up offers 25% off the first recovery drink, claimed by a pre-filled WhatsApp message (tick box for offers, PDPA), valid 14 days. Not RM10 off: that loses about RM3.67 on every FLOW cup (cost RM11.67, price RM18).
 - The session offer (RM30 off the first session) is said in person at the counter, not shown on the page. Points stay parked.
+
+## 2026-12-08 · First-drink offer → 10% (replaces 7 Dec 25%)
+- Founder: "stick with 10% and RECUP.STN Ascension model". The Health Bar page offer is 10% off the first drink, so it sits at cup 1 of the Ascension ladder (10% → Nitric → Buddy free → 20% + activation → 25% + kit) instead of jumping to the cup-5 reward.
+- Pump and other studios use the same ladder unless a different structure is agreed for that venue.

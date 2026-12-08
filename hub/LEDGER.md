@@ -181,3 +181,4 @@ Add a line after every push or deploy, any DNS or domain change, any database mi
 - 2026-12-08 · M.O.E. Terminal · Outreach: Pump (Alex visited the Health Bar 8 Dec, asked for a brief proposal for their January opening) → stage call held, send by Thu 10 Dec; TRIBE parked to Mon 11 Jan; DealStreet follow-up replaced (studio message didn't fit an event) with a Gmail draft asking budget vs sponsorship; Riad nudge moved to Wed 9 Dec (↻1)
 - 2026-12-08 · RECUP.STN · Health Bar page leads with "The Health Bar" (title + headline), RECUP.STN as who runs it · 33def90
 - 2026-12-08 · Founder Command · Found: SYS-T059 B2B card QR → moe-hub-9n57.vercel.app → /joey (works); the printed MOE-GATE.XYZ has no DNS (typing it fails)
+- 2026-12-08 · RECUP.STN · Health Bar page first-drink offer 25% → 10% (founder: Ascension ladder cup 1), DECISIONS updated. TRIBE corrected: 2 emails delivered, last touch Mon 14 Dec. DealStreet follow-up sent by founder
