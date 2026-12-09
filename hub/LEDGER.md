@@ -185,3 +185,4 @@ Add a line after every push or deploy, any DNS or domain change, any database mi
 - 2026-12-08 · RECUP.STN · Pricing: Road C draft (studio runs its own bar; we supply stock + train staff), first case Pump; set-up RM1,500 + per-serving prices await founder · 58e8389
 - 2026-12-08 · RECUP.STN · Founder: Pump proposal = brief, aim is a sit-down with the founders; RM18 standard only, Road C stays draft (DECISIONS)
 - 2026-12-09 · M.O.E. Terminal · Sofitel: written recap drafted in Gmail (prices, RM50 cut, Mon 14 Dec cut-off, 48h/24h cancellation, guest form attached); Babel DM rewritten (HYROX angle, price, one ask); HIITREBEL V8 sent; cold-message data: every reply so far came from a warm or in-person touch
+- 2026-12-09 · M.O.E. Terminal · Sofitel recap email had 2 errors vs WhatsApp 7 Dec (guest pays Joey direct; times already set 8-9am 18/19/20 Dec); correction email + WhatsApp chase (Recovery Day, guest form) drafted; Babel first DM sent
