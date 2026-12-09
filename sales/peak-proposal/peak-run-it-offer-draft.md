@@ -30,6 +30,10 @@ This replaces the 30 Nov consulting offer (an RM9k fee) with a revenue share. No
 - Measures are set together at the start (members who tried it, paying clients, classes a week and how full). No guaranteed numbers.
 - Either side can stop with 30 days' written notice at any 30-day review.
 
+## Who teaches (the clause that lets this scale)
+- "Sessions are taught by Joey **or a trained associate Joey approves**, to the same standard." Without this line, the deal is capped at Joey's own hours.
+- Associate gate (from the trainer price ladder): certified, shadows one session with Joey, uses the 3 intake questions and session notes in the terminal, has insurance, never sells their own packages to Peak's clients.
+
 ## Legal (part of the nervous system)
 - In writing, call it a **collaboration and revenue-share agreement**, not a "partnership". Under Malaysia's Partnership Act 1961, sharing profits can be read as a legal partnership with shared liability. Joey is an independent contractor.
 - Clients: Peak's booking system holds them. Neither side solicits the other's clients during the agreement or for 6 months after.
