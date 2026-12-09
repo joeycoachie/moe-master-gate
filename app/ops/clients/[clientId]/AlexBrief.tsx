@@ -5,10 +5,53 @@ import { deviationLines, type StottFindings } from '@/lib/posturalForm';
 import type { PostureRow } from './PosturePanel';
 
 type BriefClient = { full_name: string; format: string; history: string; conditions: string; avoid: string; current_arc: string | null };
+export type BriefArc = { id: string; totalWeeks: number; cards: { id: string; week: number; title: string }[] };
+type BriefSession = {
+  protocol_id: string;
+  session_date: string;
+  session_note: string;
+  stations: Record<string, { done: boolean; apparatus: string; movement: string; note: string }>;
+  audit: { gates?: { name: string; label: string }[]; somatic?: { label: string; checked: boolean }[]; notes?: string; verdict?: string } | null;
+};
+
+const fmt = (d: string) => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+
+// Where the client is in the current arc, from the Client Log, so KA-Alex can call the next card
+// without the coach retyping anything: which weeks were run, how often, and how the last one went.
+function arcLines(arc: BriefArc | null, timeline: BriefSession[], scrub: (t: string) => string): string[] {
+  if (!arc) return [];
+  const runs = timeline.filter((t) => t.protocol_id.startsWith(`${arc.id}_`)).sort((a, b) => a.session_date.localeCompare(b.session_date));
+  const out = ['', `Arc position (${arc.id}, ${arc.totalWeeks} weeks, from the Client Log):`];
+  for (const c of arc.cards) {
+    const mine = runs.filter((r) => r.protocol_id === c.id);
+    out.push(`- W${c.week} ${c.id} "${c.title}": ${mine.length ? `run ${mine.length}x (${mine.map((r) => fmt(r.session_date)).join(', ')})` : 'not run yet'}`);
+  }
+  const others = timeline.filter((t) => !t.protocol_id.startsWith(`${arc.id}_`)).length;
+  if (others) out.push(`- Other sessions outside this arc: ${others}`);
+  const last = runs[runs.length - 1];
+  if (!last) {
+    out.push('', `No session logged on ${arc.id} yet. Default: run ${arc.cards[0]?.id ?? `${arc.id}_W1`}.`);
+    return out;
+  }
+  const keys = Object.keys(last.stations ?? {});
+  const skipped = keys.filter((k) => !last.stations[k].done);
+  out.push('', `Last session (${fmt(last.session_date)}, ${last.protocol_id}): ${keys.length - skipped.length}/${keys.length} stations done.`);
+  if (skipped.length) out.push(`- Not done: ${skipped.map((k) => `${k}${last.stations[k].note ? ` (${scrub(last.stations[k].note)})` : ''}`).join('; ')}`);
+  const notes = keys.filter((k) => last.stations[k].done && last.stations[k].note).map((k) => `${k}: ${scrub(last.stations[k].note)}`);
+  if (notes.length) out.push(`- Station notes: ${notes.join('; ')}`);
+  const gates = last.audit?.gates ?? [];
+  out.push(gates.length ? `- Exit gates: ${gates.map((g) => `${g.name} = ${g.label || 'blank'}`).join('; ')}` : '- Exit gates: not recorded');
+  const felt = (last.audit?.somatic ?? []).filter((x) => x.checked).map((x) => x.label);
+  if (felt.length) out.push(`- Client felt: ${felt.join(', ')}`);
+  if (last.audit?.notes) out.push(`- Coach audit note: ${scrub(last.audit.notes)}`);
+  if (last.audit?.verdict) out.push(`- Card's routing verdict: ${scrub(last.audit.verdict)}`);
+  if (last.session_note) out.push(`- Session note: ${scrub(last.session_note)}`);
+  return out;
+}
 
 // KA-Alex (on Gemini) builds the arcs. This turns the client file + latest Station 07 sheet into one
 // paste-ready brief with the name taken out (D3: arcs are client-agnostic). Data in, arc out.
-function buildBrief(c: BriefClient, posture: PostureRow[]): string {
+function buildBrief(c: BriefClient, posture: PostureRow[], timeline: BriefSession[], arc: BriefArc | null): string {
   const names = c.full_name.split(/\s+/).filter((n) => n.length > 1);
   const scrub = (t: string) => names.reduce((s, n) => s.replace(new RegExp(`\\b${n}\\b`, 'gi'), 'the client'), t).trim();
   const latest = posture.find((p) => (p.findings as StottFindings | null)?.form === 'stott-v1');
@@ -34,19 +77,26 @@ function buildBrief(c: BriefClient, posture: PostureRow[]): string {
   }
   if (c.conditions.trim()) out.push('', 'Conditions (turn into override toggles, never print in the card):', scrub(c.conditions));
   if (c.avoid.trim()) out.push('', 'Avoid:', scrub(c.avoid));
+  out.push(...arcLines(arc, timeline, scrub));
+  if (arc)
+    out.push(
+      '',
+      'YOUR JOB TODAY: call the next session. Rule: all exit gates of the last session passed and no red flags → advance one week. Any gate failed, blank or a red flag (dizziness, breath holding, pain) → repeat that week with the FRESH SET options. A week already run twice with passes → advance. Last week passed → hand over as the card says, overrides carried forward.',
+      'Reply format: line 1 "RUN <card ID> · ADVANCE / REPEAT / FRESH SET / HAND OVER" and one line of why, quoting the gate. Then up to 3 swaps or cue changes for today. Build no new card unless the coach asks or none of the existing cards fit.',
+    );
   out.push(
     '',
-    'Build rules: SYS-D022 V2.2 (Anchor and Crucible fixed, Primer and Unwind triage). Setup / Action / Breath / Layer format. Overrides carry forward through every week of the arc. Use an existing arc if one fits; propose a new one only if none does.',
+    'Build rules: SYS-D022 V2.3 (Anchor and Crucible fixed, Primer and Unwind triage). Setup / Action / Breath / Layer format. Overrides carry forward through every week of the arc. Use an existing arc if one fits; propose a new one only if none does.',
     'Return: one complete HTML file per week, nothing after </html>, with ID, arc, week and "Replaces".',
   );
   return out.join('\n');
 }
 
-export default function AlexBrief({ client, posture }: { client: BriefClient; posture: PostureRow[] }) {
+export default function AlexBrief({ client, posture, timeline, arc }: { client: BriefClient; posture: PostureRow[]; timeline: BriefSession[]; arc: BriefArc | null }) {
   const [copied, setCopied] = useState('');
   const copy = async () => {
     try {
-      await navigator.clipboard.writeText(buildBrief(client, posture));
+      await navigator.clipboard.writeText(buildBrief(client, posture, timeline, arc));
       setCopied('Copied. Paste it into KA-Alex on Gemini.');
     } catch {
       setCopied('Copy blocked by the browser. Try again.');
@@ -60,7 +110,7 @@ export default function AlexBrief({ client, posture }: { client: BriefClient; po
       >
         COPY BRIEF FOR KA-ALEX
       </button>
-      <span className="text-[11px] text-[#888]">{copied || 'Name removed. Posture from the latest Station 07 sheet, plus conditions and avoid.'}</span>
+      <span className="text-[11px] text-[#888]">{copied || 'Name removed. Posture, conditions, avoid, plus where the client is in the arc and how the last session went. Alex replies with the card to run.'}</span>
     </div>
   );
 }

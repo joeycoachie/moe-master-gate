@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { getSupabaseAdmin } from '@/lib/supabaseAdmin';
 import { adminError, isArchitect, unauthorized } from '@/lib/architectGate';
+import { ARMORY_PROTOCOLS, clientArcFor } from '@/lib/armory';
 
 const CLIENT_FIELDS = 'id, full_name, format, group_label, history, conditions, avoid, current_arc, status, created_at, updated_at';
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -53,8 +54,17 @@ export async function GET(_request: Request, { params }: { params: Promise<{ cli
       .ilike('client_name', client.full_name)
       .order('created_at', { ascending: false })
       .limit(10);
+    // The current arc's week cards, so the KA-Alex brief can say where the client is and what comes next.
+    const arcId = (client.current_arc ?? '').trim().split('_')[0];
+    const arcCards = arcId
+      ? ARMORY_PROTOCOLS.filter((p) => p.id.startsWith(`${arcId}_`))
+          .sort((a, b) => a.week - b.week)
+          .map((p) => ({ id: p.id, week: p.week, title: p.title }))
+      : [];
+    const arc = arcId ? { id: arcId, totalWeeks: clientArcFor(arcId)?.totalWeeks ?? arcCards.length, cards: arcCards } : null;
+
     // Never let Station 07 break the client file (e.g. before database/24 has been run).
-    return NextResponse.json({ client, timeline, posture: postureError ? [] : (posture ?? []) });
+    return NextResponse.json({ client, timeline, arc, posture: postureError ? [] : (posture ?? []) });
   } catch (err) {
     return adminError(err);
   }

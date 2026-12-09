@@ -7,7 +7,7 @@ import PortalPanel from './PortalPanel';
 import ExtraSessionForm from './ExtraSessionForm';
 import PackagePanel from './PackagePanel';
 import PosturePanel, { type PostureRow } from './PosturePanel';
-import AlexBrief from './AlexBrief';
+import AlexBrief, { type BriefArc } from './AlexBrief';
 
 type Client = {
   id: string;
@@ -59,6 +59,7 @@ export default function OpsClientPage() {
   const [draft, setDraft] = useState<Client | null>(null);
   const [timeline, setTimeline] = useState<TimelineItem[]>([]);
   const [posture, setPosture] = useState<PostureRow[] | null>(null);
+  const [arc, setArc] = useState<BriefArc | null>(null);
   const [error, setError] = useState('');
   const [saving, setSaving] = useState(false);
   const [savedNote, setSavedNote] = useState('');
@@ -79,6 +80,7 @@ export default function OpsClientPage() {
         setDraft(body.client);
         setTimeline(body.timeline);
         setPosture(body.posture ?? []);
+        setArc(body.arc ?? null);
       })
       .catch(() => setError('Connection failed while loading client.'));
   }, [clientId, router]);
@@ -180,7 +182,7 @@ export default function OpsClientPage() {
         )}
 
         {client && posture && <PosturePanel rows={posture} />}
-        {client && posture && <AlexBrief client={client} posture={posture} />}
+        {client && posture && <AlexBrief client={client} posture={posture} timeline={timeline} arc={arc} />}
         {client && <PackagePanel clientId={client.id} />}
         {client && <PortalPanel clientId={client.id} clientFirstName={client.full_name.split(/\s+/)[0]} />}
 
