@@ -56,7 +56,12 @@ export async function GET(_request: Request, { params }: { params: Promise<{ cli
       .order('created_at', { ascending: false })
       .limit(10);
     // The current arc's week cards, so the KA-Alex brief can say where the client is and what comes next.
-    const arcId = (client.current_arc ?? '').trim().split('_')[0];
+    // Forgiving: 'KIN-P021', 'kin-p021_w3', 'P021', 'KIN-P021 Gravity Offload' all mean KIN-P021.
+    // Blank: fall back to the arc of the client's latest logged session.
+    const known = [...new Set(ARMORY_PROTOCOLS.map((p) => p.id.split('_')[0]))];
+    const typed = (client.current_arc ?? '').toUpperCase().match(/(?:[A-Z]+-)?P\d{3}/)?.[0] ?? '';
+    const latestArc = timeline.map((t) => t.protocol_id.split('_')[0]).find((a) => known.includes(a)) ?? '';
+    const arcId = known.find((k) => typed && (k === typed || k.endsWith(`-${typed}`))) ?? (typed ? '' : latestArc);
     const arcCards = arcId
       ? ARMORY_PROTOCOLS.filter((p) => p.id.startsWith(`${arcId}_`))
           .sort((a, b) => a.week - b.week)

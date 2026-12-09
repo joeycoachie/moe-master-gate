@@ -196,9 +196,16 @@ export default function OpsClientPage() {
           </section>
         )}
 
-        {client && arc && arc.moves.length > 0 && (
+        {client && arc && arc.moves.length > 0 ? (
           <ArcChecklist key={arc.id} clientId={client.id} arc={arc} activeOverrides={arcOverrides} onSaved={reload} />
-        )}
+        ) : client ? (
+          <section className="border border-[#a855f7]/50 bg-[#0b0710] p-4 mb-10 font-sans text-[14px] text-[#ddd]">
+            <div className="text-[11px] text-[#a855f7] tracking-[3px] uppercase font-mono mb-1">Arc checklist</div>
+            {arc
+              ? `No movements could be read for ${arc.id}. Tell Claude: the week cards for this arc didn't load.`
+              : `No arc found. Type the arc ID (e.g. KIN-P021) in Current arc above and tap SAVE PROFILE.${client.current_arc ? ` "${client.current_arc}" isn't an arc in the Armory.` : ''}`}
+          </section>
+        ) : null}
         {client && posture && <PosturePanel rows={posture} />}
         {client && posture && <AlexBrief client={client} posture={posture} timeline={timeline} arc={arc} />}
         {client && <PackagePanel clientId={client.id} />}
