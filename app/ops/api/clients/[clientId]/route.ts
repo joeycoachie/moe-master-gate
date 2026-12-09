@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { getSupabaseAdmin } from '@/lib/supabaseAdmin';
 import { adminError, isArchitect, unauthorized } from '@/lib/architectGate';
 import { ARMORY_PROTOCOLS, clientArcFor } from '@/lib/armory';
+import { arcMoves } from '@/lib/arcCoverage';
 
 const CLIENT_FIELDS = 'id, full_name, format, group_label, history, conditions, avoid, current_arc, status, created_at, updated_at';
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -61,7 +62,22 @@ export async function GET(_request: Request, { params }: { params: Promise<{ cli
           .sort((a, b) => a.week - b.week)
           .map((p) => ({ id: p.id, week: p.week, title: p.title }))
       : [];
-    const arc = arcId ? { id: arcId, totalWeeks: clientArcFor(arcId)?.totalWeeks ?? arcCards.length, cards: arcCards } : null;
+    // Every movement of the arc (each option at each station of each week), with the dates this client did it.
+    type Done = { done?: boolean; apparatus?: string };
+    const moves = arcId
+      ? (await arcMoves(arcId)).map((m) => ({
+          ...m,
+          done_on: timeline
+            .filter((t) => t.protocol_id === m.protocol_id)
+            .filter((t) => {
+              const st = (t.stations as Record<string, Done> | null)?.[m.key];
+              return !!st && st.done !== false && st.apparatus === m.apparatus;
+            })
+            .map((t) => t.session_date)
+            .sort(),
+        }))
+      : [];
+    const arc = arcId ? { id: arcId, totalWeeks: clientArcFor(arcId)?.totalWeeks ?? arcCards.length, cards: arcCards, moves } : null;
 
     // Never let Station 07 break the client file (e.g. before database/24 has been run).
     return NextResponse.json({ client, timeline, arc, posture: postureError ? [] : (posture ?? []) });

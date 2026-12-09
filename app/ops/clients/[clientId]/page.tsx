@@ -7,7 +7,8 @@ import PortalPanel from './PortalPanel';
 import ExtraSessionForm from './ExtraSessionForm';
 import PackagePanel from './PackagePanel';
 import PosturePanel, { type PostureRow } from './PosturePanel';
-import AlexBrief, { type BriefArc } from './AlexBrief';
+import AlexBrief from './AlexBrief';
+import ArcChecklist, { type ChecklistArc } from './ArcChecklist';
 
 type Client = {
   id: string;
@@ -26,6 +27,7 @@ type Audit = {
   somatic?: { label: string; checked: boolean }[];
   notes?: string;
   verdict?: string;
+  overrides?: string[];
 };
 type TimelineItem = {
   entry_id: string;
@@ -59,7 +61,7 @@ export default function OpsClientPage() {
   const [draft, setDraft] = useState<Client | null>(null);
   const [timeline, setTimeline] = useState<TimelineItem[]>([]);
   const [posture, setPosture] = useState<PostureRow[] | null>(null);
-  const [arc, setArc] = useState<BriefArc | null>(null);
+  const [arc, setArc] = useState<ChecklistArc | null>(null);
   const [error, setError] = useState('');
   const [saving, setSaving] = useState(false);
   const [savedNote, setSavedNote] = useState('');
@@ -84,6 +86,18 @@ export default function OpsClientPage() {
       })
       .catch(() => setError('Connection failed while loading client.'));
   }, [clientId, router]);
+
+  // After ticks are saved from the arc checklist: refresh the checklist and the timeline.
+  const reload = () =>
+    fetch(`/ops/api/clients/${clientId}`)
+      .then((r) => r.json())
+      .then((b) => {
+        if (b.timeline) setTimeline(b.timeline);
+        setArc(b.arc ?? null);
+      });
+  const arcOverrides = arc
+    ? [...new Set(timeline.filter((t) => t.protocol_id.startsWith(`${arc.id}_`)).flatMap((t) => t.audit?.overrides ?? []))]
+    : [];
 
   const saveProfile = async () => {
     if (!draft) return;
@@ -112,6 +126,7 @@ export default function OpsClientPage() {
       setClient(body.client);
       setDraft(body.client);
       setSavedNote('Saved.');
+      reload();
     } finally {
       setSaving(false);
     }
@@ -181,6 +196,9 @@ export default function OpsClientPage() {
           </section>
         )}
 
+        {client && arc && arc.moves.length > 0 && (
+          <ArcChecklist key={arc.id} clientId={client.id} arc={arc} activeOverrides={arcOverrides} onSaved={reload} />
+        )}
         {client && posture && <PosturePanel rows={posture} />}
         {client && posture && <AlexBrief client={client} posture={posture} timeline={timeline} arc={arc} />}
         {client && <PackagePanel clientId={client.id} />}

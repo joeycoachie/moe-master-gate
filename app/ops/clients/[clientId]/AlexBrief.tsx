@@ -5,7 +5,12 @@ import { deviationLines, type StottFindings } from '@/lib/posturalForm';
 import type { PostureRow } from './PosturePanel';
 
 type BriefClient = { full_name: string; format: string; history: string; conditions: string; avoid: string; current_arc: string | null };
-export type BriefArc = { id: string; totalWeeks: number; cards: { id: string; week: number; title: string }[] };
+export type BriefArc = {
+  id: string;
+  totalWeeks: number;
+  cards: { id: string; week: number; title: string }[];
+  moves?: { protocol_id: string; week: number; key: string; role: string; apparatus_label: string; name: string; floor: boolean; done_on: string[] }[];
+};
 type BriefSession = {
   protocol_id: string;
   session_date: string;
@@ -28,6 +33,15 @@ function arcLines(arc: BriefArc | null, timeline: BriefSession[], scrub: (t: str
   }
   const others = timeline.filter((t) => !t.protocol_id.startsWith(`${arc.id}_`)).length;
   if (others) out.push(`- Other sessions outside this arc: ${others}`);
+  const counted = (arc.moves ?? []).filter((m) => !m.floor);
+  const todo = counted.filter((m) => !m.done_on.length);
+  if (counted.length) {
+    out.push('', `Arc checklist: ${counted.length - todo.length} of ${counted.length} movements done (floor backups not counted). The arc is finished only when every movement is done.`);
+    for (const c of arc.cards) {
+      const w = todo.filter((m) => m.week === c.week);
+      if (w.length) out.push(`- W${c.week} still to do (${w.length}): ${w.map((m) => `${m.key.split('.')[1]} ${m.name} [${m.apparatus_label}]`).join('; ')}`);
+    }
+  }
   const last = runs[runs.length - 1];
   if (!last) {
     out.push('', `No session logged on ${arc.id} yet. Default: run ${arc.cards[0]?.id ?? `${arc.id}_W1`}.`);
@@ -81,8 +95,8 @@ function buildBrief(c: BriefClient, posture: PostureRow[], timeline: BriefSessio
   if (arc)
     out.push(
       '',
-      'YOUR JOB TODAY: call the next session. Rule: all exit gates of the last session passed and no red flags → advance one week. Any gate failed, blank or a red flag (dizziness, breath holding, pain) → repeat that week with the FRESH SET options. A week already run twice with passes → advance. Last week passed → hand over as the card says, overrides carried forward.',
-      'Reply format: line 1 "RUN <card ID> · ADVANCE / REPEAT / FRESH SET / HAND OVER" and one line of why, quoting the gate. Then up to 3 swaps or cue changes for today. Build no new card unless the coach asks or none of the existing cards fit.',
+      'YOUR JOB TODAY: plan the next session from the "still to do" list. The client stays on this arc until every movement on it is done; only then hand over as the last week card says, overrides carried forward. Order: earliest week first, keep the Primer → Anchor → Crucible → Unwind flow (one movement per station), and a red flag last time (dizziness, breath holding, pain) means the easier option comes first.',
+      'Reply format: line 1 "TODAY: <n> movements from W<x>(, W<y>)" and one line of why. Then the list, by phase: station, movement, apparatus. Then up to 3 cue changes for this client. Build no new card unless the coach asks.',
     );
   out.push(
     '',

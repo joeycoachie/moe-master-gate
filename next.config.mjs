@@ -5,6 +5,9 @@ const nextConfig = {
   outputFileTracingIncludes: {
     '/ops/armory/[protocolId]': ['./armory/protocols/**/*', './armory/client-bar.js'],
     '/ops/armory/doctrine': ['./armory/doctrine/*.md'],
+    // The client file's arc checklist reads every movement from the week cards.
+    '/ops/api/clients/[clientId]': ['./armory/protocols/**/*'],
+    '/ops/api/clients/[clientId]/arc-ticks': ['./armory/protocols/**/*'],
     '/ops/command': ['./hub/ROADMAP.md', './hub/LEDGER.md', './hub/LINKS.md', './hub/HVO_PLAYBOOK.md', './hub/RECUP_PRICING.md', './hub/INTAKE.md'],
     '/ops/archive/[[...path]]': ['./archive/*.html', './archive/data/**/*.json', './archive/BRAIN.md', './archive/docs/*.md', './archive/files/**/*'],
   },
