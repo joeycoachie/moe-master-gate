@@ -15,3 +15,12 @@
 **Became:** Partner Dossier skeleton + fill-in template (MET-T042), with the ask map as step 0. Sent file: sales/sofit-pack/ (source) and files/MET-T042/worked-example-sofit.pdf.
 **Still open:** THE FLOW photo (shoot Tue 8 Dec). Nudge Mon 14 Dec if no reply.
 **Reputation line:** good. One clean document after the miss; no repeated promises.
+
+## C-2026-12-C · Gym founder, unplanned first meeting at the Health Bar (10 Dec)
+**What happened:** Alex (Pump ops) brought Steve (Pump founder/stakeholder, role unconfirmed) and the team for a late lunch at the Health Bar at short notice. They were holding their own meeting. Joey stood and talked, asked about Steve and how they run things, repeated his words back, pitched nothing and said almost nothing about what he does, then left them to their meeting. Steve was relaxed. Same day Alex: "Steve said he can confirm for Tuesday's meet with you by Monday."
+**Signal:** Pump is ready to expand (real-estate people already scouting sites) but is short of coaches to run the places it has. Same constraint as MOVE. The drink station is the small door; coach onboarding (Instructor Calibration Terminal, USP 2) is the big one.
+**Friction (founder's own):** didn't hold the 3-second pause after Steve finished speaking; attention drifted at times. Fix: count 1-2-3 before answering, carry a small notebook.
+**Frame:** short-notice meeting handled by listening, not pitching. Showing face and leaving early kept the frame ("they had their own meeting").
+**Missed:** Steve's exact role and who decides.
+**Became:** Tuesday card leads with coaches, drinks only if raised; 3-second rule added to every call card.
+**Reputation line:** good. No pitch, no MLM signals, earned a second meeting.
