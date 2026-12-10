@@ -25,6 +25,7 @@ import {
   todayMY,
   dueMoves,
   nextMove,
+  phaseOf,
   plainCheck,
   reached,
   sendStreak,
@@ -133,6 +134,8 @@ export default function OutreachConsolePage() {
   const cleared = phases.filter((p) => p.steps.every((s) => s.done));
   const rank = cleared.length ? cleared[cleared.length - 1].rank : 'E';
   const streak = sendStreak(events);
+  // Front line: the furthest phase any studio on this road is in right now (rank only moves when a whole phase is cleared).
+  const frontLine = Math.max(0, ...roadTargets.map((t) => phaseOf(t) ?? 0));
   const due = dueMoves(targets, events);
   const overdue = due.map((x) => x.t);
   const scores = variantScores(roadVariants, roadTargets);
@@ -206,6 +209,7 @@ export default function OutreachConsolePage() {
             <section className="border border-[#a855f7]/40 bg-[#0a0a12] p-4 mb-6">
               <div className="flex flex-wrap gap-6 items-end">
                 <Stat label="RANK" value={rank} accent />
+                <Stat label="FRONT LINE" value={frontLine ? `P${frontLine}` : '–'} />
                 <Stat label="STEPS" value={`${doneSteps}/${allSteps.length}`} />
                 <Stat label="SEND STREAK" value={`${streak}d`} />
                 <div className="flex-1 min-w-[200px]">
@@ -295,8 +299,8 @@ export default function OutreachConsolePage() {
               <p className="text-xs text-[#666] mt-3">One offer per meeting. The full call cards are in the Archive (Call card 1 · Call card 2).</p>
             </details>
 
-            {/* Phases, auto-ticked (folded) */}
-            <details className="mb-8">
+            {/* Phases, auto-ticked (open: the Hunter's Console view) */}
+            <details className="mb-8" open>
               <summary className="cursor-pointer text-sm tracking-widest mb-3" style={{ color: ROAD_INFO[road].colour }}>
                 THE FOUR PHASES · {ROAD_INFO[road].name.toUpperCase()} · {doneSteps}/{allSteps.length} steps ticked from your data
               </summary>
@@ -324,6 +328,34 @@ export default function OutreachConsolePage() {
                           </li>
                         ))}
                       </ul>
+                      {(() => {
+                        const here = roadTargets.filter((t) => phaseOf(t) === p.id);
+                        if (!here.length && !p.deploy) return null;
+                        return (
+                          <div className="mt-3 border-t border-[#1a1a1a] pt-3 space-y-2 font-sans">
+                            {here.length > 0 && (
+                              <div>
+                                <div className="text-[10px] text-[#00e5ff] tracking-widest font-mono">IN THIS PHASE NOW · {here.length}</div>
+                                <ul className="mt-1 space-y-1">
+                                  {here.slice(0, 8).map((t) => (
+                                    <li key={t.id} className="text-[13px] text-[#ccc]">
+                                      <button onClick={() => setOpenId(t.id)} className="underline decoration-[#333] hover:text-[#00e5ff]">{t.studio}</button>
+                                      {t.next_step && <span className="text-[#888]"> · {t.next_step.slice(0, 110)}{t.next_step.length > 110 ? '…' : ''}</span>}
+                                    </li>
+                                  ))}
+                                  {here.length > 8 && <li className="text-[12px] text-[#666]">+{here.length - 8} more in the list below</li>}
+                                </ul>
+                              </div>
+                            )}
+                            {p.deploy && (
+                              <div>
+                                <div className="text-[10px] text-[#a855f7] tracking-widest font-mono">DEPLOY</div>
+                                <p className="text-[13px] text-[#bbb] mt-1">{p.deploy}</p>
+                              </div>
+                            )}
+                          </div>
+                        );
+                      })()}
                       <div className="text-[10px] text-[#555] mt-3">{p.refs}</div>
                     </div>
                   );

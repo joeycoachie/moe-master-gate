@@ -501,7 +501,18 @@ export function ctaCheck(text: string) {
 // ---------- The four phases, ticked from data ----------
 
 export type Step = { label: string; done: boolean; proof: string; href?: string };
-export type Phase = { id: number; rank: string; title: string; plain: string; refs: string; steps: Step[] };
+export type Phase = { id: number; rank: string; title: string; plain: string; refs: string; deploy?: string; steps: Step[] };
+
+// Which phase a studio is in right now, from its stage (null = said no / parked).
+export function phaseOf(t: Pick<Target, 'stage'>): 1 | 2 | 3 | 4 | null {
+  switch (t.stage) {
+    case 'found': case 'messaged': return 1;
+    case 'replied': case 'call_booked': case 'call_held': return 2;
+    case 'plan_sent': return 3;
+    case 'signed': return 4;
+    default: return null;
+  }
+}
 
 const fmtDate = (iso?: string | null) =>
   iso ? new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'Asia/Kuala_Lumpur' }) : '';
@@ -587,7 +598,8 @@ export function buildPhases(allTargets: Target[], allVariants: Variant[], allEve
     },
     {
       id: 2, rank: 'C', title: 'Listen', plain: 'On the call, ask and listen. No pitch. Say their problem back better than they can.',
-      refs: 'UEF Track 1 · T-027 Architect’s Review Diagnostic · P-041',
+      refs: 'UEF Track 1 · P-041 Call card 2 · T-027 Architect’s Review Diagnostic',
+      deploy: 'Before: build the P-041 card (✍️ founder lines on top, 🏆 WIN / LOSE / WALK AWAY, 🧯 IF IT GOES SIDEWAYS). In the room: play it slow, count 1-2-3. After: score the card, write their words under the studio (this is the studio X-ray, the T-027 one-sheet in studio form).',
       steps: [
         { label: 'A 15-minute call booked', done: Boolean(firstCall), proof: firstCall ? `${firstCall.studio} · ${fmtDate(firstCall.stage_at.call_booked)}` : `${f.replied} replied so far` },
         { label: 'Call held, their problem written in their words', done: Boolean(heard), proof: heard ? `${heard.studio}: “${heard.friction.slice(0, 60)}${heard.friction.length > 60 ? '…' : ''}”` : 'Write what they said under the studio' },
@@ -595,17 +607,19 @@ export function buildPhases(allTargets: Target[], allVariants: Variant[], allEve
       ],
     },
     {
-      id: 3, rank: 'B', title: 'Plan', plain: 'Send a 90-day plan built from their own words. Clarity before momentum.',
+      id: 3, rank: 'B', title: 'Plan', plain: 'Send a one-page, 90-day offer built from their own words, within 3 working days. Clarity before momentum. No links, nothing signed on the day.',
       refs: 'D-009 Clarity vs. Momentum · UEF Track 2 · T-029 Architectural Brief',
+      deploy: 'T-029 Architectural Brief = the one-page offer: their pain in their words → the 90-day picture → who does what → how it is paid (weekly, session list) → day-30 and day-90 measures. Run the price past the CFO agent before it goes out.',
       steps: [
         { label: '90-day plan sent', done: Boolean(firstPlan), proof: firstPlan ? `${firstPlan.studio} · ${fmtDate(firstPlan.stage_at.plan_sent)}` : 'None yet' },
       ],
     },
     {
-      id: 4, rank: 'S+', title: 'Start', plain: 'If it fits, sign the 90-Day Setup (RM9,000, 50% before day 1) with the Studio Licence (RM1,200/month, 12 months).',
-      refs: 'P-011 SOW as Shield · T-044 Retainer Shell · BC3 offer (16 Oct)',
+      id: 4, rank: 'S+', title: 'Start', plain: 'Sign the first studio agreement. Studio partnerships run on a revenue share (founder, 10 Dec); the Studio Licence (RM1,200/month) comes after the pilot proves it fills. Services agreement, never "partnership" on paper.',
+      refs: 'P-011 SOW as Shield · T-044 Retainer Shell · revenue share (DECISIONS, 10 Dec)',
+      deploy: 'P-011: answer objections by pointing at the page, not by dropping the price. Lawyer reads the terms first. Paid weekly; pause if 14 days late.',
       steps: [
-        { label: '90-Day Setup + Studio Licence signed', done: Boolean(firstSign), proof: firstSign ? `${firstSign.studio} · ${fmtDate(firstSign.stage_at.signed)} · BC3 exit gate` : 'One is the target, not ten' },
+        { label: 'First studio agreement signed', done: Boolean(firstSign), proof: firstSign ? `${firstSign.studio} · ${fmtDate(firstSign.stage_at.signed)} · BC3 exit gate` : 'One is the target, not ten' },
       ],
     },
   ];
