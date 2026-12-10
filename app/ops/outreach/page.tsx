@@ -219,6 +219,39 @@ export default function OutreachConsolePage() {
                   </div>
                 </div>
               </div>
+              {/* The map: every studio on this road, in the phase it is in now, soonest next step first */}
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-2 mt-4">
+                {phases.map((p) => {
+                  const here = roadTargets
+                    .filter((t) => phaseOf(t) === p.id)
+                    .sort((x, y) => (x.next_date || '9999').localeCompare(y.next_date || '9999'));
+                  const live = p.id === frontLine;
+                  return (
+                    <div key={p.id} className={`border p-2 bg-[#0a0a0a] ${live ? 'border-[#00e5ff]/60' : 'border-[#222]'}`}>
+                      <div className={`text-[10px] tracking-widest ${live ? 'text-[#00e5ff]' : 'text-[#777]'}`}>
+                        P{p.id} · {p.title.toUpperCase()} · {here.length}
+                      </div>
+                      <div className="mt-1 space-y-1">
+                        {here.slice(0, 6).map((t) => (
+                          <button key={t.id} onClick={() => setOpenId(t.id)} className="flex w-full gap-2 text-left text-[12px] font-sans text-[#ddd] hover:text-[#00e5ff]">
+                            <span className="truncate">{t.studio}</span>
+                            {t.next_date && (
+                              <span className={`ml-auto shrink-0 ${t.next_date <= todayMY() ? 'text-[#ff5c72]' : 'text-[#777]'}`}>
+                                {new Date(t.next_date + 'T00:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}
+                              </span>
+                            )}
+                          </button>
+                        ))}
+                        {here.length > 6 && <div className="text-[11px] text-[#666] font-sans">+{here.length - 6} more</div>}
+                        {!here.length && <div className="text-[11px] text-[#444] font-sans">nobody yet</div>}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+              <p className="text-[12px] text-[#888] font-sans mt-2">
+                WHERE WE&apos;RE GOING: first studio signed (S+) → it becomes the showroom → the same system licensed to other studios.
+              </p>
               <div className="grid sm:grid-cols-2 gap-2 mt-4">
                 {ROADS.map((r) => {
                   const g = funnel(targets.filter((t) => roadOf(t) === r));
