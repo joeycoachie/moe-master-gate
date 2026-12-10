@@ -146,3 +146,10 @@ Newest at the top within each section.
 ## 2026-12-08 · Pump: brief first, structure later
 - Founder: the Pump proposal stays brief and simple, with one goal: a sit-down with Pump's founders and directors before their opening. Learn how they structure collaborations before setting terms.
 - Only price mentioned: RM18 a cup (the standard). Road C numbers in hub/RECUP_PRICING.md stay DRAFT; nothing else changes yet.
+
+## 2026-12-09/10 · How we talk to clients and partners (founder rules)
+- **Result first, never teach (9 Dec):** "never educate our premium clients on what we know… lead with the result in one line, then offer detail only when they ask… stop showing how much you know and start showing what they will gain." Applies to every proposal, message, page and call card.
+- **Law at every touchpoint (9 Dec):** written agreements, care with the law, "part of the nervous system already". Every deal states who collects the money, when Joey is paid, what happens if late, exit, client data, and no promised results.
+- **Play it slow in negotiation (10 Dec):** "be a little bit stupid": ask them to explain, frame requests as if they just occurred to you, don't show how smart you are.
+- **Revenue share for studio partnerships (10 Dec):** "solve their problem first… the proposal of the partnership which we will carry a revenue share instead." Applies to Peak; replaces the 30 Nov build-fee route unless the founder says otherwise.
+- Connection laws the founder saved (wealthy.og): bring something, useful before familiar, study their incentives, never look hungry, speak less, soft ask, protect their reputation, be a bridge.
