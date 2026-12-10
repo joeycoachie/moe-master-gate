@@ -7,6 +7,12 @@ status: ready
 source: P-041 Doctor Frame (diagnose, don't pitch) + D-015 Architect Frame (leave things out, hold your position). Tested on the SOFIT call, 17 Nov 2026
 replaces: V15 one-line call script
 ---
+🏆 WIN WALKING OUT (same rule as Call card 2: written before you dial; any ✍️ FOUNDER line goes word for word at the top of the card)
+• MINIMUM: the decision-maker's name.
+• STRONG: name + a time they're in (or their direct number / email).
+• LOSE: you pitched the whole offer to the front desk. Pull back with: "I'm sorry, I'm getting ahead of myself. Who'd be the right person for this?"
+• WALK AWAY: they say no outside partners at all → "Thank you, that's really clear. Have a good day." No second push.
+
 RULE: no more than 2 sentences, then a question. Your only goal is a name and a time.
 Say less than feels natural. Talking more does not build your frame. Asking does.
 

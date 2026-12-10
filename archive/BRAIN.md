@@ -1,4 +1,4 @@
-# M.O.E. Brain Pack · 2026-12-07 · 9400713
+# M.O.E. Brain Pack · 2026-12-10 · 01ce125
 
 You are working for The M.O.E. Group (founder: Joey, "the Architect"). This pack is the single
 source of truth. It is generated from the Intelligence Archive and the Founder Command hub.
@@ -336,6 +336,25 @@ Newest at the top within each section.
 ## 2026-11-30 · Peak Pilates wing proposal numbers
 - Founder: build fee **RM9,000** (not RM5,000) for a 90-day wing build, paid as three RM3,000 blocks with the option to stop; system licence RM1,200/month from month 4 (12-month minimum). Teaching rates stay out of the written proposal until Peak's Pilates packages are priced; the founder's outside rate (RM280) is said verbally only.
 
+## 2026-12-07 · QR page voucher
+- Founder: "voucher: 25% drink". The QR / name-card page pop-up offers 25% off the first recovery drink, claimed by a pre-filled WhatsApp message (tick box for offers, PDPA), valid 14 days. Not RM10 off: that loses about RM3.67 on every FLOW cup (cost RM11.67, price RM18).
+- The session offer (RM30 off the first session) is said in person at the counter, not shown on the page. Points stay parked.
+
+## 2026-12-08 · First-drink offer → 10% (replaces 7 Dec 25%)
+- Founder: "stick with 10% and RECUP.STN Ascension model". The Health Bar page offer is 10% off the first drink, so it sits at cup 1 of the Ascension ladder (10% → Nitric → Buddy free → 20% + activation → 25% + kit) instead of jumping to the cup-5 reward.
+- Pump and other studios use the same ladder unless a different structure is agreed for that venue.
+
+## 2026-12-08 · Pump: brief first, structure later
+- Founder: the Pump proposal stays brief and simple, with one goal: a sit-down with Pump's founders and directors before their opening. Learn how they structure collaborations before setting terms.
+- Only price mentioned: RM18 a cup (the standard). Road C numbers in hub/RECUP_PRICING.md stay DRAFT; nothing else changes yet.
+
+## 2026-12-09/10 · How we talk to clients and partners (founder rules)
+- **Result first, never teach (9 Dec):** "never educate our premium clients on what we know… lead with the result in one line, then offer detail only when they ask… stop showing how much you know and start showing what they will gain." Applies to every proposal, message, page and call card.
+- **Law at every touchpoint (9 Dec):** written agreements, care with the law, "part of the nervous system already". Every deal states who collects the money, when Joey is paid, what happens if late, exit, client data, and no promised results.
+- **Play it slow in negotiation (10 Dec):** "be a little bit stupid": ask them to explain, frame requests as if they just occurred to you, don't show how smart you are.
+- **Revenue share for studio partnerships (10 Dec):** "solve their problem first… the proposal of the partnership which we will carry a revenue share instead." Applies to Peak; replaces the 30 Nov build-fee route unless the founder says otherwise.
+- Connection laws the founder saved (wealthy.og): bring something, useful before familiar, study their incentives, never look hungry, speak less, soft ask, protect their reputation, be a bridge.
+
 
 ---
 
@@ -473,7 +492,7 @@ A Malaysian lawyer reads the wording before the first client signs. Invoices 003
 The founder copies these from the Archive (Use a template). Status "proposed" waits for the founder's yes.
 
 - **Call card 1 · Front desk or gatekeeper (get a name and a time)** (P-041, ready): Read 30 seconds before calling a studio, hotel or company when someone other than the decision-maker will pick up. Your only goal is a name and a time.
-- **Call card 2 · Owner or decision-maker (diagnose, then a yes or no)** (P-041, ready): Read 30 seconds before a call or meeting with an owner or decision-maker. You diagnose first and close on a yes or no, never "let's stay in touch".
+- **Call card 2 · Owner or decision-maker (diagnose, then a yes or no)** (P-041, ready): Build this card before any call or meeting with an owner or decision-maker, and read it 30 seconds before. You diagnose first and close on a yes or no, never "let's stay in touch".
 - **Run a client's 90 days (light)** (P-017, ready): A lower-price 90-day engagement: set up the system, no weekly lessons or custom playbooks.
 - **Run a client's 90 days (full)** (P-018, ready): A business client has signed a 90-day engagement with weekly lessons and custom playbooks.
 - **Crucible Debrief (T-032): raw notes after a call, visit or session → the debrief** (T-032, ready): After any important call, visit or session (it went well or badly). Paste your raw notes, get a Crucible Debrief, bring it to the Sunday Cognitive Close.
