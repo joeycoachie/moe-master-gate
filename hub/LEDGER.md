@@ -199,3 +199,4 @@ Add a line after every push or deploy, any DNS or domain change, any database mi
 - 2026-12-10 · Terminal · Calendar guard: Claude can no longer change a calendar card without reading it first, or drop/move a ✍️ FOUNDER line (hook in .claude/settings.json) · d835493
 - 2026-12-10 · Archive · P-041 call cards rewritten on the Iron Skeleton (T-013): every meeting card must carry ✍️ founder lines on top, WIN / LOSE / WALK AWAY and IF IT GOES SIDEWAYS; BRAIN rebuilt · c6651ec
 - 2026-12-10 · Terminal · Outreach Console now shows the Hunter's Console view: front-line phase, which studios sit in each phase, what to deploy there; Phase 4 text follows the 10 Dec revenue-share decision · e759080
+- 2026-12-10 · Terminal · Outreach Console top strip now shows a four-phase map of every studio with next dates, plus where we're going · e4daf23
