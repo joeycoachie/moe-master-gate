@@ -24,3 +24,9 @@
 **Missed:** Steve's exact role and who decides.
 **Became:** Tuesday card leads with coaches, drinks only if raised; 3-second rule added to every call card.
 **Reputation line:** good. No pitch, no MLM signals, earned a second meeting.
+
+## C-2026-12-D · MOVE (David) meeting missed · 11 Dec 2026
+- What happened: David moved the venue to Bangsar at 10am by Instagram DM the same morning. IG notifications were off, so it was seen at noon; car in repair, so Bangsar wasn't possible. He offered Mon 8am at The Five or 2027, apologised and said "coffee on me". Rescheduled to January.
+- Friction: the channel. He gave his WhatsApp number on 10 Dec, but the thread stayed on Instagram.
+- Rule: **the day someone gives a number, send a WhatsApp hello and move the thread there.** Meetings are confirmed on WhatsApp the morning of.
+- Not lost: he owes the coffee. One text on 5 Jan.
