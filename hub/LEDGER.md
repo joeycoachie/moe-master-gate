@@ -201,3 +201,4 @@ Add a line after every push or deploy, any DNS or domain change, any database mi
 - 2026-12-10 · Terminal · Outreach Console now shows the Hunter's Console view: front-line phase, which studios sit in each phase, what to deploy there; Phase 4 text follows the 10 Dec revenue-share decision · e759080
 - 2026-12-10 · Terminal · Outreach Console top strip now shows a four-phase map of every studio with next dates, plus where we're going · e4daf23
 - 2026-12-14 · Sales + Archive · Peak 90-day one-page offer (draft, html+pdf+numbers), cognitive synthesis 24 Nov–11 Dec, coach-supply gap brief for Kinetic Gate sparring · ccb6f06
+- 2026-12-14 · Sales · Peak one-pager v2: fee paid in advance, minimum on every session, 4 h/week teaching cap, fee scope fixed to ~9 h/month · da0be1d
