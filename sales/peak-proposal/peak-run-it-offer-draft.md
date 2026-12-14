@@ -67,3 +67,31 @@ What this tells you:
 Riad named **50/50** (Keiss on holiday). Founder set: **Programme Lead fee RM1,800/month paid in advance** (least RM1,500; matches a rate already paid for a campaign + Instagram + cross-team job), Peak-sourced **50/50**, Joey-sourced **70/30**, RM160 minimum per private, gross only, no set-up fee. Role on paper: "Pilates Programme Lead … takes full charge" (said aloud: Head of Pilates). New clause: the split covers Pilates sessions only; any new programme gets its own written split (protects the parked photo-shoot channel, hub/PARKED.md).
 Trade kept off the page: if the fee is the worry, 55 to Peak on Peak's clients (break-even for Peak at ~RM36k/month gross). Give that OR a lower fee, never both.
 Next: drop-by Tue 15 Dec (time TBC, card in calendar). No numbers in the room. Page goes to Riad + Keiss by Thu 17 Dec.
+
+## 14 Dec rework (after the CFO check, founder teaches ~10 h/week)
+- Fee now **paid in advance** (invoiced on the 1st, 7 days). The page said end-of-month, which contradicted the 12 Dec call.
+- The RM160 minimum now covers **every session taught**, groups too. Before, a thin group class had no floor.
+- **Up to 4 Joey teaching hours a week** at Peak in the pilot; more through an approved associate. Protects Eleine and the Mae family slots.
+- Fee scope fixed to about 9 hours a month: one 1-hour filming session (Peak's team cuts the posts, not 4 posts made by Joey), up to 4 coach checks during normal sessions, plus "anything outside this list is quoted first". At 9 h the fee is worth ~RM200/h; at 18 h it drops to RM100.
+- Peak's session prices are still unknown. Ask at the Tue 15 drop-by.
+
+## 14 Dec · Fee and licence, built on the studio offer ladder (hub/DECISIONS.md) · FOR FOUNDER REVIEW
+Client PDF: `peak-pilates-90day-offer.pdf`, 2 pages (page 1 = 12 Dec page + fee/licence rows; page 2 = the 20-min calibration skeleton + what the fee covers).
+
+| | Months 1–5 · BUILD | Month 6 onwards · LICENSE |
+|---|---|---|
+| Monthly fee | **RM1,800** | **RM1,200** (replaces the RM1,800, never added) |
+| Invoiced | month end, with a delivery report, paid within 7 days | same |
+| Calibration cards | 1 new card a month (H1 → H2 → H3 → next programmes) | use of every card built; updates when Peak changes a programme |
+| Coaches | trained + signed off on each new card | new hires signed off to the standard |
+| Standard checks | every coach, monthly | every coach, quarterly |
+| Instagram education | 4 posts a month | not included → content add-on or stop |
+| Member intro class | 1 a month | not included → per class or session split |
+| Report | one page monthly | one page quarterly + short sit-down |
+| Joey teaching | session split 50/50 · 70/30 | session split 50/50 · 70/30 |
+
+Extras after month 6 (PROPOSED, founder to set): new calibration card for a new programme **RM500 each**; content add-on price TBC.
+Fee-only total for the first 6 months: 5 × RM1,800 + RM1,200 = **RM10,200**, then RM1,200/month.
+Not yet on the client page: the month-6 extras list. It goes in the agreement, not the draft.
+
+**14 Dec, final page fixes (founder "fix both"):** RM160 per-session minimum removed (clashed with Peak's RM120 private; Pilates sessions now "priced on their own, separate from strength sessions"). Month 1 fee invoiced at month end after the first card; from month 2 invoiced on the 1st in advance. 4 h/week cap + associate, 1 filming session/month, up to 4 coaches checked (edited in another window 16:51) kept.
