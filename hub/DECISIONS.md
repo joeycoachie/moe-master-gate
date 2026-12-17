@@ -159,3 +159,9 @@ Newest at the top within each section.
 
 ## 2026-12-17 · UNWIND protocol = P-050
 - Founder asked Claude to pick the ID: P-050 (next free number; P-013 is taken).
+
+## 2026-12-17 · Two-door rule (founder: "yes to the two-door rule")
+- **Door A (everyone, incl. studio owners in a deal):** drinks, systems, training. The Herbalife business opportunity is never raised, pitched or put in a proposal, contract or deck.
+- **Door B (the opportunity):** opened only when a person asks for it themselves, as an individual, in a separate conversation (never inside a studio deal meeting).
+- Signals that they're asking: how do I get the products at your price; how do you earn from this / is this your full-time; can I do what you do; can I sell these to my own clients or members; is there a discount for buying more. Answer the question in one line, then offer a separate chat. (Claude's working list; founder may amend.)
+- Law: no income or earnings claims, ever (Direct Sales and Anti-Pyramid Scheme Act 1993 + Herbalife's own rules); results stay personal and unpromised.

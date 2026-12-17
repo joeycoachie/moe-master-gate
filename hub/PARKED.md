@@ -6,7 +6,6 @@ Rule (Phase Action Protocol · First Principles Diagnostic): documentation is no
 |---|---|---|---|
 | 9 Dec | Byline article like MOVE CEO's piece (Beyond Activ / own blog) | doesn't pay this month | January, after MOVE + Peak give real stories |
 | 9 Dec | Herbalife opportunity audit (volume vs services, hours, deals lost to "MLM" fear) | needs money numbers | CFO agent, once ~/Downloads/MOE_private_money/2026-12.md is filled |
-| 9 Dec | Two-door rule (owners only see Door A; opportunity only for individuals who ask) | founder to confirm | founder says yes → DECISIONS |
 | 10 Dec | Community building (women founders; On The Rise KL) | no community yet; B2B first | Q1 review |
 | 10 Dec | Separate WhatsApp Business number | founder decision | before the next card print / page update |
 | 10 Dec | "Biotech rolling out" product | not launched, unverifiable | when it's public and documented |

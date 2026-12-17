@@ -206,3 +206,4 @@ Add a line after every push or deploy, any DNS or domain change, any database mi
 - 2026-12-17 · M.O.E. Terminal · Outreach ping fixed: parked cards no longer pinged, 'Call them' only when a phone number exists, each studio shows its channel; every live card now states 'Talking on:' · db19b9c
 - 2026-12-17 · M.O.E. Terminal · Elein: 13 Nov session logged (founder ran private SQL 27); package shows 3 left before today's 5:30pm session
 - 2026-12-17 · M.O.E. Terminal · Re-entry cards are one-offs (client away 14+ days), not arcs: KIN-P020_W2 renamed KIN-P024_W1; both sit under 'Re-Entry (one-off)'; UNWIND protocol = P-050 (DECISIONS) · 24b28d3
+- 2026-12-17 · Founder Command · Two-door rule settled (DECISIONS): owners see Door A only; the Herbalife opportunity opens only when an individual asks, in a separate chat; no income claims
