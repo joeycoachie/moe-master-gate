@@ -203,3 +203,4 @@ Add a line after every push or deploy, any DNS or domain change, any database mi
 - 2026-12-14 · Sales + Archive · Peak 90-day one-page offer (draft, html+pdf+numbers), cognitive synthesis 24 Nov–11 Dec, coach-supply gap brief for Kinetic Gate sparring · ccb6f06
 - 2026-12-14 · Sales · Peak one-pager v2: fee paid in advance, minimum on every session, 4 h/week teaching cap, fee scope fixed to ~9 h/month · da0be1d
 - 2026-12-17 · M.O.E. Terminal · Armory: KIN-P020 W2 (Load Re-Entry: decompression & unilateral realignment) live from the founder's 4-block, 40-min session plan; V2.3 card passes the check; Short Spine moved to Phase 3 and Figure-4 to Phase 4 · 0139492
+- 2026-12-17 · M.O.E. Terminal · Outreach ping fixed: parked cards no longer pinged, 'Call them' only when a phone number exists, each studio shows its channel; every live card now states 'Talking on:' · db19b9c
