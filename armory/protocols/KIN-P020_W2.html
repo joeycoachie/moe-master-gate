@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movement OS | KIN-P020 W2 (Re-Entry: Decompression & Realignment)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;800&family=Playfair+Display:ital,wght@0,600;1,400&family=JetBrains+Mono:wght@400;500;700&display=swap');
+        
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background-color: #050505; 
+            color: #ffffff; 
+            -webkit-font-smoothing: antialiased;
+        }
+        h1, h2, h3, .font-serif { font-family: 'Playfair Display', serif; }
+        .font-mono, .clock-display { font-family: 'JetBrains Mono', 'Courier New', monospace; }
+        
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #050505; }
+        ::-webkit-scrollbar-thumb { background: #333333; border-radius: 0; }
+        ::-webkit-scrollbar-thumb:hover { background: #555555; }
+        
+        .phase-content { display: none; }
+        .phase-content.active { display: block; animation: fadeIn 0.25s ease-out; }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* OVERRIDE MODULES (SYS-D022 V2.3 Standard) */
+        .override-module { display: none; }
+        body.ra-active .ra-module { display: block; animation: fadeIn 0.25s ease-in; }
+        body.nerve-active .nerve-module { display: block; animation: fadeIn 0.25s ease-in; }
+        body.clavicle-active .clavicle-module { display: block; animation: fadeIn 0.25s ease-in; }
+        body.arch-active .arch-module { display: block; animation: fadeIn 0.25s ease-in; }
+
+        .override-btn { transition: all 0.2s; }
+        .override-btn.active.ra-btn { background-color: #1e3a8a; border-color: #3b82f6; color: #ffffff; }
+        .override-btn.active.nerve-btn { background-color: #4c1d95; border-color: #8b5cf6; color: #ffffff; }
+        .override-btn.active.clavicle-btn { background-color: #701a75; border-color: #d946ef; color: #ffffff; }
+        .override-btn.active.arch-btn { background-color: #064e3b; border-color: #10b981; color: #ffffff; }
+
+        input[type="checkbox"] {
+            appearance: none; background-color: #050505; margin: 0; font: inherit; color: currentColor;
+            width: 1.25em; height: 1.25em; border: 1px solid #333333; display: grid; place-content: center;
+            border-radius: 0; flex-shrink: 0; cursor: pointer;
+        }
+        input[type="checkbox"]::before {
+            content: ""; width: 0.65em; height: 0.65em; transform: scale(0); transition: 120ms transform ease-in-out;
+            box-shadow: inset 1em 1em #00e5ff; background-color: #00e5ff; transform-origin: center;
+            clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+        }
+        input[type="checkbox"]:checked::before { transform: scale(1); }
+        input[type="checkbox"]:checked { border-color: #00e5ff; }
+
+        select, input[type="number"] {
+            background-color: #111111; border: 1px solid #333333; color: #ffffff;
+            font-family: 'JetBrains Mono', monospace; outline: none; transition: border-color 0.2s;
+        }
+        select:focus, input[type="number"]:focus { border-color: #00e5ff; }
+        select {
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300e5ff' stroke-width='2' stroke-linecap='square'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-repeat: no-repeat; background-position: right 0.65rem center; background-size: 0.9rem;
+        }
+    </style>
+</head>
+<body class="h-screen flex flex-col md:flex-row overflow-hidden">
+
+    <aside class="w-full md:w-80 border-b md:border-b-0 md:border-r border-[#333333] bg-[#050505] p-6 flex flex-col overflow-y-auto shrink-0 z-20">
+        <div class="mb-6 border-b border-[#222222] pb-5">
+            <div class="flex items-center justify-between mb-2">
+                <p class="text-[10px] font-mono tracking-widest text-[#00e5ff] font-bold uppercase">Protocol // SYS-D022 V2.3</p>
+                <span class="text-[10px] font-mono px-2 py-0.5 border border-[#00e5ff] bg-[#001a1f] text-[#00e5ff]">STUDIO FLOW</span>
+            </div>
+            <h1 class="text-2xl text-white">KIN-P020_W2</h1>
+            <p class="text-xs text-gray-400 mt-1">Re-Entry: Decompression & Unilateral Realignment</p>
+        </div>
+
+        <!-- FLOW CLOCK -->
+        <div class="mb-6 border border-[#333333] bg-[#0a0a0a] p-4">
+            <div class="flex justify-between items-center mb-2">
+                <h3 class="text-[10px] font-mono uppercase tracking-widest text-gray-500">Flow Clock</h3>
+                <span id="clockPhaseHint" class="text-[10px] font-mono text-[#00e5ff]">PHASE 1 TARGET: 0-12M</span>
+            </div>
+            <div id="timerDisplay" class="clock-display text-3xl text-white mb-4 text-center tracking-widest">00:00</div>
+            <div class="flex space-x-2">
+                <button id="startBtn" onclick="toggleTimer()" class="flex-1 border border-[#333333] bg-[#111111] hover:bg-[#222222] transition-colors py-2 text-xs font-mono font-semibold tracking-wider">START</button>
+                <button onclick="resetTimer()" class="flex-1 border border-[#333333] bg-[#050505] hover:bg-[#1a1a1a] transition-colors py-2 text-xs font-mono font-semibold tracking-wider text-gray-500">RESET</button>
+            </div>
+        </div>
+
+        <!-- CLASS & HARDWARE MATRIX -->
+        <div class="mb-6 border border-[#333333] p-4 bg-[#0a0a0a] space-y-4">
+            <div class="flex justify-between items-center border-b border-[#222222] pb-2">
+                <h3 class="text-[10px] font-mono uppercase tracking-widest text-[#00e5ff] font-bold">Class & Hardware Matrix</h3>
+                <button onclick="autoOptimizeEquipment()" class="text-[9px] font-mono uppercase tracking-wider px-2 py-0.5 border border-[#00e5ff] text-[#00e5ff] hover:bg-[#00e5ff] hover:text-black transition-colors">AUTO-FIT</button>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2">
+                <div>
+                    <label class="block text-[9px] font-mono uppercase text-gray-500 mb-1">Class Pax</label>
+                    <select id="paxCount" onchange="updateLogistics()" class="w-full text-xs px-2 py-1.5 appearance-none">
+                        <option value="1">1 Pax (Solo)</option>
+                        <option value="2">2 Pax (Duet)</option>
+                        <option value="3" selected>3 Pax (Trio)</option>
+                        <option value="4">4 Pax (Quad)</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-[9px] font-mono uppercase text-gray-500 mb-1">Structure</label>
+                    <select id="flowFormat" onchange="updateLogistics()" class="w-full text-xs px-2 py-1.5 appearance-none">
+                        <option value="circuit" selected>Station Rotation</option>
+                        <option value="sync">Synchronized</option>
+                    </select>
+                </div>
+            </div>
+
+            <div>
+                <span class="block text-[9px] font-mono uppercase text-gray-500 mb-2">Studio Apparatus Available</span>
+                <div class="grid grid-cols-2 gap-2 text-xs font-mono">
+                    <div class="flex items-center justify-between border border-[#222222] bg-[#111111] px-2 py-1">
+                        <span class="text-gray-300 text-[10px]">REF</span><input id="inv-reformer" type="number" min="0" max="8" value="2" onchange="updateLogistics()" class="w-10 bg-black border border-[#333333] text-center text-white text-xs py-0.5">
+                    </div>
+                    <div class="flex items-center justify-between border border-[#222222] bg-[#111111] px-2 py-1">
+                        <span class="text-gray-300 text-[10px]">CAD</span><input id="inv-cadillac" type="number" min="0" max="8" value="1" onchange="updateLogistics()" class="w-10 bg-black border border-[#333333] text-center text-white text-xs py-0.5">
+                    </div>
+                    <div class="flex items-center justify-between border border-[#222222] bg-[#111111] px-2 py-1">
+                        <span class="text-gray-300 text-[10px]">CHR</span><input id="inv-chair" type="number" min="0" max="8" value="1" onchange="updateLogistics()" class="w-10 bg-black border border-[#333333] text-center text-white text-xs py-0.5">
+                    </div>
+                    <div class="flex items-center justify-between border border-[#222222] bg-[#111111] px-2 py-1">
+                        <span class="text-gray-300 text-[10px]">BRL</span><input id="inv-barrel" type="number" min="0" max="8" value="1" onchange="updateLogistics()" class="w-10 bg-black border border-[#333333] text-center text-white text-xs py-0.5">
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex gap-2">
+                <button onclick="setGlobalPreset('apparatus')" class="flex-1 border border-[#333333] bg-[#111111] hover:border-[#00e5ff] py-1.5 text-[10px] font-mono uppercase tracking-wider text-gray-300 transition-colors">STUDIO PRESET</button>
+                <button onclick="setGlobalPreset('mat')" class="flex-1 border border-[#333333] bg-[#111111] hover:border-[#00e5ff] py-1.5 text-[10px] font-mono uppercase tracking-wider text-gray-300 transition-colors">MAT / PROPS</button>
+            </div>
+
+            <!-- V2.3 FULL TRIAGE PROTOCOL LIBRARY -->
+            <div class="pt-2 space-y-2 border-t border-[#222222]">
+                <h3 class="text-[10px] font-mono uppercase tracking-widest text-[#00e5ff] font-bold mb-2">Triage Protocol Library</h3>
+                <div class="grid grid-cols-1 gap-2">
+                    <button id="raToggleBtn" onclick="toggleOverride('ra')" class="override-btn ra-btn w-full border border-[#333333] bg-[#111111] py-2 text-[10px] font-mono font-bold tracking-wider text-gray-400 text-left px-3">
+                        [ ] RA / GRIP OVERRIDE
+                    </button>
+                    <button id="nerveToggleBtn" onclick="toggleOverride('nerve')" class="override-btn nerve-btn w-full border border-[#333333] bg-[#111111] py-2 text-[10px] font-mono font-bold tracking-wider text-gray-400 text-left px-3">
+                        [ ] NERVE / KNEE SHEAR
+                    </button>
+                    <button id="clavicleToggleBtn" onclick="toggleOverride('clavicle')" class="override-btn clavicle-btn w-full border border-[#333333] bg-[#111111] py-2 text-[10px] font-mono font-bold tracking-wider text-gray-400 text-left px-3">
+                        [ ] ACUTE CLAVICLE / PEC FLUSH
+                    </button>
+                    <button id="archToggleBtn" onclick="toggleOverride('arch')" class="override-btn arch-btn w-full border border-[#333333] bg-[#111111] py-2 text-[10px] font-mono font-bold tracking-wider text-gray-400 text-left px-3">
+                        [ ] PRONATION / ARCH TENSION
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <nav class="flex-1 space-y-2.5" id="nav-menu">
+            <button onclick="switchPhase('primer')" id="nav-primer" class="nav-btn w-full text-left p-3.5 border border-[#00e5ff] bg-[#111111] transition-colors">
+                <span class="text-[10px] font-mono text-[#00e5ff] block mb-0.5">0:00 - 12:00 // PHASE 1</span>
+                <span class="font-semibold text-sm tracking-wide block">1. Primer (Pelvis, Footwork & Single-Leg)</span>
+            </button>
+            <button onclick="switchPhase('anchor')" id="nav-anchor" class="nav-btn w-full text-left p-3.5 border border-[#333333] hover:border-gray-500 transition-colors">
+                <span class="text-[10px] font-mono text-gray-500 block mb-0.5">12:00 - 21:00 // PHASE 2</span>
+                <span class="font-semibold text-sm tracking-wide block">2. Anchor (Feet in Straps & Hip Flush)</span>
+            </button>
+            <button onclick="switchPhase('crucible')" id="nav-crucible" class="nav-btn w-full text-left p-3.5 border border-[#333333] hover:border-gray-500 transition-colors">
+                <span class="text-[10px] font-mono text-gray-500 block mb-0.5">21:00 - 32:00 // PHASE 3</span>
+                <span class="font-semibold text-sm tracking-wide block">3. Crucible (Short Spine & Shoulder Unwind)</span>
+            </button>
+            <button onclick="switchPhase('unwind')" id="nav-unwind" class="nav-btn w-full text-left p-3.5 border border-[#333333] hover:border-gray-500 transition-colors">
+                <span class="text-[10px] font-mono text-gray-500 block mb-0.5">32:00 - 40:00 // PHASE 4</span>
+                <span class="font-semibold text-sm tracking-wide block">4. Unwind (Barrel, Eve's Lunge & Figure-4)</span>
+            </button>
+            <button onclick="switchPhase('audit')" id="nav-audit" class="nav-btn w-full text-left p-3.5 border border-[#00e5ff] bg-[#001a1f] hover:border-white transition-colors">
+                <span class="text-[10px] font-mono text-[#00e5ff] font-bold block mb-0.5">POST-SESSION // PHASE 5</span>
+                <span class="font-semibold text-sm tracking-wide block">5. Gate Audit & Somatic Loop</span>
+            </button>
+        </nav>
+    </aside>
+
+    <main class="flex-1 bg-[#050505] p-6 md:p-12 overflow-y-auto" id="content-area">
+        
+        <!-- COMMANDER'S INTENT -->
+        <div class="mb-8 border border-[#333333] bg-[#0a0a0a] p-6 border-l-4 border-l-[#00e5ff]">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-[#222222]">
+                <div>
+                    <span class="text-[10px] font-mono uppercase tracking-widest text-[#00e5ff] font-bold block mb-1">Commander's Intent // KIN-P020 W2 (Load Re-Entry: Recovery Session)</span>
+                    <h2 class="text-xl md:text-2xl text-white">Pelvic Placement & Unilateral Alignment → Strap Decompression → Shoulder Girdle & Thoracic Unwind</h2>
+                </div>
+                <div class="flex items-center gap-3 shrink-0">
+                    <div class="border border-[#333333] bg-[#111111] px-3 py-2 text-right">
+                        <span class="text-[9px] font-mono text-gray-500 uppercase block">Primary Target</span>
+                        <span class="text-xs font-mono text-[#00e5ff]">Pelvis / Right Hip / Mid-Back / Hip Flexors</span>
+                    </div>
+                    <div class="border border-[#333333] bg-[#111111] px-3 py-2 text-right">
+                        <span class="text-[9px] font-mono text-gray-500 uppercase block">Joint Mandate</span>
+                        <span class="text-xs font-mono text-emerald-400">Level ASIS // Slow Eccentric Returns</span>
+                    </div>
+                </div>
+            </div>
+            <p class="text-xs text-gray-300 mt-4 leading-relaxed">
+                <strong class="text-white font-mono uppercase">Why This Sequence Works:</strong> A 40-minute re-entry session for the day after heavy loading (carries, wall balls). <strong class="text-[#00e5ff]">Phase 1</strong> finds the pelvis, wakes the posterior chain through the heels without calf strain and exposes right/left imbalance under a single-leg press (right side leads). <strong class="text-[#00e5ff]">Phase 2</strong> uses feet in straps on 2 Reds to flush the hips with the lower back unloaded. <strong class="text-[#00e5ff]">Phase 3</strong> decompresses the spine with Short Spine (headrest flat), then unwinds anterior shoulder rounding and opens the side body. <strong class="text-[#00e5ff]">Phase 4</strong> opens the thoracic spine and hip flexors and releases the glutes. Springs stay moderate throughout: control the return, never push heavy.
+            </p>
+        </div>
+
+        <div id="logisticsBanner" class="mb-8 border border-[#333333] bg-[#111111] p-5"></div>
+        <div id="dynamic-phase-view" class="phase-content active"></div>
+
+        <!-- PHASE 5: AUDIT -->
+        <div id="audit-phase-view" class="phase-content">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-8 border-b border-[#222222] pb-6 gap-4">
+                <div>
+                    <span class="text-[10px] font-mono uppercase tracking-widest text-[#00e5ff] block mb-1">Phase 5 // Post-Session Telemetry</span>
+                    <h2 class="text-4xl text-white">Re-Entry Gate Audit</h2>
+                </div>
+                <button onclick="copyAuditReport()" id="copyAuditBtn" class="border border-[#00e5ff] bg-[#0a192f] hover:bg-[#00e5ff] hover:text-black text-[#00e5ff] transition-colors px-5 py-2.5 text-xs font-mono font-bold uppercase tracking-wider">
+                    COPY TELEMETRY REPORT
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+                <div class="bg-[#111111] border border-[#333333] p-8 space-y-6">
+                    <h3 class="text-xl text-white border-b border-[#222222] pb-3">1. Technical Gate Verification</h3>
+                    <div class="space-y-4">
+                        <div class="p-4 border border-[#222222] bg-[#0a0a0a]">
+                            <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-2 mb-2">
+                                <span class="text-xs font-mono text-[#00e5ff] font-bold uppercase">Gate 01: Level Pelvis & Right-Side Drive (P1)</span>
+                                <select id="gate1-status" onchange="evaluateAuditLoop()" class="bg-[#111111] border border-[#333333] text-xs font-mono text-white px-3 py-1.5 pr-8 appearance-none">
+                                    <option value="">-- Select Gate Result --</option>
+                                    <option value="pass">PASSED (ASIS level in single-leg press; no hip hike or knee cave; calves quiet)</option>
+                                    <option value="fail">FAIL: Right hip hiked, knee caved, or calves cramped</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="p-4 border border-[#222222] bg-[#0a0a0a]">
+                            <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-2 mb-2">
+                                <span class="text-xs font-mono text-[#00e5ff] font-bold uppercase">Gate 02: Quiet Back in Straps & Short Spine (P2/P3)</span>
+                                <select id="gate2-status" onchange="evaluateAuditLoop()" class="bg-[#111111] border border-[#333333] text-xs font-mono text-white px-3 py-1.5 pr-8 appearance-none">
+                                    <option value="">-- Select Gate Result --</option>
+                                    <option value="pass">PASSED (Neutral pelvis in straps; Short Spine peeled onto shoulder girdle, never the neck)</option>
+                                    <option value="fail">FAIL: Low back arched off carriage or weight rolled onto the neck</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="p-4 border border-[#222222] bg-[#0a0a0a]">
+                            <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-2 mb-2">
+                                <span class="text-xs font-mono text-[#00e5ff] font-bold uppercase">Gate 03: Shoulder & Front-Body Release (P3/P4)</span>
+                                <select id="gate3-status" onchange="evaluateAuditLoop()" class="bg-[#111111] border border-[#333333] text-xs font-mono text-white px-3 py-1.5 pr-8 appearance-none">
+                                    <option value="">-- Select Gate Result --</option>
+                                    <option value="pass">PASSED (Scapulae glide before pull; thoracic and hip flexors open without forcing)</option>
+                                    <option value="fail">FAIL: Shrugging in pulls, low-back crank on barrel, or aggressive lunge</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-[#111111] border border-[#333333] p-8 space-y-6">
+                    <h3 class="text-xl text-white border-b border-[#222222] pb-3">2. Somatic Body Interrogation</h3>
+                    <div class="space-y-3">
+                        <label class="flex items-start gap-3 p-3 border border-[#222222] bg-[#0a0a0a] cursor-pointer hover:border-[#00e5ff] transition-colors">
+                            <input type="checkbox" id="som-target" onchange="evaluateAuditLoop()">
+                            <div>
+                                <span class="text-xs font-mono font-bold text-[#00e5ff] uppercase block">Target Hit: Lighter Legs, Open Chest, Even Hips</span>
+                                <span class="text-[11px] text-gray-400">Client left feeling decompressed, shoulders back, right and left sides more even.</span>
+                            </div>
+                        </label>
+                        <label class="flex items-start gap-3 p-3 border border-[#222222] bg-[#0a0a0a] cursor-pointer hover:border-red-500 transition-colors">
+                            <input type="checkbox" id="som-calf" onchange="evaluateAuditLoop()">
+                            <div>
+                                <span class="text-xs font-mono font-bold text-red-400 uppercase block">Calf / Achilles Alert: Cramping or Tightness in Footwork</span>
+                                <span class="text-[11px] text-gray-400">Drop to 2 Reds, keep heel lifts lower, fewer prances next time.</span>
+                            </div>
+                        </label>
+                        <label class="flex items-start gap-3 p-3 border border-[#222222] bg-[#0a0a0a] cursor-pointer hover:border-amber-500 transition-colors">
+                            <input type="checkbox" id="som-nerve-knee" onchange="evaluateAuditLoop()">
+                            <div>
+                                <span class="text-xs font-mono font-bold text-amber-400 uppercase block">Nerve / Knee Alert: Back-of-Knee Pull or Tingling</span>
+                                <span class="text-[11px] text-gray-400">Higher strap diagonal, softer knees, stay at Short Spine Prep.</span>
+                            </div>
+                        </label>
+                        <label class="flex items-start gap-3 p-3 border border-[#222222] bg-[#0a0a0a] cursor-pointer hover:border-fuchsia-500 transition-colors">
+                            <input type="checkbox" id="som-neck-clav" onchange="evaluateAuditLoop()">
+                            <div>
+                                <span class="text-xs font-mono font-bold text-fuchsia-400 uppercase block">Neck / Shoulder Alert: Neck Load in Short Spine or Shrug in Pulls</span>
+                                <span class="text-[11px] text-gray-400">Swap Short Spine for Mat Articulating Bridge; drop Mid-Back Pulls to 1 Blue.</span>
+                            </div>
+                        </label>
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-mono uppercase text-gray-500 mb-2">Studio Field Notes (Springs, Right vs Left, Weekend Load)</label>
+                        <textarea id="auditNotes" oninput="evaluateAuditLoop()" rows="2" placeholder="e.g., 2 Reds for footwork (calves tight after Sunday); right hip hiked on rep 6+, cued upper glute; Short Spine at Prep..." class="w-full bg-[#050505] border border-[#333333] p-3 text-xs text-white font-mono outline-none focus:border-[#00e5ff]"></textarea>
+                    </div>
+                </div>
+            </div>
+            <div id="auditVerdictBox" class="border border-[#00e5ff] bg-[#05101a] p-8 border-l-4 border-l-[#00e5ff]">
+                <p class="text-sm text-gray-300 font-mono">Select gate results to generate post-session routing...</p>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const EQUIP_LABELS = {
+            reformer: 'Reformer',
+            cadillac: 'Cadillac',
+            chair: 'Wunda Chair',
+            barrel: 'Ladder Barrel',
+            mat: 'Mat / Props',
+            props_band: 'Resistance Band',
+            props_slider: 'Sliders',
+            props_freeweight: 'Dumbbells / Ball'
+        };
+
+        const PROTOCOL_DB = {
+            primer: {
+                title: '1. Primer (Pelvic Placement, Footwork & Unilateral Alignment — 12 Mins)',
+                subtitle: 'Pelvic Clock & Breath → Heels + Low Heel Lift Footwork → Single-Leg Heel Press (Right Focus) + Prances',
+                clockHint: 'PHASE 1 TARGET: 0-12M',
+                wolfCue: 'Re-entry day after heavy carries and wall balls. We find the pelvis first (imprint vs neutral), wake the posterior chain through the heels without calf strain, then expose the right/left imbalance under a single-leg press. Springs are moderate (2 Red + 1 Blue, or 2 Red for lighter calf demand): the work is in slow, controlled eccentric returns, not heavy pushing.',
+                shepherdCue: '"Knit your lower ribs down, keep both hip bones level like a tray of water, and let the carriage come home slower than it went out."',
+                safetyGate: 'Ribs flaring on the inhale, calves cramping or heels lifting high into max plantarflexion, the working hip hiking or knee caving in the single-leg press.',
+                stations: {
+                    M1: {
+                        role: 'Pelvic Placement: Pelvic Clock & Imprint/Neutral Breath (3 Mins)',
+                        options: {
+                            reformer: {
+                                name: 'STOTT Pelvic Placement // Pelvic Clock & Imprint/Neutral Breath',
+                                setup: 'Reformer // 2 Red + 1 Blue (carriage stays home) // Headrest Up // Feet Flat on Footbar',
+                                reps: '5 Breaths + 4 Circles Each Way',
+                                exec: `<span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Picture it:</span> Lying on your back with your feet flat on the footbar, gently rocking the pelvis like a clock face: 12 o'clock (imprint), 6 o'clock (neutral), then a slow circle round the dial.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Setup:</span> Supine, feet flat on the footbar, knees hip-width, arms long by the sides, carriage at rest.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Action:</span> 5 breaths finding imprint and neutral, then 4 slow pelvic circles each way. The carriage does not move.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Breath:</span> Exhale to knit the lower ribs down and imprint; inhale to lengthen the back of the neck into neutral.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Layer:</span> Finish in true neutral and keep it as the reference for every press that follows.`,
+                                ra: 'Safe. Arms rest long, palms open, zero grip.',
+                                nerve: 'Knees bent 90° keep the sciatic tract slack. Stop the clock if the back of the thigh pulls.',
+                                clavicle: 'Arms heavy on the carriage; small towel under the skull if the front of the neck grips.',
+                                arch: 'Feet flat and soft on the bar; spread the toes rather than clawing.'
+                            },
+                            mat: {
+                                name: 'Mat // Supine Pelvic Clock & Imprint/Neutral Breath',
+                                setup: 'Mat // Small Towel Under Skull // Feet Flat',
+                                reps: '5 Breaths + 4 Circles Each Way',
+                                exec: `<span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Picture it:</span> Lying on a mat with knees bent and feet flat, slowly rocking the pelvis round an imaginary clock face drawn on the lower belly.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Setup:</span> Supine, knees bent, feet flat hip-width, arms long.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Action:</span> 5 breaths between imprint and neutral, then 4 slow circles each way.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Breath:</span> Exhale to imprint and knit the ribs; inhale to lengthen into neutral.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Layer:</span> Rest a yoga block between the knees to keep the thighs parallel.`,
+                                ra: '100% grip-free.',
+                                nerve: 'Knees bent; zero sciatic traction.',
+                                clavicle: 'Head and arms heavy; folded towel under the skull.',
+                                arch: 'Feet flat and relaxed; no toe clawing.'
+                            }
+                        }
+                    },
+                    M2: {
+                        role: 'Posterior Chain Wake-Up: Heels Parallel → Low Heel Lift (4 Mins)',
+                        options: {
+                            reformer: {
+                                name: 'STOTT Footwork // Heels Parallel → Toes (Low Heel Lift)',
+                                setup: 'Reformer // 2 Red + 1 Blue (or 2 Red for lighter calf demand) // Footbar Mid // Headrest Up',
+                                reps: '10 Heels + 8 Toes',
+                                exec: `<span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Picture it:</span> Pressing the carriage out through the heels like stamping a footprint into wet sand, then on the balls of the feet with the heels only a finger-width above the bar line.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Setup:</span> Supine, neutral pelvis, heels on the bar in parallel with ankles flexed (toes to shins).<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Action:</span> 10 presses on the heels, then 8 on the balls of the feet with a LOW heel lift. Out steady, home slow.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Breath:</span> Exhale to press out; inhale to control the carriage home over 3 counts.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Layer:</span> Add a 2-second pause at the end of the press without locking the knees.`,
+                                ra: 'Safe. Zero wrist or grip load.',
+                                nerve: 'Keep the knees 5-10% soft at full extension; never snap into lock.',
+                                clavicle: 'Arms long and heavy; no shoulder lift off the mat.',
+                                arch: 'Low heel lift only (no high-heel max plantarflexion); weight even across big toe, little toe and heel.'
+                            },
+                            chair: {
+                                name: 'STOTT Footwork // Wunda Chair Seated Heels → Toes',
+                                setup: 'Wunda Chair // 1 Heavy + 1 Light // Seated Tall // Pedal Locked',
+                                reps: '10 Heels + 8 Toes',
+                                exec: `<span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Picture it:</span> Sitting tall on the front of the Chair, pressing the pedal down through the heels, then through the balls of the feet with a low heel lift.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Setup:</span> Seated tall on the front edge, spine stacked, heels on the pedal, knees over ankles.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Action:</span> 10 slow presses on the heels, then 8 on the balls of the feet. Pedal rises slowly.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Breath:</span> Exhale to press; inhale to let the pedal rise over 3 counts.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Layer:</span> Hands off the seat to make the trunk work.`,
+                                ra: 'Hands rest on the thighs; zero grip.',
+                                nerve: 'Bent knees keep the nerve slack.',
+                                clavicle: 'Arms relaxed by the sides.',
+                                arch: 'Low heel lift; tripod foot on the pedal.'
+                            },
+                            mat: {
+                                name: 'Mat // Supine Heel-Drive Bridge Prep → Low Heel Lifts',
+                                setup: 'Mat // Feet Flat on Floor // Yoga Block Between Knees',
+                                reps: '10 Heel Drives + 8 Low Lifts',
+                                exec: `<span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Picture it:</span> Lying with knees bent, pushing through the heels to light up the back of the legs without lifting high, then small calf raises with the heels barely off the floor.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Setup:</span> Supine, feet flat hip-width, block between the knees.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Action:</span> 10 heel drives lifting the hips a few centimetres, then 8 low heel lifts with hips down.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Breath:</span> Exhale to drive; inhale to lower slowly.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Layer:</span> Hold each heel drive 2 seconds.`,
+                                ra: '100% grip-free.',
+                                nerve: 'Zero sciatic traction.',
+                                clavicle: 'Head and arms heavy.',
+                                arch: 'Gentle 30s ball roll under each arch first if the feet are tight.'
+                            }
+                        }
+                    },
+                    M3: {
+                        role: 'Unilateral Alignment: Single-Leg Heel Press (Right Focus) → Prances (5 Mins)',
+                        options: {
+                            reformer: {
+                                name: 'STOTT Footwork // Single-Leg Heel Press → Running in Place (Prances)',
+                                setup: 'Reformer // 2 Red + 1 Blue (or 2 Red) // Footbar Mid // Opposite Leg Tabletop',
+                                reps: '10 Right / 8 Left + 20 Slow Prances',
+                                exec: `<span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Picture it:</span> One heel on the bar, the other leg floating in tabletop, pressing out while both hip bones stay level like headlights pointing at the ceiling.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Setup:</span> Supine, neutral pelvis, right heel on the bar, left leg in tabletop.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Action:</span> 10 presses right, 8 left: press with the upper glute and hamstring of the working side; no hip hike, no knee cave. Then both feet on the bar for 20 slow prances: one heel drops gently under the bar as the other knee bends.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Breath:</span> Exhale to press; inhale home slow. Prances: easy, rhythmic breath.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Layer:</span> Right side leads (weaker side gets the extra reps); keep the front shins relaxed in prances.`,
+                                ra: 'Safe. Zero wrist or grip load.',
+                                nerve: 'Soft knee at end range; drop the prances if the back of the knee pulls.',
+                                clavicle: 'Arms long and heavy by the sides.',
+                                arch: 'Knee tracks over the second toe; arch stays lifted on the heel press.'
+                            },
+                            mat: {
+                                name: 'Mat // Single-Leg Bridge Press (Right Focus) → Supine Heel Pedal',
+                                setup: 'Mat // Feet Flat // Opposite Leg Tabletop',
+                                reps: '10 Right / 8 Left + 20 Slow Pedals',
+                                exec: `<span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Picture it:</span> Lying with one foot flat and the other leg floating in tabletop, pressing the hips up a hand-height while both hip bones stay level.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Setup:</span> Supine, right foot flat, left leg in tabletop.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Action:</span> 10 low single-leg bridges right, 8 left with level hip bones, then 20 slow alternating heel lifts with both feet down.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Breath:</span> Exhale to lift; inhale to lower.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Layer:</span> Right side leads with the extra reps.`,
+                                ra: '100% grip-free.',
+                                nerve: 'Keep the bridge low; no hamstring cramp.',
+                                clavicle: 'Arms heavy; head down.',
+                                arch: 'Tripod foot on the floor; knee over the second toe.'
+                            }
+                        }
+                    }
+                }
+            },
+            anchor: {
+                title: '2. Anchor (Feet in Straps & Hip Lubrication — 9 Mins)',
+                subtitle: 'Bend & Stretch (Parallel & Turnout) → Leg Circles → Frogs',
+                clockHint: 'PHASE 2 TARGET: 12-21M',
+                wolfCue: 'Feet in straps on 2 Reds, supportive enough to unload the lower back. Long, unhurried strokes flush the hips and adductors after a load day: neutral pelvis, ribs knitted, no reaching for range.',
+                shepherdCue: '"Let the straps hold your legs; your only job is to keep your back quiet and your ribs soft."',
+                safetyGate: 'Lower back arching off the carriage as the legs lower, ribs flaring, or knees locking at the end of each stroke.',
+                stations: {
+                    M1: {
+                        role: 'Bend & Stretch (Parallel & Turnout) (3 Mins)',
+                        options: {
+                            reformer: {
+                                name: 'STOTT Feet in Straps // Bend & Stretch (Parallel & Turnout)',
+                                setup: 'Reformer // 2 Red // Long Loops on Arches or Heels // Headrest Up',
+                                reps: '8 Parallel + 8 Turnout',
+                                exec: `<span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Picture it:</span> Lying with feet in long loops, folding the knees in toward the chest and lengthening them out on a comfortable diagonal, like sliding the legs down a ramp.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Setup:</span> Supine, neutral pelvis, feet in long loops, legs on a 45-60° diagonal.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Action:</span> 8 reps parallel, then 8 in a small turnout from the hips. Bend in, stretch out, no rib flare.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Breath:</span> Inhale to bend; exhale to stretch out.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Layer:</span> Lower the diagonal only as far as the pelvis stays neutral.`,
+                                ra: 'Safe. Zero wrist load.',
+                                nerve: 'Knees stay 10-20° soft at the top; raise the diagonal if the nerve pulls.',
+                                clavicle: 'Arms heavy by the sides.',
+                                arch: 'Strap broad across the arch, not the toes.'
+                            },
+                            cadillac: {
+                                name: 'STOTT Leg Springs // Bend & Stretch',
+                                setup: 'Cadillac // 2 Medium Leg Springs // Feet in Loops',
+                                reps: '8 Parallel + 8 Turnout',
+                                exec: `<span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Picture it:</span> Lying on the Cadillac bed with feet in the leg springs, bending the knees in and stretching the legs out on a diagonal.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Setup:</span> Supine on the bed, pelvis neutral, feet in the loops.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Action:</span> 8 parallel, 8 turnout, steady and long.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Breath:</span> Inhale to bend; exhale to stretch.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Layer:</span> Hold 2 seconds at the stretch.`,
+                                ra: 'Safe.',
+                                nerve: 'Soft knees at the top.',
+                                clavicle: 'Arms heavy.',
+                                arch: 'Loop across the arch.'
+                            },
+                            props_band: {
+                                name: 'Mat / Props // Banded Bend & Stretch',
+                                setup: 'Mat // Long Band Around Both Arches',
+                                reps: '8 Parallel + 8 Turnout',
+                                exec: `<span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Picture it:</span> Lying on a mat holding a long band looped round both arches, bending the knees in and pressing the legs out on a diagonal.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Setup:</span> Supine, band looped round the arches, ends held at the chest.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Action:</span> 8 parallel, 8 turnout.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Breath:</span> Inhale to bend; exhale to press out.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Layer:</span> Lower the diagonal only with a quiet back.`,
+                                ra: 'Loop the band ends over the forearms instead of gripping.',
+                                nerve: 'Soft knees at the top.',
+                                clavicle: 'Elbows rest on the mat.',
+                                arch: 'Band broad across the arch.'
+                            }
+                        }
+                    },
+                    M2: {
+                        role: 'Hip Capsule Lubrication: Leg Circles Small → Medium (3 Mins)',
+                        options: {
+                            reformer: {
+                                name: 'STOTT Feet in Straps // Leg Circles (Small-to-Medium)',
+                                setup: 'Reformer // 2 Red // Long Loops on Arches',
+                                reps: '6 Each Direction',
+                                exec: `<span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Picture it:</span> Lying with feet in straps, drawing small then medium circles with both legs while the tailbone stays heavy, like stirring a pot with your feet.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Setup:</span> Supine, neutral pelvis, legs on a diagonal in the straps.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Action:</span> 6 circles each direction, starting small and growing to medium only while the pelvis stays still.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Breath:</span> Inhale half the circle; exhale the other half.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Layer:</span> Grow the circle only if the pelvis stays anchored.`,
+                                ra: 'Safe. Zero wrist load.',
+                                nerve: 'Knees softly bent 20°; keep circles small if the nerve talks.',
+                                clavicle: 'Arms heavy.',
+                                arch: 'Strap across the arch.'
+                            },
+                            cadillac: {
+                                name: 'STOTT Leg Springs // Leg Circles',
+                                setup: 'Cadillac // 2 Medium Leg Springs',
+                                reps: '6 Each Direction',
+                                exec: `<span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Picture it:</span> Lying on the Cadillac bed with feet in the leg springs, drawing smooth small-to-medium circles.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Setup:</span> Supine on the bed, pelvis heavy.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Action:</span> 6 circles each direction.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Breath:</span> Inhale half; exhale half.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Layer:</span> Medium circles only with an anchored pelvis.`,
+                                ra: 'Safe.',
+                                nerve: 'Soft knees.',
+                                clavicle: 'Arms heavy.',
+                                arch: 'Loop across the arch.'
+                            },
+                            mat: {
+                                name: 'Mat // Supine Single-Leg Circles',
+                                setup: 'Mat // One Knee Bent, Foot Flat',
+                                reps: '6 Each Direction / Leg',
+                                exec: `<span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Picture it:</span> Lying on a mat with one foot flat, drawing small circles with the other leg pointing to the ceiling.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Setup:</span> Supine, one knee bent foot flat, the other leg up with a soft knee.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Action:</span> 6 small circles each way, then switch legs.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Breath:</span> Inhale half; exhale half.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Layer:</span> Straighten the bent leg along the mat for more pelvic challenge.`,
+                                ra: '100% grip-free.',
+                                nerve: 'Bend the circling knee as much as needed.',
+                                clavicle: 'Arms heavy.',
+                                arch: 'Relax the foot.'
+                            }
+                        }
+                    },
+                    M3: {
+                        role: 'Adductor & Hip Flush: Frogs (3 Mins)',
+                        options: {
+                            reformer: {
+                                name: 'STOTT Feet in Straps // Frogs',
+                                setup: 'Reformer // 2 Red // Long Loops on Heels',
+                                reps: '8 Reps',
+                                exec: `<span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Picture it:</span> Heels together and knees wide like a diamond, pressing the legs out long and folding back in, a gentle flush through the inner thighs.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Setup:</span> Supine, neutral pelvis, heels together in the loops, knees wide.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Action:</span> 8 slow frogs: press out on a diagonal, then bend back in to the diamond.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Breath:</span> Exhale to press; inhale to bend.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Layer:</span> Pause at the diamond to let the inner thighs open.`,
+                                ra: 'Safe. Zero wrist load.',
+                                nerve: 'Keep the press on a higher diagonal; soft knees at the top.',
+                                clavicle: 'Arms heavy.',
+                                arch: 'Heels together, toes soft; no foot sickling.'
+                            },
+                            cadillac: {
+                                name: 'STOTT Leg Springs // Frogs',
+                                setup: 'Cadillac // 2 Medium Leg Springs',
+                                reps: '8 Reps',
+                                exec: `<span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Picture it:</span> Lying on the Cadillac bed with heels together in the leg springs, opening the knees wide and pressing out long.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Setup:</span> Supine, heels together, knees wide.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Action:</span> 8 slow frogs.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Breath:</span> Exhale to press; inhale to bend.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Layer:</span> Pause at the diamond.`,
+                                ra: 'Safe.',
+                                nerve: 'Higher diagonal.',
+                                clavicle: 'Arms heavy.',
+                                arch: 'Heels together.'
+                            },
+                            mat: {
+                                name: 'Mat // Supine Butterfly Breath Opener',
+                                setup: 'Mat // Soles Together // Blocks Under Knees',
+                                reps: '8 Breaths',
+                                exec: `<span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Picture it:</span> Lying on the mat with soles of the feet together and knees falling open onto blocks, breathing into the inner thighs.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Setup:</span> Supine, soles together, a block under each knee.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Action:</span> 8 slow breaths; let the knees sink a little lower each exhale.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Breath:</span> Inhale into the belly; exhale to soften the hips.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Layer:</span> Remove the blocks if the hips open freely.`,
+                                ra: '100% grip-free.',
+                                nerve: 'Blocks keep the knees supported.',
+                                clavicle: 'Arms out in a low T.',
+                                arch: 'Feet relaxed.'
+                            }
+                        }
+                    }
+                }
+            },
+            crucible: {
+                title: '3. Crucible (Spinal Decompression & Shoulder Girdle Unwind — 11 Mins)',
+                subtitle: 'Short Spine → Seated/Kneeling Mid-Back Pulls → Mermaid Side-Bend',
+                clockHint: 'PHASE 3 TARGET: 21-32M',
+                wolfCue: 'The one skilled piece of the day is Short Spine: sequential articulation that decompresses the spine after loaded carries. Then we undo the anterior shoulder rounding from carries and wall balls (scapulae glide down before any pull) and open the QLs and obliques side to side.',
+                shepherdCue: '"Peel the spine like a string of pearls, slide the shoulder blades into your back pockets, and breathe into the side of your ribs."',
+                safetyGate: 'Rolling onto the neck in Short Spine (headrest must be flat), shrugging before the pull in Mid-Back, or collapsing the bottom waist in Mermaid.',
+                stations: {
+                    M1: {
+                        role: 'Spinal Decompression: Short Spine Prep → Full Short Spine (4 Mins)',
+                        options: {
+                            reformer: {
+                                name: 'STOTT Feet in Straps // Short Spine Prep → Full Short Spine',
+                                setup: 'Reformer // 2 Red // Headrest FLAT // Long Loops',
+                                reps: '4-5 Slow Reps',
+                                exec: `<span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Picture it:</span> Legs float up to 90°, the spine peels off the carriage one vertebra at a time onto the shoulder girdle, knees bend toward the shoulders, then the spine rolls down like a string of pearls.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Setup:</span> Supine, headrest completely flat, feet in long loops, legs on the diagonal.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Action:</span> Hinge the legs to 90°, peel the spine up sequentially onto the shoulder girdle (never onto the neck), bend the knees toward the shoulders, articulate down vertebra by vertebra, then stretch the legs back out.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Breath:</span> Inhale to hinge; exhale to peel up; inhale to bend the knees; exhale to roll down.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Layer:</span> Prep version: peel only to the bra line until the roll-down is smooth.`,
+                                ra: 'Arms long, palms down and open; press through the forearms, not the hands.',
+                                nerve: 'Keep the knees soft at the 90° hinge; stay at Prep if the nerve pulls.',
+                                clavicle: 'Stay at Prep (bra-line height); never load the neck or clavicles.',
+                                arch: 'Strap across the arch; relax the feet.'
+                            },
+                            mat: {
+                                name: 'Mat // Articulating Bridge (Short Spine Substitute)',
+                                setup: 'Mat // Feet Flat Hip-Width // Arms Long',
+                                reps: '5 Slow Reps',
+                                exec: `<span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Picture it:</span> Lying on a mat with feet flat, peeling the spine up into a bridge one vertebra at a time and rolling it back down like a string of pearls.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Setup:</span> Supine, feet flat hip-width, arms long, neutral pelvis.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Action:</span> Imprint, peel up to the bottom of the shoulder blades, then roll down vertebra by vertebra.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Breath:</span> Exhale to peel up; inhale at the top; exhale to roll down.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Layer:</span> Hold the top for one breath with level hips.`,
+                                ra: '100% grip-free; palms open.',
+                                nerve: 'Shins vertical; feet a little further away if the knees ache.',
+                                clavicle: 'Weight on the shoulder blades, never the neck.',
+                                arch: 'Tripod feet into the mat.'
+                            }
+                        }
+                    },
+                    M2: {
+                        role: 'Shoulder Girdle Unwind: Seated / Kneeling Mid-Back Pulls (4 Mins)',
+                        options: {
+                            reformer: {
+                                name: 'STOTT Rowing // Seated or Kneeling Mid-Back Pulls (Short Loops)',
+                                setup: 'Reformer // 1 Red (or 1 Blue for pure scapular glide) // Short Loops // Facing the Footbar / Risers',
+                                reps: '2 x 8 Reps',
+                                exec: `<span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Picture it:</span> Sitting or kneeling tall, sliding the shoulder blades down into the back pockets first, then drawing the elbows straight back beside the ribs like closing two drawers behind you.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Setup:</span> Seated or kneeling tall facing the footbar/risers, hands in short loops, neutral spine.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Action:</span> Glide the scapulae down away from the ears first, then pull the elbows straight back beside the ribs. Return slowly.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Breath:</span> Exhale to pull; inhale to return.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Layer:</span> Second set: hold 2 seconds at the back with the chest open.`,
+                                ra: 'Thread the loops over the forearms/wrists so the fingers stay open.',
+                                nerve: 'Seated is fine; kneel on a pad only if the knees are happy.',
+                                clavicle: 'Drop to 1 Blue and shorten the range; the glide matters more than the pull.',
+                                arch: 'Safe.'
+                            },
+                            props_band: {
+                                name: 'Mat / Props // Seated Banded Mid-Back Row',
+                                setup: 'Mat // Medium Band Anchored at Chest Height (or Round the Feet)',
+                                reps: '2 x 8 Reps',
+                                exec: `<span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Picture it:</span> Sitting tall on a mat holding a band, sliding the shoulder blades down first and then drawing the elbows back beside the ribs.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Setup:</span> Seated tall (on a block if the back rounds), band anchored in front.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Action:</span> Scapulae down first, then elbows back beside the ribs; return slowly.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Breath:</span> Exhale to pull; inhale to return.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Layer:</span> Hold 2 seconds at the back on set 2.`,
+                                ra: 'Loop the band over the forearms; fingers open.',
+                                nerve: 'Sit on a block with knees bent.',
+                                clavicle: 'Light band, short range.',
+                                arch: 'Safe.'
+                            }
+                        }
+                    },
+                    M3: {
+                        role: 'Lateral Decompression: Mermaid Side-Bend (3 Mins)',
+                        options: {
+                            reformer: {
+                                name: 'STOTT Mermaid // Seated Side-Bend with Carriage Press',
+                                setup: 'Reformer // 1 Red or 1 Blue // Seated Cross-Legged or Z-Sit Facing Sideways',
+                                reps: '4 Slow Reps / Side',
+                                exec: `<span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Picture it:</span> Sitting sideways on the carriage with one hand on the footbar, reaching the top arm up and over like a wave curling, while the carriage glides out to open the side of the ribs.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Setup:</span> Seated cross-legged or Z-sit, one hand on the footbar, spine tall.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Action:</span> Reach the top arm up and over with a full lateral rib inhale while pressing the carriage out gently; return tall.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Breath:</span> Inhale into the open side of the ribs; exhale to return.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Layer:</span> Add a small rotation down toward the bar at the end of each rep.`,
+                                ra: 'Rest the forearm on the footbar instead of gripping.',
+                                nerve: 'Sit cross-legged on a block if the Z-sit loads the knees.',
+                                clavicle: 'Keep the top arm low (in front of the ear, not behind).',
+                                arch: 'Safe.'
+                            },
+                            mat: {
+                                name: 'Mat // Seated Mermaid Side-Bend',
+                                setup: 'Mat // Seated Cross-Legged or Z-Sit // Block Under Hips',
+                                reps: '4 Slow Reps / Side',
+                                exec: `<span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Picture it:</span> Sitting cross-legged on a mat with one hand on the floor, reaching the other arm up and over to lengthen the whole side of the body.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Setup:</span> Seated cross-legged on a block, one hand down beside the hip.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Action:</span> Reach up and over, breathe into the open ribs, return tall.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Breath:</span> Inhale into the side ribs; exhale to return.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Layer:</span> Slide the bottom hand along the floor to deepen.`,
+                                ra: 'Rest on the forearm, not the hand.',
+                                nerve: 'Sit on a block; cross-legged rather than Z-sit if the knees ache.',
+                                clavicle: 'Top arm stays in front of the ear.',
+                                arch: 'Safe.'
+                            }
+                        }
+                    }
+                }
+            },
+            unwind: {
+                title: '4. Unwind (Anterior Chain & Thoracic Open — 8 Mins)',
+                subtitle: 'Barrel Thoracic Extension → Eve\'s Lunge Hip Flexor Glide → Strap Figure-4 Glute Release',
+                clockHint: 'PHASE 4 TARGET: 32-40M',
+                wolfCue: 'Close by opening the front of the body that carries and wall balls shorten: thoracic extension over the barrel, a gentle hip flexor glide, then a mild glute/piriformis release. Nothing aggressive; this is a down-shift.',
+                shepherdCue: '"Let the barrel take your weight, breathe into your breastbone, and let tight spots melt rather than be forced."',
+                safetyGate: 'Cranking into the low back over the barrel, dropping into an aggressive split on Eve\'s Lunge, or forcing the figure-4 past a mild stretch.',
+                stations: {
+                    M1: {
+                        role: 'Thoracic Open: Supported Thoracic Extension (3 Mins)',
+                        options: {
+                            barrel: {
+                                name: 'STOTT Ladder Barrel // Supported Thoracic Extension',
+                                setup: 'Ladder Barrel // Upper/Mid-Back on the Apex // Hands Behind the Skull',
+                                reps: '5 Slow Breaths',
+                                exec: `<span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Picture it:</span> Draped backwards over the top of the barrel, upper and mid-back on the curve, hands cradling the head with elbows wide, like lying back over a big exercise ball.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Setup:</span> Sit at the base, lean back so the upper/mid-back rests on the apex, hands support the base of the skull, elbows wide.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Action:</span> Let the upper back extend over the curve; feet stay grounded.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Breath:</span> Inhale into the front ribs and sternum; exhale to let thoracic stiffness melt.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Layer:</span> Reach the arms overhead for the last 2 breaths if the shoulders allow.`,
+                                ra: 'Rest the head on the forearms instead of interlacing the fingers.',
+                                nerve: 'Feet flat, knees bent; no hamstring stretch.',
+                                clavicle: 'Keep the elbows in front of the face; skip the overhead reach.',
+                                arch: 'Feet flat and grounded.'
+                            },
+                            mat: {
+                                name: 'Mat // Foam Roller Thoracic Extension',
+                                setup: 'Mat // Foam Roller Across the Mid-Back',
+                                reps: '5 Slow Breaths',
+                                exec: `<span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Picture it:</span> Lying on a foam roller placed across the mid-back, hands behind the head, letting the upper back drape over it.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Setup:</span> Seated, roller behind you at bra-line height, lie back onto it, hands behind the head, hips down.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Action:</span> Drape the upper back over the roller; move it one segment up and repeat.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Breath:</span> Inhale into the sternum; exhale to melt.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Layer:</span> Arms overhead for the last 2 breaths.`,
+                                ra: 'Head on the forearms; no interlaced fingers.',
+                                nerve: 'Knees bent, feet flat.',
+                                clavicle: 'Elbows in front of the face.',
+                                arch: 'Feet grounded.'
+                            }
+                        }
+                    },
+                    M2: {
+                        role: 'Hip Flexor Glide: Eve\'s Lunge (3 Mins)',
+                        options: {
+                            reformer: {
+                                name: 'STOTT Eve\'s Lunge // Reformer Hip Flexor Glide',
+                                setup: 'Reformer // 1 Blue // Front Foot on the Floor or Platform, Back Knee on Carriage Against the Shoulder Block',
+                                reps: '45s / Side',
+                                exec: `<span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Picture it:</span> A low lunge where the back knee rests on the carriage and glides back slowly, the torso stays upright and the tailbone tucks gently to open the front of the back hip.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Setup:</span> Front foot flat beside the frame (or on the platform), back knee on the carriage against the shoulder block, hands on the footbar, torso upright.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Action:</span> Glide the carriage back a few centimetres with a gentle posterior pelvic tilt; hold and breathe; no aggressive split.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Breath:</span> Inhale tall; exhale to soften the front of the hip.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Layer:</span> Reach the same-side arm up for the last 15s.`,
+                                ra: 'Rest the forearms on the footbar; no grip.',
+                                nerve: 'Pad under the back knee; front knee stacked over the ankle.',
+                                clavicle: 'Keep the hands low on the bar; skip the arm reach.',
+                                arch: 'Front foot tripod; knee over the second toe.'
+                            },
+                            barrel: {
+                                name: 'STOTT Ladder Barrel // Standing Hip Flexor Glide',
+                                setup: 'Ladder Barrel // Front Foot on a Low Rung, Hands on the Apex',
+                                reps: '45s / Side',
+                                exec: `<span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Picture it:</span> Standing beside the barrel with one foot up on a low rung, gently tucking the tailbone to open the front of the back hip.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Setup:</span> Front foot on a low rung, hands on the apex, torso upright.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Action:</span> Gentle posterior pelvic tilt; small shift forward; hold.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Breath:</span> Inhale tall; exhale to soften the hip.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Layer:</span> Arm reach overhead for the last 15s.`,
+                                ra: 'Forearms on the apex.',
+                                nerve: 'Lower rung; front knee over the ankle.',
+                                clavicle: 'Hands stay low.',
+                                arch: 'Tripod foot on the floor.'
+                            },
+                            mat: {
+                                name: 'Mat // Half-Kneeling Hip Flexor Glide',
+                                setup: 'Mat // Cushion Under the Back Knee',
+                                reps: '45s / Side',
+                                exec: `<span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Picture it:</span> Half-kneeling on a mat, tucking the tailbone and shifting a little forward to open the front of the back hip.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Setup:</span> Half-kneeling, back knee on a cushion, torso upright.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Action:</span> Posterior tilt, small forward shift, hold.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Breath:</span> Inhale tall; exhale to soften.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Layer:</span> Arm reach for the last 15s.`,
+                                ra: 'Hands on hips, no grip.',
+                                nerve: 'Thick cushion; front knee over the ankle.',
+                                clavicle: 'Hands on hips; skip the reach.',
+                                arch: 'Front foot tripod.'
+                            }
+                        }
+                    },
+                    M3: {
+                        role: 'Glute Release: Strap-Assisted Figure-4 Stretch (2 Mins)',
+                        options: {
+                            reformer: {
+                                name: 'Reformer // Strap-Assisted Figure-4 Stretch',
+                                setup: 'Reformer // 1 Red // Left Foot in Strap // Headrest Up',
+                                reps: '45s / Side',
+                                exec: `<span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Picture it:</span> Lying on your back, one ankle crossed over the opposite knee like a number 4, the strap drawing that knee gently toward the chest.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Setup:</span> Supine, left foot in the strap, right ankle crossed over the left knee.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Action:</span> Let the strap draw the left knee gently toward the chest: mild glute/piriformis release only. Switch sides.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Breath:</span> Slow nasal breaths; exhale to soften.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Layer:</span> Gently press the crossed knee away for more stretch.`,
+                                ra: 'The strap does the pulling; hands rest.',
+                                nerve: 'Ease off if there is any tingling down the leg.',
+                                clavicle: 'Arms rest by the sides.',
+                                arch: 'Relax the feet.'
+                            },
+                            mat: {
+                                name: 'Mat // Supine Figure-4 Stretch',
+                                setup: 'Mat // Strap or Towel Behind the Thigh',
+                                reps: '45s / Side',
+                                exec: `<span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Picture it:</span> Lying on the mat, one ankle crossed over the opposite knee, a towel behind the thigh drawing it gently toward the chest.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Setup:</span> Supine, right ankle over the left knee, towel behind the left thigh.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Action:</span> Draw the left knee gently in: mild glute release only. Switch sides.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Breath:</span> Slow nasal breaths.<br><span class="text-[#00e5ff] font-bold text-[10px] uppercase tracking-widest block mt-1">Layer:</span> Press the crossed knee away gently.`,
+                                ra: 'Loop the towel over the forearms.',
+                                nerve: 'Back off at any tingling.',
+                                clavicle: 'Head down, arms relaxed.',
+                                arch: 'Relax the feet.'
+                            }
+                        }
+                    }
+                }
+            }
+        };
+
+        const stationSelections = {
+            primer: {
+                M1: 'reformer',
+                M2: 'reformer',
+                M3: 'reformer'
+            },
+            anchor: {
+                M1: 'reformer',
+                M2: 'reformer',
+                M3: 'reformer'
+            },
+            crucible: {
+                M1: 'reformer',
+                M2: 'reformer',
+                M3: 'reformer'
+            },
+            unwind: {
+                M1: 'barrel',
+                M2: 'reformer',
+                M3: 'reformer'
+            }
+        };
+
+        let currentPhase = 'primer';
+
+        function getInventory() {
+            return {
+                reformer: parseInt(document.getElementById('inv-reformer').value || 0, 10),
+                cadillac: parseInt(document.getElementById('inv-cadillac').value || 0, 10),
+                chair: parseInt(document.getElementById('inv-chair').value || 0, 10),
+                barrel: parseInt(document.getElementById('inv-barrel').value || 0, 10)
+            };
+        }
+
+        function setSelectStationEquip(phaseId, stKey, val) {
+            stationSelections[phaseId][stKey] = val;
+            renderCurrentPhase();
+            updateLogistics();
+        }
+
+        function setGlobalPreset(mode) {
+            const floorKeys = ['mat', 'props_band', 'props_slider', 'props_freeweight'];
+            Object.keys(stationSelections).forEach(phaseKey => {
+                ['M1', 'M2', 'M3'].forEach(stKey => {
+                    const availOpts = Object.keys(PROTOCOL_DB[phaseKey].stations[stKey].options);
+                    if (mode === 'mat') {
+                        const floorOpt = availOpts.find(o => floorKeys.includes(o));
+                        stationSelections[phaseKey][stKey] = floorOpt || availOpts[0];
+                    } else {
+                        const studioOpt = availOpts.find(o => !floorKeys.includes(o));
+                        stationSelections[phaseKey][stKey] = studioOpt || availOpts[0];
+                    }
+                });
+            });
+            renderCurrentPhase();
+            updateLogistics();
+        }
+
+        function autoOptimizeEquipment() {
+            const inv = getInventory();
+            const format = document.getElementById('flowFormat').value;
+            if (currentPhase === 'audit') return;
+
+            const limited = ['reformer', 'cadillac', 'chair', 'barrel'];
+            const usedCounts = { reformer: 0, cadillac: 0, chair: 0, barrel: 0 };
+
+            ['M1', 'M2', 'M3'].forEach(stKey => {
+                const opts = Object.keys(PROTOCOL_DB[currentPhase].stations[stKey].options);
+                let chosen = stationSelections[currentPhase][stKey];
+
+                if (format === 'circuit') {
+                    if (limited.includes(chosen) && (inv[chosen] - usedCounts[chosen] < 1)) {
+                        chosen = opts.find(o => !limited.includes(o) || (inv[o] - usedCounts[o]) >= 1) || opts[0];
+                    }
+                    if (limited.includes(chosen)) usedCounts[chosen]++;
+                } else {
+                    if (limited.includes(chosen) && inv[chosen] === 0) {
+                        chosen = opts.find(o => !limited.includes(o) || inv[o] > 0) || opts[0];
+                    }
+                }
+                stationSelections[currentPhase][stKey] = chosen;
+            });
+
+            renderCurrentPhase();
+            updateLogistics();
+        }
+
+        function updateLogistics() {
+            const pax = parseInt(document.getElementById('paxCount').value, 10);
+            const format = document.getElementById('flowFormat').value;
+            const inv = getInventory();
+            const banner = document.getElementById('logisticsBanner');
+            const limited = ['reformer', 'cadillac', 'chair', 'barrel'];
+
+            if (currentPhase === 'audit') { banner.style.display = 'none'; return; }
+            banner.style.display = 'block';
+
+            const phaseSel = stationSelections[currentPhase];
+            const eqM1 = phaseSel.M1;
+            const eqM2 = phaseSel.M2;
+            const eqM3 = phaseSel.M3;
+
+            if (format === 'circuit') {
+                const demand = { reformer: 0, cadillac: 0, chair: 0, barrel: 0 };
+                [eqM1, eqM2, eqM3].slice(0, Math.min(pax, 3)).forEach(eq => {
+                    if (limited.includes(eq)) demand[eq]++;
+                });
+
+                const conflicts = [];
+                Object.keys(demand).forEach(eq => {
+                    if (demand[eq] > inv[eq]) conflicts.push(`${EQUIP_LABELS[eq]} (Need ${demand[eq]}, Have ${inv[eq]})`);
+                });
+
+                const hasConflict = conflicts.length > 0;
+                const statusColor = hasConflict ? 'border-amber-500 bg-[#181005]' : 'border-[#333333] bg-[#111111]';
+                const badgeHtml = hasConflict
+                    ? `<span class="px-2 py-0.5 text-[10px] font-mono bg-amber-500/20 border border-amber-500 text-amber-400 uppercase font-bold">BOTTLENECK: ${conflicts.join(', ')} — CLICK AUTO-FIT</span>`
+                    : `<span class="px-2 py-0.5 text-[10px] font-mono bg-emerald-950 border border-emerald-500 text-emerald-400 uppercase font-bold">ZERO HARDWARE CONFLICT // READY</span>`;
+
+                let rotationHtml = '';
+                if (pax === 1) {
+                    rotationHtml = `<p class="text-xs font-mono text-gray-300 mt-3">SOLO FLOW: Execute <span class="text-[#00e5ff]">M1 (${EQUIP_LABELS[eqM1]})</span> → <span class="text-[#00e5ff]">M2 (${EQUIP_LABELS[eqM2]})</span> → <span class="text-[#00e5ff]">M3 (${EQUIP_LABELS[eqM3]})</span>.</p>`;
+                } else if (pax === 2) {
+                    rotationHtml = `
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mt-3 text-xs font-mono">
+                            <div class="p-2.5 bg-[#0a0f1c] border border-[#3b82f6]"><span class="text-blue-400 font-bold">Pax A (Override Profile):</span> Starts <strong class="text-[#00e5ff]">M1 (${EQUIP_LABELS[eqM1]})</strong> → M2 → M3</div>
+                            <div class="p-2.5 bg-[#0a0a0a] border border-[#222222]"><span class="text-gray-400">Pax B (Standard):</span> Starts <strong class="text-[#00e5ff]">M2 (${EQUIP_LABELS[eqM2]})</strong> → M3 → M1</div>
+                        </div>`;
+                } else {
+                    rotationHtml = `
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mt-3 text-xs font-mono">
+                            <div class="p-2.5 bg-[#0a0f1c] border border-[#3b82f6]"><span class="text-blue-400 font-bold">Pax A (Override Profile):</span> R1 <strong class="text-[#00e5ff]">M1 (${EQUIP_LABELS[eqM1]})</strong> → R2 M2 → R3 M3</div>
+                            <div class="p-2.5 bg-[#0a0a0a] border border-[#222222]"><span class="text-gray-400">Pax B (Arch / Standard):</span> R1 <strong class="text-[#00e5ff]">M2 (${EQUIP_LABELS[eqM2]})</strong> → R2 M3 → R3 M1</div>
+                            <div class="p-2.5 bg-[#0a0a0a] border border-[#222222]"><span class="text-gray-400">Pax C (Upper / Standard):</span> R1 <strong class="text-[#00e5ff]">M3 (${EQUIP_LABELS[eqM3]})</strong> → R2 M1 → R3 M2</div>
+                        </div>`;
+                }
+
+                banner.className = `mb-8 border p-5 ${statusColor}`;
+                banner.innerHTML = `<div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-2"><span class="text-[10px] font-mono uppercase tracking-widest text-gray-400">Station Rotation // ${pax} Pax</span>${badgeHtml}</div>${rotationHtml}`;
+            } else {
+                const buildSplitText = (stKey, primaryEq) => {
+                    if (!limited.includes(primaryEq)) return `<span class="text-emerald-400">All ${pax} Pax on ${EQUIP_LABELS[primaryEq]}</span>`;
+                    const availPrimary = inv[primaryEq];
+                    if (availPrimary >= pax) return `<span class="text-emerald-400">All ${pax} Pax on ${EQUIP_LABELS[primaryEq]}</span>`;
+                    const altOpts = Object.keys(PROTOCOL_DB[currentPhase].stations[stKey].options).filter(o => o !== primaryEq && (!limited.includes(o) || inv[o] > 0));
+                    const fallbackEq = altOpts[0] || 'mat';
+                    const onPrimary = Math.max(0, availPrimary);
+                    const onFallback = pax - onPrimary;
+                    return `<span class="text-amber-300">${onPrimary} Pax on ${EQUIP_LABELS[primaryEq]} + ${onFallback} Pax on ${EQUIP_LABELS[fallbackEq]}</span>`;
+                };
+
+                banner.className = 'mb-8 border border-[#333333] bg-[#111111] p-5';
+                banner.innerHTML = `
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-2 mb-3">
+                        <span class="text-[10px] font-mono uppercase tracking-widest text-[#00e5ff] font-bold">Synchronized Flow Mode // Split Allocation (${pax} Pax)</span>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs font-mono">
+                        <div class="p-2.5 bg-[#0a0a0a] border border-[#222222]"><strong class="text-white block mb-1">Block M1:</strong> ${buildSplitText('M1', eqM1)}</div>
+                        <div class="p-2.5 bg-[#0a0a0a] border border-[#222222]"><strong class="text-white block mb-1">Block M2:</strong> ${buildSplitText('M2', eqM2)}</div>
+                        <div class="p-2.5 bg-[#0a0a0a] border border-[#222222]"><strong class="text-white block mb-1">Block M3:</strong> ${buildSplitText('M3', eqM3)}</div>
+                    </div>
+                `;
+            }
+        }
+
+        const OVERRIDE_LABELS = {
+            ra: 'RA / GRIP OVERRIDE',
+            nerve: 'NERVE / KNEE SHEAR',
+            clavicle: 'ACUTE CLAVICLE / PEC FLUSH',
+            arch: 'PRONATION / ARCH TENSION'
+        };
+        const activeOverrides = { ra: false, nerve: false, clavicle: false, arch: false };
+
+        function toggleOverride(type) {
+            const btn = document.getElementById(`${type}ToggleBtn`);
+            if (!btn) return;
+            activeOverrides[type] = !activeOverrides[type];
+            if (activeOverrides[type]) {
+                document.body.classList.add(`${type}-active`);
+                btn.classList.add('active');
+                btn.innerText = `[X] ${OVERRIDE_LABELS[type]} ACTIVE`;
+            } else {
+                document.body.classList.remove(`${type}-active`);
+                btn.classList.remove('active');
+                btn.innerText = `[ ] ${OVERRIDE_LABELS[type]}`;
+            }
+        }
+        function toggleRA() { toggleOverride('ra'); }
+
+        function renderCurrentPhase() {
+            if (currentPhase === 'audit') {
+                document.getElementById('dynamic-phase-view').classList.remove('active');
+                document.getElementById('audit-phase-view').classList.add('active');
+                evaluateAuditLoop();
+                return;
+            }
+
+            document.getElementById('audit-phase-view').classList.remove('active');
+            const view = document.getElementById('dynamic-phase-view');
+            view.classList.add('active');
+
+            const data = PROTOCOL_DB[currentPhase];
+            document.getElementById('clockPhaseHint').innerText = data.clockHint;
+
+            const cards = ['M1', 'M2', 'M3'].map(stKey => {
+                const stObj = data.stations[stKey];
+                const selectedEquip = stationSelections[currentPhase][stKey] || Object.keys(stObj.options)[0];
+                const activeMove = stObj.options[selectedEquip];
+
+                const dropdown = Object.keys(stObj.options).map(eqKey => `<option value="${eqKey}" ${eqKey === selectedEquip ? 'selected' : ''}>${EQUIP_LABELS[eqKey] || eqKey} — ${stObj.options[eqKey].name}</option>`).join('');
+
+                return `
+                    <div class="border border-[#333333] bg-[#0a0a0a] p-6 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between pb-4 mb-4 border-b border-[#222222]">
+                                <div class="flex items-center gap-3">
+                                    <span class="px-2.5 py-1 bg-[#111111] border border-[#00e5ff] text-[#00e5ff] font-mono text-xs font-bold">${stKey}</span>
+                                    <span class="text-xs font-mono uppercase tracking-wider text-gray-300 font-semibold">${stObj.role}</span>
+                                </div>
+                                <span class="text-xs font-mono text-white bg-[#111111] border border-[#333333] px-3 py-1">${activeMove.reps}</span>
+                            </div>
+                            <div class="mb-4">
+                                <select onchange="setSelectStationEquip('${currentPhase}', '${stKey}', this.value)" class="w-full bg-[#111111] border border-[#333333] hover:border-[#00e5ff] text-xs font-mono text-[#00e5ff] px-3 py-2 pr-8 appearance-none outline-none cursor-pointer">
+                                    ${dropdown}
+                                </select>
+                            </div>
+                            <div class="flex items-start gap-4 mb-4">
+                                <input type="checkbox" class="mt-1 shrink-0">
+                                <div>
+                                    <h4 class="text-lg text-white font-serif mb-1">${activeMove.name}</h4>
+                                    <p class="text-[11px] font-mono text-gray-400 uppercase tracking-wider mb-2">${activeMove.setup}</p>
+                                    <p class="text-sm text-gray-300 leading-relaxed">${activeMove.exec}</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="space-y-2 mt-4">
+                            <div class="override-module ra-module border border-[#1e3a8a] bg-[#0a0f1c] p-3 border-l-4 border-l-[#3b82f6]">
+                                <span class="text-[9px] font-mono text-[#3b82f6] font-bold uppercase tracking-widest block mb-1">RA / GRIP OVERRIDE</span>
+                                <p class="text-xs text-gray-200">${activeMove.ra}</p>
+                            </div>
+                            <div class="override-module nerve-module border border-[#4c1d95] bg-[#2e1065] p-3 border-l-4 border-l-[#8b5cf6]">
+                                <span class="text-[9px] font-mono text-[#8b5cf6] font-bold uppercase tracking-widest block mb-1">NERVE / KNEE SHEAR</span>
+                                <p class="text-xs text-gray-200">${activeMove.nerve}</p>
+                            </div>
+                            <div class="override-module clavicle-module border border-[#701a75] bg-[#4a0f4d] p-3 border-l-4 border-l-[#d946ef]">
+                                <span class="text-[9px] font-mono text-[#d946ef] font-bold uppercase tracking-widest block mb-1">ACUTE CLAVICLE / PEC FLUSH</span>
+                                <p class="text-xs text-gray-200">${activeMove.clavicle}</p>
+                            </div>
+                            <div class="override-module arch-module border border-[#064e3b] bg-[#022c22] p-3 border-l-4 border-l-[#10b981]">
+                                <span class="text-[9px] font-mono text-[#10b981] font-bold uppercase tracking-widest block mb-1">PRONATION / ARCH TENSION</span>
+                                <p class="text-xs text-gray-200">${activeMove.arch}</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            view.innerHTML = `
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-8 border-b border-[#222222] pb-6 gap-4">
+                    <div>
+                        <h2 class="text-3xl md:text-4xl text-white mb-2">${data.title}</h2>
+                        <p class="text-gray-400 uppercase tracking-widest text-xs font-mono">${data.subtitle}</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 gap-6 mb-8">${cards}</div>
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <div class="bg-[#111111] border border-[#333333] p-6"><h3 class="text-[10px] font-mono uppercase text-[#00e5ff] font-bold mb-2">The Wolf Cue</h3><p class="text-sm text-gray-200 leading-relaxed">${data.wolfCue}</p></div>
+                    <div class="bg-[#111111] border border-[#333333] p-6"><h3 class="text-[10px] font-mono uppercase text-gray-400 font-bold mb-2">The Shepherd Cue</h3><p class="text-sm text-gray-300 font-serif italic leading-relaxed">${data.shepherdCue}</p></div>
+                    <div class="border border-red-900/60 bg-[#110505] p-6 border-l-4 border-l-red-500"><h3 class="text-red-500 font-mono font-bold uppercase text-[10px] mb-2">Safety Gate</h3><p class="text-sm text-red-200 leading-relaxed">${data.safetyGate}</p></div>
+                </div>
+            `;
+            updateLogistics();
+        }
+
+        function evaluateAuditLoop() {
+            const g1 = document.getElementById('gate1-status').value;
+            const g2 = document.getElementById('gate2-status').value;
+            const g3 = document.getElementById('gate3-status').value;
+            const targetHit = document.getElementById('som-target').checked;
+            const calf = document.getElementById('som-calf').checked;
+            const nerveKnee = document.getElementById('som-nerve-knee').checked;
+            const neckClav = document.getElementById('som-neck-clav').checked;
+
+            const box = document.getElementById('auditVerdictBox');
+            if (!g1 && !g2 && !g3 && !targetHit && !calf && !nerveKnee && !neckClav) {
+                box.innerHTML = `<p class="text-sm text-gray-300 font-mono">Select gate results to generate post-session routing...</p>`;
+                return;
+            }
+
+            const deductions = [];
+            let badge = 'RE-ENTRY CLEARED // READY TO RELOAD';
+            let color = 'text-[#00e5ff] border-[#00e5ff]';
+
+            if (g1 === 'fail' || calf) {
+                badge = 'HOLD LOAD // REBALANCE PELVIS & CALVES';
+                color = 'text-amber-400 border-amber-400';
+                deductions.push('• [P1 / ALIGNMENT ALERT]: Right hip hiked, knee caved or calves cramped. Drop to 2 Reds, keep heel lifts low, and repeat the single-leg press with a 3-count return before reloading.');
+            }
+            if (g2 === 'fail' || nerveKnee) {
+                badge = 'DECOMPRESS FIRST // PROTECT BACK & NERVE';
+                color = 'text-red-400 border-red-500';
+                deductions.push('• [P2/P3 / SPINE ALERT]: Back arched in straps or neck loaded in Short Spine. Raise the strap diagonal, keep knees soft, and stay at Short Spine Prep (or Mat Articulating Bridge) next session.');
+            }
+            if (g3 === 'fail' || neckClav) {
+                if (!badge.startsWith('DECOMPRESS')) { badge = 'UNWIND AGAIN // SHOULDERS & FRONT BODY'; color = 'text-amber-400 border-amber-400'; }
+                deductions.push('• [P3/P4 / SHOULDER ALERT]: Shrugging in pulls or forcing the barrel/lunge. Drop Mid-Back Pulls to 1 Blue (glide only) and keep the lunge small with a posterior tilt.');
+            }
+            if (g1 === 'pass' && g2 === 'pass' && g3 === 'pass' && !calf && !nerveKnee && !neckClav) {
+                deductions.push('• [ALL GATES PASSED]: Level pelvis under single-leg load, quiet back through straps and Short Spine, clean scapular glide and an open front body. Cleared to return to load (KIN-P020 W1 or the main arc).');
+            }
+
+            box.innerHTML = `
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-3 mb-4 border-b border-[#1e3a5f] pb-4">
+                    <div>
+                        <span class="text-[10px] font-mono uppercase tracking-widest text-gray-400 block">Automated Studio Routing</span>
+                        <h3 class="text-2xl text-white">Post-Session Prescription</h3>
+                    </div>
+                    <span class="px-3 py-1 border font-mono text-xs font-bold uppercase ${color}">${badge}</span>
+                </div>
+                <div class="space-y-2 text-sm text-gray-200 font-mono leading-relaxed">${deductions.map(d => `<p>${d}</p>`).join('')}</div>
+            `;
+        }
+
+        function copyAuditReport() {
+            const temp = document.createElement('textarea');
+            temp.value = "Movement OS | KIN-P020 W2 Re-Entry Audit Logged.\n" + document.getElementById('auditVerdictBox').innerText + "\nNotes: " + document.getElementById('auditNotes').value;
+            document.body.appendChild(temp);
+            temp.select(); document.execCommand('copy');
+            document.body.removeChild(temp);
+            const btn = document.getElementById('copyAuditBtn');
+            btn.innerText = 'COPIED TO CLIPBOARD';
+            setTimeout(() => btn.innerText = 'COPY TELEMETRY REPORT', 2000);
+        }
+
+        function switchPhase(phaseId) {
+            currentPhase = phaseId;
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('border-[#00e5ff]', 'bg-[#111111]'));
+            document.getElementById('nav-' + phaseId).classList.add('border-[#00e5ff]', 'bg-[#111111]');
+            renderCurrentPhase();
+        }
+
+        let timerInterval; let seconds = 0; let isRunning = false;
+        function toggleTimer() {
+            const btn = document.getElementById('startBtn');
+            if (isRunning) { clearInterval(timerInterval); btn.innerText = 'RESUME'; }
+            else { timerInterval = setInterval(() => { seconds++; document.getElementById('timerDisplay').innerText = Math.floor(seconds/60).toString().padStart(2,'0') + ':' + (seconds%60).toString().padStart(2,'0'); }, 1000); btn.innerText = 'PAUSE'; }
+            isRunning = !isRunning;
+        }
+        function resetTimer() { clearInterval(timerInterval); seconds = 0; isRunning = false; document.getElementById('timerDisplay').innerText = '00:00'; document.getElementById('startBtn').innerText = 'START'; }
+
+        window.onload = () => {
+            renderCurrentPhase();
+            updateLogistics();
+        };
+    </script>
+</body>
+</html>

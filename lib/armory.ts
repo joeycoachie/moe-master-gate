@@ -77,6 +77,16 @@ export const ARMORY_PROTOCOLS: ArmoryProtocol[] = [
     addedOn: '2026-10-23',
   },
   {
+    id: 'KIN-P020_W2',
+    arc: 'KIN-P020 — Load Re-Entry',
+    week: 2,
+    title: 'Re-Entry: Decompression & Unilateral Realignment',
+    focus: 'Pelvic clock, heel footwork and right-focus single-leg press → feet-in-straps hip flush → Short Spine, mid-back pulls and Mermaid → barrel thoracic open, Eve\'s Lunge and figure-4',
+    doctrine: 'SYS-D022 V2.3',
+    source: 'Founder session plan, 17 Dec 2026 (4 blocks, 40 min). Terminal build: Short Spine moved from Block 2 to Phase 3 and Figure-4 from Block 2 to Phase 4 so each phase has 3 stations; mat/apparatus options and the V2.3 switches added',
+    addedOn: '2026-12-17',
+  },
+  {
     id: 'KIN-P019_W1',
     arc: 'KIN-P019 — Knee/Nerve Diagnostic & Hip Flow',
     week: 1,
@@ -204,7 +214,10 @@ export const CLIENT_ARCS: Record<string, ClientArc> = {
   'KIN-P020': {
     name: 'Load day',
     promise: 'Strength and stamina work alongside your main programme.',
-    weeks: { 1: 'Strength and stamina, shoulders kept safe' },
+    weeks: {
+      1: 'Strength and stamina, shoulders kept safe',
+      2: 'Recovery day: unwind and realign after hard training',
+    },
     focus: ['core', 'hips'],
     companion: true,
   },
