@@ -424,6 +424,9 @@ export type Move = { key: MoveKey | 'wait'; label: string; due: boolean; inDays:
 
 export function nextMove(t: Target, events: OutreachEvent[], now = Date.now()): Move | null {
   if (t.stage !== 'messaged') return null;
+  // A parked card (next date still ahead) stays quiet: the founder's date beats the ladder.
+  const todayMY = new Date(now + 8 * 3_600_000).toISOString().slice(0, 10);
+  if (t.next_date && t.next_date > todayMY) return { key: 'wait', label: `Parked until ${t.next_date}`, due: false, inDays: 0 };
   const last = (k: OutreachEvent['kind']) =>
     events.filter((e) => e.target_id === t.id && e.kind === k).sort((a, b) => b.created_at.localeCompare(a.created_at))[0];
   const step = (key: MoveKey, since: string | undefined, wait: number): Move => {
@@ -435,9 +438,23 @@ export function nextMove(t: Target, events: OutreachEvent[], now = Date.now()): 
   if (call) return step('visit', call.created_at, 0); // the call books the visit
   const follow = last('followup');
   const follows = events.filter((e) => e.target_id === t.id && e.kind === 'followup').length;
-  if (follow && follows >= 2) return step('call', follow.created_at, WAIT_WORKING_DAYS);
+  if (follow && follows >= 2) {
+    // No phone number on the card means "Call them" can't be done: say so instead of pinging it.
+    if (!/\d[\d\s-]{7,}\d/.test(t.contact ?? '')) return { key: 'wait', label: 'Ladder used up and no phone number: park it with a date, or add a number', due: false, inDays: 0 };
+    return step('call', follow.created_at, WAIT_WORKING_DAYS);
+  }
   if (follow) return { ...step('followup', follow.created_at, WAIT_WORKING_DAYS), label: 'Second follow-up: a new angle', followup: 2 };
   return { ...step('followup', t.stage_at.messaged ?? t.last_touch_at ?? undefined, WAIT_WORKING_DAYS), followup: 1 };
+}
+
+// Where the conversation with this studio actually happens. The founder sets it by starting the
+// contact field with "Talking on: WhatsApp 011-…" (etc.); otherwise it's read from the contact field.
+export function talkingOn(t: Pick<Target, 'contact'>) {
+  const c = t.contact ?? '';
+  const set = c.match(/talking on:\s*([^·]+)/i)?.[1]?.trim();
+  if (set) return set;
+  const ch = defaultChannel(c, '');
+  return ch === 'person' ? 'no channel logged' : CHANNEL_LABEL[ch];
 }
 
 export function dueMoves(targets: Target[], events: OutreachEvent[], now = Date.now()) {
@@ -663,9 +680,9 @@ export function buildReport(targets: Target[], variants: Variant[], events: Outr
   }
   for (const k of ['followup', 'call', 'visit'] as const) {
     const hits = due.filter((x) => x.move.key === k);
-    if (hits.length) lines.push(`${MOVE_LABEL[k]}: ${hits.map((x) => x.t.studio).join(', ')}`);
+    if (hits.length) lines.push(`${MOVE_LABEL[k]}: ${hits.map((x) => `${x.t.studio} [${talkingOn(x.t)}]`).join(', ')}`);
   }
-  if (dueToday.length) lines.push(`Due: ${dueToday.map((t) => `${t.studio} (${t.next_step || 'next step'})`).join(', ')}`);
+  if (dueToday.length) lines.push(`Due: ${dueToday.map((t) => `${t.studio} [${talkingOn(t)}] (${t.next_step || 'next step'})`).join(', ')}`);
   if (unsent.length) lines.push(`${unsent.length} studio(s) found but not messaged`);
   if (!targets.length) lines.push('The list is empty. Add 10 studios that fit.');
   if (!lines.length) lines.push(`Nothing due. Streak: ${sendStreak(events, now)} day(s). Protect "messages sent".`);
