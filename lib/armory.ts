@@ -68,7 +68,7 @@ export const ARMORY_PROTOCOLS: ArmoryProtocol[] = [
   },
   {
     id: 'KIN-P020_W1',
-    arc: 'KIN-P020 — Load Re-Entry',
+    arc: 'Re-Entry — one-off (client away 14+ days)',
     week: 1,
     title: 'Metabolic Load & Scapular Re-Calibration',
     focus: 'Light-spring mid-back gate → heel-crush footwork and jumpboard cardio → pelvic floor integration',
@@ -77,13 +77,13 @@ export const ARMORY_PROTOCOLS: ArmoryProtocol[] = [
     addedOn: '2026-10-23',
   },
   {
-    id: 'KIN-P020_W2',
-    arc: 'KIN-P020 — Load Re-Entry',
-    week: 2,
+    id: 'KIN-P024_W1',
+    arc: 'Re-Entry — one-off (client away 14+ days)',
+    week: 1,
     title: 'Re-Entry: Decompression & Unilateral Realignment',
     focus: 'Pelvic clock, heel footwork and right-focus single-leg press → feet-in-straps hip flush → Short Spine, mid-back pulls and Mermaid → barrel thoracic open, Eve\'s Lunge and figure-4',
     doctrine: 'SYS-D022 V2.3',
-    source: 'Founder session plan, 17 Dec 2026 (4 blocks, 40 min). Terminal build: Short Spine moved from Block 2 to Phase 3 and Figure-4 from Block 2 to Phase 4 so each phase has 3 stations; mat/apparatus options and the V2.3 switches added',
+    source: 'Founder session plan, 17 Dec 2026 (first filed as KIN-P020_W2; founder: re-entry cards are one-offs, not arcs) (4 blocks, 40 min). Terminal build: Short Spine moved from Block 2 to Phase 3 and Figure-4 from Block 2 to Phase 4 so each phase has 3 stations; mat/apparatus options and the V2.3 switches added',
     addedOn: '2026-12-17',
   },
   {
@@ -193,7 +193,7 @@ export const ARMORY_PROTOCOLS: ArmoryProtocol[] = [
 // without the syndrome, so clients see the result they are building.
 // `totalWeeks` is the arc length when the founder has set it; `focus` lights up the body map.
 export type BodyZone = 'neck' | 'shoulders' | 'upperBack' | 'core' | 'hips' | 'knees';
-// `companion`: a load-day card used alongside the client's main arc (not a new programme). It shows
+// `companion`: a one-off card (e.g. re-entry after 14+ days away) used alongside the client's main arc (not a new programme). It shows
 // as its own session in the portal and never changes the client's programme path.
 export type ClientArc = { name: string; promise: string; weeks: Record<number, string>; totalWeeks?: number; focus: BodyZone[]; companion?: boolean };
 
@@ -212,13 +212,17 @@ export const CLIENT_ARCS: Record<string, ClientArc> = {
     focus: ['neck', 'shoulders', 'upperBack'],
   },
   'KIN-P020': {
-    name: 'Load day',
-    promise: 'Strength and stamina work alongside your main programme.',
-    weeks: {
-      1: 'Strength and stamina, shoulders kept safe',
-      2: 'Recovery day: unwind and realign after hard training',
-    },
+    name: 'Welcome-back session',
+    promise: 'A one-off session to ease you back in after time away.',
+    weeks: { 1: 'Strength and stamina, shoulders kept safe' },
     focus: ['core', 'hips'],
+    companion: true,
+  },
+  'KIN-P024': {
+    name: 'Welcome-back session',
+    promise: 'A one-off session to ease you back in after time away.',
+    weeks: { 1: 'Unwind and realign' },
+    focus: ['hips', 'upperBack'],
     companion: true,
   },
   'KIN-P019': {

@@ -771,6 +771,12 @@
     "source": "O_IP_ARMORY_DATABASE sheet (CSV export imported 2026-10-10)"
   },
   {
+    "id": "P-050",
+    "name": "UNWIND (movement protocol)",
+    "classification": "CLIENT_OS",
+    "desc": "UNWIND movement protocol. ID picked 17 Dec 2026 at the founder's request (P-013 was taken). Full description to be filed by the founder."
+  },
+  {
     "id": "SYS-P049",
     "name": "The Decoupled Architecture (UI/DB Bridge)",
     "meta_type": "[L1-P]",

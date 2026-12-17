@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Movement OS | KIN-P020 W2 (Re-Entry: Decompression & Realignment)</title>
+    <title>Movement OS | KIN-P024 W1 (Re-Entry: Decompression & Realignment)</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;800&family=Playfair+Display:ital,wght@0,600;1,400&family=JetBrains+Mono:wght@400;500;700&display=swap');
@@ -75,7 +75,7 @@
                 <p class="text-[10px] font-mono tracking-widest text-[#00e5ff] font-bold uppercase">Protocol // SYS-D022 V2.3</p>
                 <span class="text-[10px] font-mono px-2 py-0.5 border border-[#00e5ff] bg-[#001a1f] text-[#00e5ff]">STUDIO FLOW</span>
             </div>
-            <h1 class="text-2xl text-white">KIN-P020_W2</h1>
+            <h1 class="text-2xl text-white">KIN-P024_W1</h1>
             <p class="text-xs text-gray-400 mt-1">Re-Entry: Decompression & Unilateral Realignment</p>
         </div>
 
@@ -191,7 +191,7 @@
         <div class="mb-8 border border-[#333333] bg-[#0a0a0a] p-6 border-l-4 border-l-[#00e5ff]">
             <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-[#222222]">
                 <div>
-                    <span class="text-[10px] font-mono uppercase tracking-widest text-[#00e5ff] font-bold block mb-1">Commander's Intent // KIN-P020 W2 (Load Re-Entry: Recovery Session)</span>
+                    <span class="text-[10px] font-mono uppercase tracking-widest text-[#00e5ff] font-bold block mb-1">Commander's Intent // KIN-P024 W1 (One-Off Re-Entry: Client Away 14+ Days)</span>
                     <h2 class="text-xl md:text-2xl text-white">Pelvic Placement & Unilateral Alignment → Strap Decompression → Shoulder Girdle & Thoracic Unwind</h2>
                 </div>
                 <div class="flex items-center gap-3 shrink-0">
@@ -206,7 +206,7 @@
                 </div>
             </div>
             <p class="text-xs text-gray-300 mt-4 leading-relaxed">
-                <strong class="text-white font-mono uppercase">Why This Sequence Works:</strong> A 40-minute re-entry session for the day after heavy loading (carries, wall balls). <strong class="text-[#00e5ff]">Phase 1</strong> finds the pelvis, wakes the posterior chain through the heels without calf strain and exposes right/left imbalance under a single-leg press (right side leads). <strong class="text-[#00e5ff]">Phase 2</strong> uses feet in straps on 2 Reds to flush the hips with the lower back unloaded. <strong class="text-[#00e5ff]">Phase 3</strong> decompresses the spine with Short Spine (headrest flat), then unwinds anterior shoulder rounding and opens the side body. <strong class="text-[#00e5ff]">Phase 4</strong> opens the thoracic spine and hip flexors and releases the glutes. Springs stay moderate throughout: control the return, never push heavy.
+                <strong class="text-white font-mono uppercase">Why This Sequence Works:</strong> A one-off, 40-minute re-entry session for a client who has been away 14+ days, especially one coming back from heavy loading elsewhere (carries, wall balls). Not part of an arc: run it once, then return to their programme. <strong class="text-[#00e5ff]">Phase 1</strong> finds the pelvis, wakes the posterior chain through the heels without calf strain and exposes right/left imbalance under a single-leg press (right side leads). <strong class="text-[#00e5ff]">Phase 2</strong> uses feet in straps on 2 Reds to flush the hips with the lower back unloaded. <strong class="text-[#00e5ff]">Phase 3</strong> decompresses the spine with Short Spine (headrest flat), then unwinds anterior shoulder rounding and opens the side body. <strong class="text-[#00e5ff]">Phase 4</strong> opens the thoracic spine and hip flexors and releases the glutes. Springs stay moderate throughout: control the return, never push heavy.
             </p>
         </div>
 
@@ -1020,7 +1020,7 @@
                 deductions.push('• [P3/P4 / SHOULDER ALERT]: Shrugging in pulls or forcing the barrel/lunge. Drop Mid-Back Pulls to 1 Blue (glide only) and keep the lunge small with a posterior tilt.');
             }
             if (g1 === 'pass' && g2 === 'pass' && g3 === 'pass' && !calf && !nerveKnee && !neckClav) {
-                deductions.push('• [ALL GATES PASSED]: Level pelvis under single-leg load, quiet back through straps and Short Spine, clean scapular glide and an open front body. Cleared to return to load (KIN-P020 W1 or the main arc).');
+                deductions.push('• [ALL GATES PASSED]: Level pelvis under single-leg load, quiet back through straps and Short Spine, clean scapular glide and an open front body. Cleared to return to the client\'s main programme next session.');
             }
 
             box.innerHTML = `
@@ -1037,7 +1037,7 @@
 
         function copyAuditReport() {
             const temp = document.createElement('textarea');
-            temp.value = "Movement OS | KIN-P020 W2 Re-Entry Audit Logged.\n" + document.getElementById('auditVerdictBox').innerText + "\nNotes: " + document.getElementById('auditNotes').value;
+            temp.value = "Movement OS | KIN-P024 W1 Re-Entry Audit Logged.\n" + document.getElementById('auditVerdictBox').innerText + "\nNotes: " + document.getElementById('auditNotes').value;
             document.body.appendChild(temp);
             temp.select(); document.execCommand('copy');
             document.body.removeChild(temp);

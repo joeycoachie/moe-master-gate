@@ -153,3 +153,9 @@ Newest at the top within each section.
 - **Play it slow in negotiation (10 Dec):** "be a little bit stupid": ask them to explain, frame requests as if they just occurred to you, don't show how smart you are.
 - **Revenue share for studio partnerships (10 Dec):** "solve their problem first… the proposal of the partnership which we will carry a revenue share instead." Applies to Peak; replaces the 30 Nov build-fee route unless the founder says otherwise.
 - Connection laws the founder saved (wealthy.og): bring something, useful before familiar, study their incentives, never look hungry, speak less, soft ask, protect their reputation, be a bridge.
+
+## 2026-12-17 · Re-entry cards are one-offs, not arcs
+- Founder: "its just a one time re-ent thing when client has been mia for at least 14 days". Re-entry cards (KIN-P020_W1, KIN-P024_W1) have no weeks and belong to no arc: run one session when a client comes back after 14+ days away, then return them to their programme. They don't count toward arc completion.
+
+## 2026-12-17 · UNWIND protocol = P-050
+- Founder asked Claude to pick the ID: P-050 (next free number; P-013 is taken).
