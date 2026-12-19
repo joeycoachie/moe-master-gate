@@ -41,9 +41,16 @@
   },
   {
     "id": "SYS-T050",
-    "name": "The Corporate Audit Protocol",
+    "name": "The Coach Standard & Floor-Ready Audit",
     "classification": "ENTERPRISE_OS [QA CHECKLIST]",
-    "desc": "Rigid evaluation tool for observing instructors — the V.A.E. sequence."
+    "desc": "The standard every coach teaching under M.O.E. learns in two weeks (5 lines: clear before load, run the card, earn progression at the gate, result not anatomy, log everything), the Floor-Ready Audit that signs them off, and weekly V.A.E. review. v2.0 drafted 20 Dec 2026, awaiting founder approval.",
+    "doc_version": "2.0",
+    "components": [
+      "5-line standard",
+      "Two-week learning plan",
+      "Floor-Ready Audit (7 checks)",
+      "Weekly V.A.E. review (Station 08 mentor mode)"
+    ]
   },
   {
     "id": "SYS-T052",

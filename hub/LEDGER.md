@@ -209,3 +209,4 @@ Add a line after every push or deploy, any DNS or domain change, any database mi
 - 2026-12-17 · Founder Command · Two-door rule settled (DECISIONS): owners see Door A only; the Herbalife opportunity opens only when an individual asks, in a separate chat; no income claims
 - 2026-12-18 · RECUP.STN · Founder: Pump/Steve sit-down leads with the recovery station, not coaches/systems (reaffirms 20 Oct 'drinks first, system second'); today's 1pm card rewritten; coaches only if Steve raises them
 - 2026-12-20 · Terminal · Founder Command (/ops/command) now shows DECISIONS (standing rules, then newest first); two-door Door B answers filed with legal edits; ads/SEO campaigns parked
+- 2026-12-20 · Archive · SYS-T050 v2.0 The Coach Standard & Floor-Ready Audit drafted (5-line standard, 2-week plan, 7-check sign-off, weekly V.A.E.), awaiting founder approval; Door B answers confirmed; Kinetic Gate parked until Peak signs or Fri 29 Jan 2027
