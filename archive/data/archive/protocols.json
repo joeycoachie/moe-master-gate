@@ -132,7 +132,8 @@
         "to": "P-009",
         "why": "\"Write the lesson down\" and the weekly review are a Closed-Loop Debrief."
       }
-    ]
+    ],
+    "doc_path": "entry"
   },
   {
     "id": "P-011",
@@ -294,16 +295,18 @@
     "id": "SYS-D022",
     "name": "The “Quiet Good Taste” UI/UX Standard",
     "classification": "ENTERPRISE_OS [INTERNAL]",
-    "desc": "Visual hygiene doctrine — clinical, high-contrast aesthetic for all custom-coded digital assets. V2.0 (Oct 2026) adds the Master Battle Card Doctrine for clinical arcs; V2.1 (11 Oct 2026) adds the data contract, the apparatus registry and client-agnostic arcs. V2.2 (19 Oct 2026) adds the Triage Doctrine (80/20) and the override library: several named overrides per card.",
-    "doc_version": "2.2",
+    "desc": "Visual hygiene doctrine — clinical, high-contrast aesthetic for all custom-coded digital assets. V2.0 (Oct 2026) adds the Master Battle Card Doctrine for clinical arcs; V2.1 (11 Oct 2026) adds the data contract, the apparatus registry and client-agnostic arcs. V2.2 (19 Oct 2026) adds the Triage Doctrine (80/20) and the override library: several named overrides per card. V2.3 (12 Nov 2026, locked) puts the full override library on every card and requires floor clarity (\"Picture it\") on every option.",
+    "doc_version": "2.3",
     "components": [
       "V2.0 Master Battle Card Doctrine: armory/doctrine/SYS-D022_V2.md",
       "V2.1 Data contract (PROTOCOL_DB structure the Client Log bar reads)",
       "V2.1 Apparatus registry: armory/apparatus-registry.json",
       "V2.1 Client-agnostic arcs: overrides as toggles, people mapped in the client profile",
-      "V2.2 Triage Doctrine (80/20) and override library: armory/doctrine/SYS-D022_V2.2.md"
+      "V2.2 Triage Doctrine (80/20) and override library: armory/doctrine/SYS-D022_V2.2.md",
+      "V2.3 Override library on every card + floor clarity: armory/doctrine/SYS-D022_V2.3.md"
     ],
-    "source": "armory/doctrine/SYS-D022_V2.md + SYS-D022_V2.1.md + SYS-D022_V2.2.md"
+    "source": "armory/doctrine/SYS-D022_V2.md + SYS-D022_V2.1.md + SYS-D022_V2.2.md",
+    "doc_path": "armory/doctrine/SYS-D022_V2.3.md"
   },
   {
     "id": "SYS-D023",
@@ -543,7 +546,8 @@
       "Plain Language Dossiers",
       "Brand Bible v2.9"
     ],
-    "source": "mandate.html"
+    "source": "mandate.html",
+    "doc_path": "archive/mandate.html"
   },
   {
     "id": "SYS-P050",
@@ -771,12 +775,6 @@
     "source": "O_IP_ARMORY_DATABASE sheet (CSV export imported 2026-10-10)"
   },
   {
-    "id": "P-065",
-    "name": "UNWIND (movement protocol)",
-    "classification": "CLIENT_OS",
-    "desc": "UNWIND movement protocol. ID picked 20 Dec 2026 at the founder's request (first filed as P-050, which clashed with SYS-P050 Trial Rail: P- and SYS-P share one numbering). Full description to be filed by the founder."
-  },
-  {
     "id": "SYS-P049",
     "name": "The Decoupled Architecture (UI/DB Bridge)",
     "meta_type": "[L1-P]",
@@ -839,6 +837,29 @@
     "classification": "ENTERPRISE_OS",
     "desc": "[INTERNAL] The operational checklist for purchasing studio props. Enforces Zero Friction, Practical Safety, and Multi-Gate Utility to prevent chaotic room transitions.",
     "source": "O_IP_ARMORY_DATABASE sheet (CSV export imported 2026-10-10)"
+  },
+  {
+    "id": "KIN-P025",
+    "name": "The Unwind Protocol",
+    "classification": "KINETIC_OS [PLAYBOOK]",
+    "status": "draft",
+    "doc_version": "0.1",
+    "desc": "The founder's cooldown and recovery class: deep structural release and nervous-system down-shift after heavy training blocks (Hyrox prep, heavy apparatus weeks, dense coaching weeks). Locked: the movement sequence and the cues. Flexible: framing, music, micro-pacing. Taught only by the founder or a coach signed off on SYS-T050 plus a live Unwind calibration (cue restraint and pacing). Positioned as an autonomic reset, never 'just stretching'. Draft until the locked sequence is filed.",
+    "source": "docs/KIN-P025.md",
+    "edges": [
+      {
+        "rel": "requires",
+        "to": "SYS-T050",
+        "why": "Only coaches signed off on the Coach Standard may teach it."
+      }
+    ],
+    "components": [
+      "Target state + contraindications (to file)",
+      "Locked sequence + cue rails (to file)",
+      "Flexible variables: framing, music, micro-pacing",
+      "Gate: SYS-T050 sign-off + live Unwind calibration",
+      "Where it's sold: RECUP.STN recovery offer, hotel/corporate wellness, signature workshops"
+    ]
   },
   {
     "id": "SYS-P057",

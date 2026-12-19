@@ -4,6 +4,14 @@ v1 (sheet): "Rigid evaluation tool for observing instructors — the V.A.E. sequ
 
 **Built from:** SYS-D022 V2.3 (battle cards, override library, Phase 5 gates) · Station 07 postural intake · Station 08 session log + V.A.E. feedback · Client Log / arc rules (DECISIONS 9 Dec, 17 Dec) · SYS-D028 Plain Language · founder rules "result first, never teach" and "law at every touchpoint".
 
+## Version history
+| Version | Date | What changed | Where it lives |
+|---|---|---|---|
+| 1 | before Oct 2026 | One row in the founder's sheet: "Rigid evaluation tool for observing instructors — the V.A.E. sequence." No document was ever written. | `data/import` (sheet import). Its working part, V.A.E. feedback, lives in Station 08 mentor mode and in v2's weekly review. **Not used on its own.** |
+| 2.0 | 20 Dec 2026 | The standard, 2-week plan, Gate Calibration, Floor-Ready Audit, filming kit. Locked by the founder. | this file |
+
+**Why the version matters:** every sign-off is recorded as "signed off on SYS-T050 v2.0". If a later version changes a check, the coaches signed off on the older version are the ones who need a re-audit on that check. Nobody else needs to care about the number.
+
 ---
 
 ## The standard in 5 lines

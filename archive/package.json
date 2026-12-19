@@ -4,13 +4,16 @@
   "private": true,
   "description": "M.O.E. Armory: the Intelligence Archive and the Plain Language Mandate, with data as plain JSON.",
   "type": "module",
-  "engines": { "node": ">=18" },
+  "engines": {
+    "node": ">=18"
+  },
   "scripts": {
     "dev": "npx --yes serve . -l 3000",
     "validate": "node scripts/validate.mjs",
     "gaps": "node scripts/gaps.mjs",
     "gate": "node scripts/gate.mjs",
     "drift": "node scripts/drift.mjs",
-    "brain": "node scripts/brain.mjs"
+    "brain": "node scripts/brain.mjs",
+    "next-id": "node scripts/next-id.mjs"
   }
 }

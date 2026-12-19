@@ -4,6 +4,17 @@
 - **Proven in paid work (Rule B):** KIN-P021 W1, first session (11 Nov 2026). The card had no clavicle, arch or nerve switches, and two stations could not be pictured from the text on the floor, so the coach skipped them.
 - **Replaces:** V2.2's "a card may declare overrides from the library".
 
+
+## Version history
+| Version | Date | What changed | Where it lives |
+|---|---|---|---|
+| 2.0 | 1 Oct 2026 | Master Battle Card Doctrine | `armory/doctrine/SYS-D022_V2.md` |
+| 2.1 | 11 Oct 2026 | Data contract, apparatus registry, client-agnostic arcs | `armory/doctrine/SYS-D022_V2.1.md` |
+| 2.2 | 19 Oct 2026 | Triage Doctrine (80/20) and override library | `armory/doctrine/SYS-D022_V2.2.md` |
+| 2.3 | 12 Nov 2026 | Override library on every card, floor clarity, apparatus breadth | this file |
+
+Each version adds to the one before; all four files together are the doctrine.
+
 ## L1 · The library is on every card
 
 Every card, in every arc, declares these three overrides, plus the `ra` slot and any arc-specific ones:

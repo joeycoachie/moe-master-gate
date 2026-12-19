@@ -4,6 +4,13 @@ Source: O_IP_ARMORY_DATABASE sheet (imported 10 Oct 2026). v2.0 folded in the Ph
 
 Approaching studio, gym and hotel owners, from first message to a signed deal. Runs live in the Outreach Console (/ops/outreach). Ends with the Executive Dossier drop when a lead goes quiet.
 
+## Version history
+| Version | Date | What changed | Where it lives |
+|---|---|---|---|
+| 1 | before Oct 2026 | Row in the founder's sheet | `data/import` |
+| 2.0 | 26 Oct 2026 | Phase Action Protocol folded in as the 5-step checklist (gate G-25) | `inbox/phase-action-protocol.html` (original) |
+| 2.1 | 17 Nov 2026 | Mom Test folded in as the Listen script (gate G-28) | this file; original `inbox/mom-test-pilot-validation.md` |
+
 ---
 
 ## The five steps

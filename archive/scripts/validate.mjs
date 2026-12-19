@@ -1,5 +1,6 @@
 // npm run validate
 // Keeps the Armory from turning into a dumpster. Exits 1 on any error so it can gate commits and deploys.
+import fs from 'fs';
 import { loadArchive, loadLexicon, readJSON } from './lib.mjs';
 
 const errors = [];
@@ -45,6 +46,40 @@ for (const e of entries) {
     if (!e.status) err(e.id, 'marked classified but has no status');
     if (!e.layer) err(e.id, 'marked classified but has no layer');
   }
+}
+
+// SYS-D020 numbering gates (added 20 Dec 2026 after UNWIND was filed as P-050, then P-065, before KIN-P025).
+// 1. Unprefixed D/P/T IDs are the frozen legacy set from the founder's sheet. A new one is an error: use SYS-/KIN-/MET-
+//    and `npm run next-id -- <PREFIX>`.
+const LEGACY_MAX = { D: 19, P: 49, T: 44 };
+for (const e of entries) {
+  const lm = (e.id || '').match(/^([DPT])-(\d{3})/);
+  if (lm && +lm[2] > LEGACY_MAX[lm[1]]) err(e.id, `new unprefixed ${lm[1]}- ID. Legacy ${lm[1]}- IDs stop at ${lm[1]}-${String(LEGACY_MAX[lm[1]]).padStart(3, '0')}; use SYS-/KIN-/MET- (SYS-D020) and npm run next-id`);
+}
+// 2. An Archive KIN-P number may only be reused by an Armory card if the entry says it is that arc (armory_arc: true).
+{
+  const armoryTs = fs.existsSync('../lib/armory.ts') ? fs.readFileSync('../lib/armory.ts', 'utf8') : '';
+  const armoryNums = new Set([...armoryTs.matchAll(/id: 'KIN-P(\d{3})_W\d+'/g)].map((x) => x[1]));
+  for (const e of entries) {
+    const km = (e.id || '').match(/^KIN-P(\d{3})$/);
+    if (km && armoryNums.has(km[1]) && !e.armory_arc) err(e.id, `the Armory already uses KIN-P${km[1]} for a card; pick npm run next-id -- KIN-P, or set armory_arc: true if this entry IS that arc`);
+  }
+}
+// 3. Versions mean something: doc_version needs its document, the document's title line must carry that version,
+//    and from v2 on the document keeps a Version history (what changed, where the old one lives).
+for (const e of entries) {
+  if (!e.doc_version || e.doc_path === 'entry') continue; // 'entry': the entry's own components are the document
+  const f = e.doc_path ? `../${e.doc_path}` : `docs/${e.id}.md`;
+  if (!fs.existsSync(f)) { err(e.id, `doc_version ${e.doc_version} but no ${f.replace(/^\.\.\//, '')}`); continue; }
+  const doc = fs.readFileSync(f, 'utf8');
+  const plain = doc.replace(/<[^>]+>/g, '').toLowerCase();
+  if (!plain.includes('v' + e.doc_version) && !plain.includes('version ' + e.doc_version)) err(e.id, `${f.replace(/^\.\.\//, '')} never states v${e.doc_version}`);
+  if (parseFloat(e.doc_version) >= 2 && !/^## Version history/m.test(doc)) warn(e.id, `${f} is v${e.doc_version} but has no "## Version history"`);
+}
+// 4. Every full-text document belongs to a filed entry.
+for (const f of fs.readdirSync('docs').filter((x) => x.endsWith('.md'))) {
+  const id = f.replace(/\.md$/, '').replace(/_v[\d.]+$/, '');
+  if (!byId.has(id)) err(`docs/${f}`, `${id} is not filed in the Archive`);
 }
 
 // Diagnostics map (data/compartments.json, gate G-29): every ID must be filed, one lead per box, nothing both lead and folded.

@@ -157,8 +157,8 @@ Newest at the top within each section.
 ## 2026-12-17 · Re-entry cards are one-offs, not arcs
 - Founder: "its just a one time re-ent thing when client has been mia for at least 14 days". Re-entry cards (KIN-P020_W1, KIN-P024_W1) have no weeks and belong to no arc: run one session when a client comes back after 14+ days away, then return them to their programme. They don't count toward arc completion.
 
-## 2026-12-17 · UNWIND protocol = P-065 (corrected 20 Dec)
-- Founder asked Claude to pick the ID. First filed as P-050, but SYS-P050 (Trial Rail) already uses 050: P- and SYS-P share one numbering. Moved 20 Dec to P-065, the first number free in both (064 is referenced in the Forge Log).
+## 2026-12-17 · UNWIND = KIN-P025 The Unwind Protocol (corrected 20 Dec)
+- Founder asked Claude to pick the ID; founder, 20 Dec: "UNWIND is the cooldown recovery protocol, file it". Claude first filed P-050, then P-065: both wrong under SYS-D020 (new IDs carry a domain prefix; a movement protocol is KIN-). KIN-P025 is the next free number in the KIN-P sequence (Archive + Armory, highest was KIN-P024). Filed as a draft until the founder adds the locked sequence and contraindications. `npm run next-id` now picks numbers; `npm run validate` rejects new unprefixed IDs.
 
 ## 2026-12-17 · Two-door rule (founder: "yes to the two-door rule")
 - **Door A (everyone, incl. studio owners in a deal):** drinks, systems, training. The Herbalife business opportunity is never raised, pitched or put in a proposal, contract or deck.
