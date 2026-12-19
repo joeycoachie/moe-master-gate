@@ -208,3 +208,4 @@ Add a line after every push or deploy, any DNS or domain change, any database mi
 - 2026-12-17 · M.O.E. Terminal · Re-entry cards are one-offs (client away 14+ days), not arcs: KIN-P020_W2 renamed KIN-P024_W1; both sit under 'Re-Entry (one-off)'; UNWIND protocol = P-050 (DECISIONS) · 24b28d3
 - 2026-12-17 · Founder Command · Two-door rule settled (DECISIONS): owners see Door A only; the Herbalife opportunity opens only when an individual asks, in a separate chat; no income claims
 - 2026-12-18 · RECUP.STN · Founder: Pump/Steve sit-down leads with the recovery station, not coaches/systems (reaffirms 20 Oct 'drinks first, system second'); today's 1pm card rewritten; coaches only if Steve raises them
+- 2026-12-20 · Terminal · Founder Command (/ops/command) now shows DECISIONS (standing rules, then newest first); two-door Door B answers filed with legal edits; ads/SEO campaigns parked

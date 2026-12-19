@@ -20,14 +20,20 @@ export default async function OpsCommandPage() {
     redirect('/ops/architect?next=/ops/command');
   }
 
-  const [roadmap, ledger, links, playbook, recupPricing, intake] = await Promise.all([
+  const [roadmap, ledger, links, playbook, recupPricing, intake, decisionsRaw] = await Promise.all([
     readFile(path.join(HUB, 'ROADMAP.md'), 'utf8'),
     readFile(path.join(HUB, 'LEDGER.md'), 'utf8'),
     readFile(path.join(HUB, 'LINKS.md'), 'utf8'),
     readFile(path.join(HUB, 'HVO_PLAYBOOK.md'), 'utf8'),
     readFile(path.join(HUB, 'RECUP_PRICING.md'), 'utf8'),
     readFile(path.join(HUB, 'INTAKE.md'), 'utf8'),
+    readFile(path.join(HUB, 'DECISIONS.md'), 'utf8'),
   ]);
+
+  // DECISIONS.md: standing sections first (as written), then dated decisions newest first.
+  const decisionParts = decisionsRaw.split(/\n(?=## )/);
+  const dated = decisionParts.filter((d) => /^## \d{4}-/.test(d));
+  const decisions = [...decisionParts.filter((d) => !/^## \d{4}-/.test(d)), ...dated.reverse()].join('\n\n');
 
   // Ledger lines look like "- 2026-10-09 · Product · what changed · ref". Newest first.
   const entries = ledger
@@ -52,6 +58,7 @@ export default async function OpsCommandPage() {
             <a href="#links" className="border border-[#333] px-3 py-2 text-[#888] hover:text-white">LINKS</a>
             <a href="#recup" className="border border-[#E07A55]/60 px-3 py-2 text-[#E07A55] hover:text-white">RECUP PRICING</a>
             <a href="#playbook" className="border border-[#333] px-3 py-2 text-[#888] hover:text-white">HVO PLAYBOOK</a>
+            <a href="#decisions" className="border border-[#22c55e]/60 px-3 py-2 text-[#22c55e] hover:text-white">DECISIONS</a>
             <a href="#roadmap" className="border border-[#333] px-3 py-2 text-[#888] hover:text-white">ROADMAP</a>
             <a href="#ledger" className="border border-[#333] px-3 py-2 text-[#888] hover:text-white">LEDGER</a>
             <a href="/terminal" className="border border-[#333] px-3 py-2 text-[#888] hover:text-white">TERMINAL</a>
@@ -84,6 +91,8 @@ export default async function OpsCommandPage() {
         <section id="recup" className="font-sans mb-14" dangerouslySetInnerHTML={{ __html: markdownToHtml(recupPricing) }} />
 
         <section id="playbook" className="font-sans mb-14" dangerouslySetInnerHTML={{ __html: markdownToHtml(playbook) }} />
+
+        <section id="decisions" className="font-sans mb-14" dangerouslySetInnerHTML={{ __html: markdownToHtml(decisions) }} />
 
         <section id="roadmap" className="font-sans" dangerouslySetInnerHTML={{ __html: markdownToHtml(roadmap) }} />
 

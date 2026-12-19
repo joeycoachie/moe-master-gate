@@ -165,3 +165,9 @@ Newest at the top within each section.
 - **Door B (the opportunity):** opened only when a person asks for it themselves, as an individual, in a separate conversation (never inside a studio deal meeting).
 - Signals that they're asking: how do I get the products at your price; how do you earn from this / is this your full-time; can I do what you do; can I sell these to my own clients or members; is there a discount for buying more. Answer the question in one line, then offer a separate chat. (Claude's working list; founder may amend.)
 - Law: no income or earnings claims, ever (Direct Sales and Anti-Pyramid Scheme Act 1993 + Herbalife's own rules); results stay personal and unpromised.
+- **Door B answers (founder's words, 20 Dec; Claude's legal edits marked ⚖️, founder to confirm):**
+  1. Where do you get the products? "I get them from the US and Italy, and I buy at a distributor discount." ⚖️ Say your own discount only; a newcomer starts lower.
+  2. Is this your full-time job? "No. It's the product I use with my clients because I see it work for them." ⚖️ Never "guarantees results".
+  3. How do you earn from it? "There are a few ways it pays: retail and building a team. I'll show you exactly how, and the company's published average earnings, so you decide with real numbers." ⚖️ Never a figure, never "5 incomes" as a promise.
+  4. Can I do what you do? "Yes. It takes real work; I'll show you what my week looks like."
+  5. Is it cheaper if I buy more? "Yes, the discount grows with volume."
