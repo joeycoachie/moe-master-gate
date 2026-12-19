@@ -1,4 +1,4 @@
-# M.O.E. Brain Pack · 2026-12-10 · 01ce125
+# M.O.E. Brain Pack · 2026-12-20 · 7672b09
 
 You are working for The M.O.E. Group (founder: Joey, "the Architect"). This pack is the single
 source of truth. It is generated from the Intelligence Archive and the Founder Command hub.
@@ -13,7 +13,7 @@ Rules for you:
    (SYS-D028): no jargon, sentences of 20 words or fewer, no "!" or ";", numbers need a source.
    Internal names (Wolf, Shepherd, Crucible, S-Rank) stay internal.
 4. Health: no claims that a product or programme treats, heals or cures anything.
-5. Full documents exist for: D-007, D-016_v1.2, P-016, P-017, P-018, P-027, SYS-P058, T-008, T-032, T-044. Ask the founder to paste one if you need it.
+5. Full documents exist for: D-007, D-016_v1.2, KIN-P025, P-016, P-017, P-018, P-027, SYS-P058, SYS-T050, T-008, T-032, T-044. Ask the founder to paste one if you need it.
 
 ---
 
@@ -355,6 +355,31 @@ Newest at the top within each section.
 - **Revenue share for studio partnerships (10 Dec):** "solve their problem first… the proposal of the partnership which we will carry a revenue share instead." Applies to Peak; replaces the 30 Nov build-fee route unless the founder says otherwise.
 - Connection laws the founder saved (wealthy.og): bring something, useful before familiar, study their incentives, never look hungry, speak less, soft ask, protect their reputation, be a bridge.
 
+## 2026-12-17 · Re-entry cards are one-offs, not arcs
+- Founder: "its just a one time re-ent thing when client has been mia for at least 14 days". Re-entry cards (KIN-P020_W1, KIN-P024_W1) have no weeks and belong to no arc: run one session when a client comes back after 14+ days away, then return them to their programme. They don't count toward arc completion.
+
+## 2026-12-17 · UNWIND = KIN-P025 The Unwind Protocol (corrected 20 Dec)
+- Founder asked Claude to pick the ID; founder, 20 Dec: "UNWIND is the cooldown recovery protocol, file it". Claude first filed P-050, then P-065: both wrong under SYS-D020 (new IDs carry a domain prefix; a movement protocol is KIN-). KIN-P025 is the next free number in the KIN-P sequence (Archive + Armory, highest was KIN-P024). Filed as a draft until the founder adds the locked sequence and contraindications. `npm run next-id` now picks numbers; `npm run validate` rejects new unprefixed IDs.
+
+## 2026-12-17 · Two-door rule (founder: "yes to the two-door rule")
+- **Door A (everyone, incl. studio owners in a deal):** drinks, systems, training. The Herbalife business opportunity is never raised, pitched or put in a proposal, contract or deck.
+- **Door B (the opportunity):** opened only when a person asks for it themselves, as an individual, in a separate conversation (never inside a studio deal meeting).
+- Signals that they're asking: how do I get the products at your price; how do you earn from this / is this your full-time; can I do what you do; can I sell these to my own clients or members; is there a discount for buying more. Answer the question in one line, then offer a separate chat. (Claude's working list; founder may amend.)
+- Law: no income or earnings claims, ever (Direct Sales and Anti-Pyramid Scheme Act 1993 + Herbalife's own rules); results stay personal and unpromised.
+- **Door B answers (founder's words with Claude's legal edits ⚖️; founder confirmed 20 Dec: "use your edited door B answers"):**
+  1. Where do you get the products? "I get them from the US and Italy, and I buy at a distributor discount." ⚖️ Say your own discount only; a newcomer starts lower.
+  2. Is this your full-time job? "No. It's the product I use with my clients because I see it work for them." ⚖️ Never "guarantees results".
+  3. How do you earn from it? "There are a few ways it pays: retail and building a team. I'll show you exactly how, and the company's published average earnings, so you decide with real numbers." ⚖️ Never a figure, never "5 incomes" as a promise.
+  4. Can I do what you do? "Yes. It takes real work; I'll show you what my week looks like."
+  5. Is it cheaper if I buy more? "Yes, the discount grows with volume."
+
+## 2026-12-20 · SYS-T050 Coach Standard locked
+- Founder: "approved, SYS-T050 coach standard is locked". Every coach teaching under M.O.E. learns the 5-line standard in two weeks, passes the Gate Calibration test on filmed clips (8 of 9 calls match the founder's, zero false passes) and the 7-check Floor-Ready Audit, then gets a weekly V.A.E. note. Full text: archive/docs/SYS-T050.md.
+
+## 2026-12-20 · Connections check, every reply (founder)
+- Founder: "its flawed system were i have to mention about this kinetic guild first". When anything ships, is decided or unblocks, Claude checks PARKED ("Comes back when") and ROADMAP, and names every item it feeds or unblocks under **Connections**, with the exact trigger and next action, without being asked.
+- Founder: replies cover why, what, how, when, where (and who, and what it costs) for every item.
+
 
 ---
 
@@ -498,6 +523,7 @@ The founder copies these from the Archive (Use a template). Status "proposed" wa
 - **Crucible Debrief (T-032): raw notes after a call, visit or session → the debrief** (T-032, ready): After any important call, visit or session (it went well or badly). Paste your raw notes, get a Crucible Debrief, bring it to the Sunday Cognitive Close.
 - **Envoy sequence: first message to a respectful exit** (P-016, ready): Before you contact anyone high-value (a studio owner, a hotel manager, a partner). Fill it in, then send one step at a time.
 - **Crucible as Curriculum (D-007): Extraction → Forge → Disseminate, a crucible into content (Pulse + Pillar)** (D-007, ready): After a hard week: turn the lesson into one short post and one longer piece.
+- **Floor-Ready Audit sheet · sign off one coach (SYS-T050 v2.0)** (SYS-T050, ready): Fill in while you watch a coach run one full session at the end of their two weeks. One sheet per coach per audit. Pass every line to sign them off.
 - **The Fresh Start Checklist (T-033): make your public profile match what you sell** (T-033, ready): Before a big meeting, a pivot, or whenever prospects judge you from your profile before talking to you ("MLM a?", "very AI generated", "doesn't align"). Run section 2 first; it's the one prospects see.
 - **Confidential Friction Report (for a boss)** (P-036, ready): You have collected anonymous answers from a team and need to hand the owner a clear report.
 - **Partner Dossier · one document a gatekeeper can forward upward** (MET-T042, ready): Any local business (gym, studio, spa, hotel, clinic, office) has said "send us something", and someone other than your contact signs off. They want to recommend your offer to their people with confidence.
@@ -512,7 +538,7 @@ The founder copies these from the Archive (Use a template). Status "proposed" wa
 
 ---
 
-## 6. The Archive index (194 entries)
+## 6. The Archive index (195 entries)
 
 ### Signals (25)
 
@@ -542,7 +568,7 @@ The founder copies these from the Archive (Use a template). Status "proposed" wa
 - **S-024** OD-2025-001: OD-2025-001: "The Kinetic Shift." Mandate to fracture "Time-for-Money" by productizing IP into a dual-channel ecosystem (Digital Blueprint + Physical Lab).
 - **S-025** OD-2025-002: OD-2025-002: "The Bio-Architecture Pivot." Mandate to transition from "Pilates Instructor" to "Human Performance Architect" via B2B/HVO targets (Stephanie).
 
-### Protocols (92)
+### Protocols (93)
 
 - **D-001** Founder as Funnel: The enterprise's grand strategy. The Founder's authentic journey is the primary asset for building trust.
 - **D-002** Base Camp Protocol: Focus all resources on a single, foundational objective before expanding.
@@ -630,6 +656,7 @@ The founder copies these from the Archive (Use a template). Status "proposed" wa
 - **SYS-P055** The 90-Day Ascent: [PLAYBOOK] Franchise transition shell for taking a business from Reactive Chaos to Systemic Autonomy. Deploys "The Shield" scripts to deflect scope creep and p…
 - **SYS-P056** The Negotiation Shield: [PLAYBOOK] Psychological architecture for transitioning from a "Technician" (hourly rate) to an "Architect" (Expected Value/Equity). Weaponizes Law 9 (Demonstr…
 - **KIN-P015** Hardware Procurement (The 3 Filters): [INTERNAL] The operational checklist for purchasing studio props. Enforces Zero Friction, Practical Safety, and Multi-Gate Utility to prevent chaotic room tran…
+- **KIN-P025** The Unwind Protocol [draft] (full text): The founder's cooldown and recovery class: deep structural release and nervous-system down-shift after heavy training blocks (Hyrox prep, heavy apparatus weeks…
 - **SYS-P057** The Career Pivot DMO (Dual-Channel): [PLAYBOOK] Fuses both the Aggressive Outbound (Reddit DMs) and Automated Inbound (RM 100 Meta Ads + Notion Blueprint) into a single pipeline for recruiting lai…
 - **SYS-P058** The Studio Infiltration Protocol (full text): [PLAYBOOK] Approaching studio, gym and hotel owners, from first message to a signed deal. v2.0 (2026-10-26, gate G-25) folds in the Phase Action Protocol as it…
 - **SYS-P059** The LTV Ascension Schedule: [PLAYBOOK] Architecting studio timetables as a conversion funnel. Employs Proximity and Gated Exclusivity to systematically move clients from Control (L1) to F…
@@ -644,7 +671,7 @@ The founder copies these from the Archive (Use a template). Status "proposed" wa
 - **SYS-T041** JOEYCOACHIE Software Dossier: B2B dossier on Enterprise Systems Architecture and automated OS builds.
 - **SYS-T045** The v0 / AI Project Ledger: Maps v0.dev accounts to live web apps to bypass credit limits without losing context.
 - **SYS-T046** The Tactical Playbook Template: Scalable psychological blueprint applicable to any local business.
-- **SYS-T050** The Corporate Audit Protocol: Rigid evaluation tool for observing instructors — the V.A.E. sequence.
+- **SYS-T050** The Coach Standard & Floor-Ready Audit [live] (full text): The standard every coach teaching under M.O.E. learns in two weeks (5 lines: clear before load, run the card, earn progression at the gate, result not anatomy,…
 - **SYS-T052** The Classification Filter v4.0: 4-question diagnostic filter required for all new IP, enforcing the Triad Taxonomy.
 - **SYS-T057** Artifact A: Master Ecosystem QR: QR bridging the physical B2B Architect Card to the digital M.O.E. Hub.
 - **SYS-T058** Movement OS UI Blueprint: “Quiet Good Taste” visual standard for Kinetic UI — dark mode, zero-emoji, 1px borders.

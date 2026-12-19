@@ -70,6 +70,16 @@
     "body": "1 · EXTRACT: run the Crucible Investigator on what happened. Keep its public lesson.\n\n2 · FORGE: the named fix (from the Investigator's Step 4) becomes the long piece.\n\n3 · SHARE (plain words, SYS-D028, no names)\n- Short post or Reel: the moment it went wrong, told honestly. End with a question.\n- Long piece (newsletter): the fix, step by step, and how you would use it.\n\nCHECK BEFORE POSTING\n[ ] Would the person involved recognise themselves? If yes, change details.\n[ ] Every number has a source.\n[ ] It sounds like me talking, not a manual."
   },
   {
+    "key": "floor-ready-audit",
+    "id": "SYS-T050",
+    "title": "Floor-Ready Audit sheet · sign off one coach (SYS-T050 v2.0)",
+    "use_when": "Fill in while you watch a coach run one full session at the end of their two weeks. One sheet per coach per audit. Pass every line to sign them off.",
+    "status": "ready",
+    "source": "SYS-T050 v2.0 (locked 20 Dec 2026)",
+    "replaces": "judging a coach by eye",
+    "body": "COACH: ____________   DATE: ____________   OBSERVER: ____________\nCARD RUN: ____________   CLIENT (initials only): ____\nGATE CALIBRATION RESULT (from the clip test): ___ / 9 matched · false passes: ___   (pass = 8+ and 0)\n\n| # | Check | Pass / Fail | What you saw (one line) |\n|---|---|---|---|\n| 1 | Cleared before load: form on file, overrides match it | | |\n| 2 | Card run as written: 4 phases x 3 stations, tempo held, swaps only at the apparatus | | |\n| 3 | Safety gate respected: stopped or regressed at the first sign | | |\n| 4 | Gates graded honestly: matched the observer on all 3 | | |\n| 5 | Cue quality: one-line cues; hands-on after 2 failed verbal cues | | |\n| 6 | Room command: no dead time, client never waits | | |\n| 7 | Logged the same day | | |\n\nRESULT: SIGNED OFF on SYS-T050 v2.0  /  NOT YET: repeat day block ____, re-audit on ____\nFIRST WEEKLY V.A.E. NOTE DUE: ____________"
+  },
+  {
     "key": "fresh-start",
     "id": "T-033",
     "title": "The Fresh Start Checklist (T-033): make your public profile match what you sell",
