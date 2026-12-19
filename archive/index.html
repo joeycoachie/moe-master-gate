@@ -87,7 +87,7 @@
   .star.on { color: #ffb454; }
   .classtag ~ .star { margin-left: 4px; }
   .stat { font-family: "JetBrains Mono", monospace; font-size: 9.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; padding: 2px 7px; border-radius: 3px; border: 1px solid currentColor; }
-  .stat.live { color: var(--ok); } .stat.draft { color: var(--warn); } .stat.frozen, .stat.retired { color: var(--ink-dim); }
+  .stat.live, .stat.locked { color: var(--ok); } .stat.draft { color: var(--warn); } .stat.frozen, .stat.retired { color: var(--ink-dim); }
   .desc { font-size: 12.5px; color: var(--ink-dim); line-height: 1.55; }
   .node { font-family: "JetBrains Mono", monospace; font-size: 10px; color: var(--ink-dim); }
   .ssot { font-family: "JetBrains Mono", monospace; font-size: 10.5px; color: var(--accent); text-decoration: none; width: fit-content; }
@@ -243,7 +243,7 @@
     var parts = [r.id, r.name, r.desc, r.classification, r.node];
     (r.answers || []).forEach(function (a) { parts.push(a); });
     (r.concepts || []).forEach(function (c) { parts.push(c.replace(/-/g, " ")); });
-    (r.components || []).forEach(function (c) { parts.push(c.name, c.answers || ""); });
+    (r.components || []).forEach(function (c) { if (typeof c === "string") parts.push(c); else parts.push(c.name, c.answers || ""); });
     return parts.join(" ").toLowerCase();
   }
 
@@ -251,8 +251,20 @@
     var q = state.q.trim().toLowerCase();
     var all = COLLS.reduce(function (a, c) { return a.concat(merged(c)); }, []);
     var base = state.tab === "starred" ? all.filter(function (r) { return STARS[r.id]; }) : q ? all : merged(state.tab);
-    var exact = base.filter(function (r) { return r.id.toLowerCase() === q; });
+    // IDs match however they're typed: "T050", "t-050", "SYS-T050" and "sys t050" all find SYS-T050.
+    var qid = q.replace(/[^a-z0-9]/g, "");
+    var norm = function (id) { return id.toLowerCase().replace(/[^a-z0-9]/g, ""); };
+    var exact = base.filter(function (r) { var n = norm(r.id); return n === qid || n === "sys" + qid; });
     if (exact.length) return exact;
+    if (exact.length === 0 && /^([a-z]{0,4})(\d{1,2})$/.test(qid)) { // "T50" means T050
+      var m = qid.match(/^([a-z]{0,4})(\d{1,2})$/); var padded = m[1] + ("000" + m[2]).slice(-3);
+      exact = base.filter(function (r) { var n = norm(r.id); return n === padded || n === "sys" + padded; });
+      if (exact.length) return exact;
+    }
+    if (/^[a-z]{0,4}\d{2,4}$/.test(qid)) {
+      var byId = base.filter(function (r) { return norm(r.id).slice(-qid.length) === qid && /\d/.test(qid); });
+      if (byId.length) return byId;
+    }
     var STOP = { what: 1, how: 1, the: 1, can: 1, are: 1, which: 1, who: 1, why: 1, does: 1, should: 1, our: 1, for: 1, and: 1, you: 1, this: 1, that: 1, with: 1, want: 1, need: 1 };
     var words = q.replace(/[?.,!]/g, " ").split(/\s+/).filter(function (w) { return (w.length > 2 || /\d/.test(w)) && !STOP[w]; });
     return base.filter(function (r) {
@@ -393,6 +405,7 @@
         '<div class="entry-head">' +
           '<span class="idtag" style="background:' + DOMAIN_COLOR[dom] + '">' + esc(r.id) + '</span>' +
           '<span class="name">' + esc(r.name) + '</span>' +
+          (r.doc_version ? '<span class="classtag">v' + esc(r.doc_version) + '</span>' : '') +
           (r.status ? '<span class="stat ' + esc(r.status) + '">' + esc(r.status) + '</span>' : '') +
           (r.classification || r.layer ? '<span class="classtag">' + esc([r.classification, r.layer].filter(Boolean).join(" · ")) + '</span>' : '') +
           '<button type="button" class="star' + (STARS[r.id] ? ' on' : '') + '" data-star="' + esc(r.id) + '" aria-label="' + (STARS[r.id] ? 'Unstar ' : 'Star ') + esc(r.id) + '">' + (STARS[r.id] ? '\u2605' : '\u2606') + '</button>' +

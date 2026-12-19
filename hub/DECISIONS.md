@@ -157,8 +157,8 @@ Newest at the top within each section.
 ## 2026-12-17 · Re-entry cards are one-offs, not arcs
 - Founder: "its just a one time re-ent thing when client has been mia for at least 14 days". Re-entry cards (KIN-P020_W1, KIN-P024_W1) have no weeks and belong to no arc: run one session when a client comes back after 14+ days away, then return them to their programme. They don't count toward arc completion.
 
-## 2026-12-17 · UNWIND protocol = P-050
-- Founder asked Claude to pick the ID: P-050 (next free number; P-013 is taken).
+## 2026-12-17 · UNWIND protocol = P-065 (corrected 20 Dec)
+- Founder asked Claude to pick the ID. First filed as P-050, but SYS-P050 (Trial Rail) already uses 050: P- and SYS-P share one numbering. Moved 20 Dec to P-065, the first number free in both (064 is referenced in the Forge Log).
 
 ## 2026-12-17 · Two-door rule (founder: "yes to the two-door rule")
 - **Door A (everyone, incl. studio owners in a deal):** drinks, systems, training. The Herbalife business opportunity is never raised, pitched or put in a proposal, contract or deck.
@@ -171,3 +171,10 @@ Newest at the top within each section.
   3. How do you earn from it? "There are a few ways it pays: retail and building a team. I'll show you exactly how, and the company's published average earnings, so you decide with real numbers." ⚖️ Never a figure, never "5 incomes" as a promise.
   4. Can I do what you do? "Yes. It takes real work; I'll show you what my week looks like."
   5. Is it cheaper if I buy more? "Yes, the discount grows with volume."
+
+## 2026-12-20 · SYS-T050 Coach Standard locked
+- Founder: "approved, SYS-T050 coach standard is locked". Every coach teaching under M.O.E. learns the 5-line standard in two weeks, passes the Gate Calibration test on filmed clips (8 of 9 calls match the founder's, zero false passes) and the 7-check Floor-Ready Audit, then gets a weekly V.A.E. note. Full text: archive/docs/SYS-T050.md.
+
+## 2026-12-20 · Connections check, every reply (founder)
+- Founder: "its flawed system were i have to mention about this kinetic guild first". When anything ships, is decided or unblocks, Claude checks PARKED ("Comes back when") and ROADMAP, and names every item it feeds or unblocks under **Connections**, with the exact trigger and next action, without being asked.
+- Founder: replies cover why, what, how, when, where (and who, and what it costs) for every item.

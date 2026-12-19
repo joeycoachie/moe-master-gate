@@ -20,4 +20,15 @@ Calendar connector was down in the session that planned these. Read each event b
 3. NEW · Mon 5 Jan 2027, 10:00–10:10 "💪 Pump: no word from Steve? One nudge to Alex, then park"
    "Hi Alex, happy new year! Is there a good time this week or next for Steve? I can come to any Pump." No reply → park Pump to February.
 
+5. NEW · Mon 21 Dec 2026, 12:00–12:05 "🎥 Filming consent: send to Mae + Sharifah (SYS-T050 kit)"
+   🎯 END IN MIND: two written "Yes" replies before Mon 5pm.
+   💬 SAY: the consent text in archive/docs/SYS-T050.md (Filming kit), word for word. Adults only: no Pei, no Zi.
+   ➡️ AFTER: no yes → no filming; that's fine.
+
+6. NEW · Mon 21 Dec 2026, 16:50–17:00 "🎥 Set phone: film 1 station block (CAL-001) · Mae duet" (only if Mae said yes)
+   Tripod at hip height, 2–3 m, landscape; say the gate aloud; one block of 2–4 min. After: grade the gate, pass/fail + reason + second, send Claude the line.
+
+7. NEW · Wed 23 Dec 2026, 15:50–16:00 "🎥 Set phone: film CAL-002 + CAL-003 · Sharifah" (only if she said yes)
+   Aim for at least one FAIL moment across the clips (the test needs 3 fails in 9 calls).
+
 4. Then scan 21–27 Dec for other open loops and report what changed.

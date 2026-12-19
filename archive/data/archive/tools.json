@@ -43,14 +43,17 @@
     "id": "SYS-T050",
     "name": "The Coach Standard & Floor-Ready Audit",
     "classification": "ENTERPRISE_OS [QA CHECKLIST]",
-    "desc": "The standard every coach teaching under M.O.E. learns in two weeks (5 lines: clear before load, run the card, earn progression at the gate, result not anatomy, log everything), the Floor-Ready Audit that signs them off, and weekly V.A.E. review. v2.0 drafted 20 Dec 2026, awaiting founder approval.",
+    "desc": "The standard every coach teaching under M.O.E. learns in two weeks (5 lines: clear before load, run the card, earn progression at the gate, result not anatomy, log everything), the Floor-Ready Audit that signs them off, and weekly V.A.E. review. v2.0 LOCKED by the founder 20 Dec 2026. Includes the Gate Calibration test on filmed clips (pass = 8 of 9 calls match and zero false passes) and the filming kit with consent text.",
     "doc_version": "2.0",
     "components": [
       "5-line standard",
       "Two-week learning plan",
       "Floor-Ready Audit (7 checks)",
-      "Weekly V.A.E. review (Station 08 mentor mode)"
-    ]
+      "Weekly V.A.E. review (Station 08 mentor mode)",
+      "Gate Calibration test (filmed clips, 8/9 + zero false passes)",
+      "Filming kit + consent text"
+    ],
+    "status": "live"
   },
   {
     "id": "SYS-T052",

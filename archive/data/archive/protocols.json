@@ -771,10 +771,10 @@
     "source": "O_IP_ARMORY_DATABASE sheet (CSV export imported 2026-10-10)"
   },
   {
-    "id": "P-050",
+    "id": "P-065",
     "name": "UNWIND (movement protocol)",
     "classification": "CLIENT_OS",
-    "desc": "UNWIND movement protocol. ID picked 17 Dec 2026 at the founder's request (P-013 was taken). Full description to be filed by the founder."
+    "desc": "UNWIND movement protocol. ID picked 20 Dec 2026 at the founder's request (first filed as P-050, which clashed with SYS-P050 Trial Rail: P- and SYS-P share one numbering). Full description to be filed by the founder."
   },
   {
     "id": "SYS-P049",

@@ -11,4 +11,5 @@ This product is one of several under The Operator's Playbook. The cross-project 
   Then, in the hub: `git -C ~/moe-master-gate add hub/LEDGER.md && git -C ~/moe-master-gate commit -m "Ledger: <product>" && git -C ~/moe-master-gate push`.
 - **If you change a fact REGISTRY lists** (folder, repo, live link, database, subdomain), update REGISTRY.md in the same commit.
 - **Only the founder settles DECISIONS.** Add an entry only when they've said it in plain words, with the date.
+- **Connections check (founder, 20 Dec 2026):** whenever something ships, gets decided or unblocks, read `hub/PARKED.md` ("Comes back when") and `hub/ROADMAP.md`. Name every item it feeds or unblocks under **Connections** in the reply, with the exact trigger and the next action. Never wait for the founder to raise it. Replies cover why, what, how, when, where (and who and cost) for each item.
 <!-- HUB:END -->
