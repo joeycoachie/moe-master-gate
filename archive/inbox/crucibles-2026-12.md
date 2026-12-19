@@ -30,3 +30,9 @@
 - Friction: the channel. He gave his WhatsApp number on 10 Dec, but the thread stayed on Instagram.
 - Rule: **the day someone gives a number, send a WhatsApp hello and move the thread there.** Meetings are confirmed on WhatsApp the morning of.
 - Not lost: he owes the coffee. One text on 5 Jan.
+
+## C-2026-12-E · Pump: Steve cancelled the sit-down (18 Dec)
+- What happened: 12:14pm, 45 min before, Alejandro ("Alex", Pump DH, also on Pump's trainer list) wrote that Steve "can't make it… stuck in bank". Joey offered an online call, then "next week I can go to him at any Pump". No reply from Steve yet.
+- Read: a same-day cancel through a middleman, before any direct line to the decision-maker. Not a no; Christmas week and the January opening are crowding him.
+- Rule: once a meeting has moved once (↻1), get the decision-maker's own number through the champion, with the champion's OK. One message to Steve, then quiet.
+- Prep kept: today's card (station first, win ladder, Pump research) carries over unchanged to the new date.
